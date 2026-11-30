@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AttachmentLinks.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-fund</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.fund.controller</a> &gt; <span class="el_source">AttachmentLinks.java</span></div><h1>AttachmentLinks.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.fund.controller;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import org.guanzon.appdriver.base.GRiderCAS;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.json.simple.JSONObject;
+
+/**
+ * Links a transaction to attachments another transaction owns, without copying
+ * the files (table Transaction_Attachment_Link, see
+ * {@code cas-fund/docs/attachment-link.sql}).
+ *
+ * &lt;p&gt;
+ * Used by the payment request: a PRF made from a PO shows the PO's attachments.
+ * The file and its Transaction_Attachment row stay the PO's (source POxx + PO
+ * number); the PRF keeps only the link (its source code + number and the
+ * attachment's sTransNox).&lt;/p&gt;
+ */
+public class AttachmentLinks {
+
+    public static final String TABLE = &quot;Transaction_Attachment_Link&quot;;
+
+    private final GRiderCAS poGRider;
+
+<span class="fc" id="L30">    public AttachmentLinks(GRiderCAS foGRider) {</span>
+<span class="fc" id="L31">        poGRider = foGRider;</span>
+<span class="fc" id="L32">    }</span>
+
+    /** The active links of a transaction: Transaction_Attachment.sTransNox values, in the order they were linked. */
+    public List&lt;String&gt; linkedTo(String fsSourceCd, String fsSourceNo) throws SQLException {
+<span class="fc" id="L36">        List&lt;String&gt; laLinks = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L37">        ResultSet loRS = poGRider.executeQuery(&quot;SELECT sAttachNo FROM &quot; + TABLE</span>
+<span class="fc" id="L38">                + &quot; WHERE sSourceCd = &quot; + SQLUtil.toSQL(fsSourceCd)</span>
+<span class="fc" id="L39">                + &quot; AND sSourceNo = &quot; + SQLUtil.toSQL(fsSourceNo)</span>
+                + &quot; AND cRecdStat = '1'&quot;
+                + &quot; ORDER BY dModified, sAttachNo&quot;);
+        try {
+<span class="pc bpc" id="L43" title="1 of 4 branches missed.">            while (loRS != null &amp;&amp; loRS.next()) {</span>
+<span class="fc" id="L44">                laLinks.add(loRS.getString(&quot;sAttachNo&quot;));</span>
+            }
+        } finally {
+<span class="fc" id="L47">            MiscUtil.close(loRS);</span>
+        }
+<span class="fc" id="L49">        return laLinks;</span>
+    }
+
+    /** Links (or links again) an attachment to a transaction. Runs inside the caller's database transaction. */
+    public JSONObject link(String fsSourceCd, String fsSourceNo, String fsAttachNo, String fsBranchCd)
+            throws SQLException, GuanzonException {
+<span class="fc" id="L55">        String lsSQL = &quot;INSERT INTO &quot; + TABLE + &quot; (sSourceCd, sSourceNo, sAttachNo, cRecdStat, sModified, dModified)&quot;</span>
+<span class="fc" id="L56">                + &quot; VALUES (&quot; + SQLUtil.toSQL(fsSourceCd)</span>
+<span class="fc" id="L57">                + &quot;, &quot; + SQLUtil.toSQL(fsSourceNo)</span>
+<span class="fc" id="L58">                + &quot;, &quot; + SQLUtil.toSQL(fsAttachNo)</span>
+                + &quot;, '1'&quot;
+<span class="fc" id="L60">                + &quot;, &quot; + SQLUtil.toSQL(poGRider.Encrypt(poGRider.getUserID()))</span>
+<span class="fc" id="L61">                + &quot;, &quot; + SQLUtil.toSQL(poGRider.getServerDate()) + &quot;)&quot;</span>
+                + &quot; ON DUPLICATE KEY UPDATE cRecdStat = '1'&quot;
+                + &quot;, sModified = VALUES(sModified)&quot;
+                + &quot;, dModified = VALUES(dModified)&quot;;
+<span class="fc" id="L65">        return write(lsSQL, fsBranchCd, &quot;Unable to link attachment &quot; + fsAttachNo + &quot;.&quot;);</span>
+    }
+
+    /** Ends a link (the attachment itself is not touched). Runs inside the caller's database transaction. */
+    public JSONObject unlink(String fsSourceCd, String fsSourceNo, String fsAttachNo, String fsBranchCd)
+            throws SQLException, GuanzonException {
+<span class="fc" id="L71">        String lsSQL = &quot;UPDATE &quot; + TABLE + &quot; SET cRecdStat = '0'&quot;</span>
+<span class="fc" id="L72">                + &quot;, sModified = &quot; + SQLUtil.toSQL(poGRider.Encrypt(poGRider.getUserID()))</span>
+<span class="fc" id="L73">                + &quot;, dModified = &quot; + SQLUtil.toSQL(poGRider.getServerDate())</span>
+<span class="fc" id="L74">                + &quot; WHERE sSourceCd = &quot; + SQLUtil.toSQL(fsSourceCd)</span>
+<span class="fc" id="L75">                + &quot; AND sSourceNo = &quot; + SQLUtil.toSQL(fsSourceNo)</span>
+<span class="fc" id="L76">                + &quot; AND sAttachNo = &quot; + SQLUtil.toSQL(fsAttachNo);</span>
+<span class="fc" id="L77">        return write(lsSQL, fsBranchCd, &quot;Unable to remove the link to attachment &quot; + fsAttachNo + &quot;.&quot;);</span>
+    }
+
+    @SuppressWarnings(&quot;unchecked&quot;)
+    private JSONObject write(String fsSQL, String fsBranchCd, String fsError) throws SQLException, GuanzonException {
+<span class="fc" id="L82">        JSONObject loJSON = new JSONObject();</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">        if (poGRider.executeQuery(fsSQL, TABLE, fsBranchCd, &quot;&quot;, &quot;&quot;) &lt;= 0L) {</span>
+<span class="fc" id="L84">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="fc" id="L85">            loJSON.put(&quot;message&quot;, fsError);</span>
+<span class="fc" id="L86">            return loJSON;</span>
+        }
+<span class="fc" id="L88">        loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="fc" id="L89">        return loJSON;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Payee.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-fund</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.fund.controller</a> &gt; <span class="el_source">Payee.java</span></div><h1>Payee.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.fund.controller;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import org.guanzon.appdriver.agent.ShowDialogFX;
+import org.guanzon.appdriver.agent.services.Parameter;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.guanzon.appdriver.constant.Logical;
+import org.guanzon.appdriver.constant.UserRight;
+import org.json.simple.JSONObject;
+import ph.com.guanzongroup.cas.fund.model.Model_Payee;
+import ph.com.guanzongroup.cas.fund.services.FundModels;
+
+/**
+ * Payees (copied from cas-cashflow; same methods and searches). The rows are
+ * created when a supplier is accredited (see
+ * {@link ph.com.guanzongroup.cas.fund.hook.PayeeAccreditationListener}).
+ */
+<span class="nc" id="L21">public class Payee extends Parameter {</span>
+
+    Model_Payee poModel;
+
+    @Override
+    public void initialize() throws SQLException, GuanzonException {
+<span class="nc" id="L27">        psRecdStat = Logical.YES;</span>
+
+<span class="nc" id="L29">        poModel = new FundModels(poGRider).Payee();</span>
+
+<span class="nc" id="L31">        super.initialize();</span>
+<span class="nc" id="L32">    }</span>
+
+    @Override
+    public JSONObject isEntryOkay() throws SQLException {
+<span class="nc" id="L36">        poJSON = new JSONObject();</span>
+
+<span class="nc bnc" id="L38" title="All 2 branches missed.">        if (poGRider.getUserLevel() &lt; UserRight.SYSADMIN) {</span>
+<span class="nc" id="L39">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L40">            poJSON.put(&quot;message&quot;, &quot;User is not allowed to save record.&quot;);</span>
+<span class="nc" id="L41">            return poJSON;</span>
+        } else {
+<span class="nc" id="L43">            poJSON = new JSONObject();</span>
+
+<span class="nc bnc" id="L45" title="All 4 branches missed.">            if (poModel.getPayeeID() == null || &quot;&quot;.equals(poModel.getPayeeID())) {</span>
+<span class="nc" id="L46">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L47">                poJSON.put(&quot;message&quot;, &quot;Payee ID must not be empty.&quot;);</span>
+<span class="nc" id="L48">                return poJSON;</span>
+            }
+
+<span class="nc bnc" id="L51" title="All 4 branches missed.">            if (poModel.getPayeeName() == null || &quot;&quot;.equals(poModel.getPayeeName())) {</span>
+<span class="nc" id="L52">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L53">                poJSON.put(&quot;message&quot;, &quot;Payee name must not be empty.&quot;);</span>
+<span class="nc" id="L54">                return poJSON;</span>
+            }
+
+<span class="nc bnc" id="L57" title="All 4 branches missed.">            if (poModel.getParticularID() == null || &quot;&quot;.equals(poModel.getParticularID())) {</span>
+<span class="nc" id="L58">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L59">                poJSON.put(&quot;message&quot;, &quot;Particular ID must not be empty.&quot;);</span>
+<span class="nc" id="L60">                return poJSON;</span>
+            }
+
+<span class="nc bnc" id="L63" title="All 4 branches missed.">            if (poModel.getAPClientID() == null || &quot;&quot;.equals(poModel.getAPClientID())) {</span>
+<span class="nc" id="L64">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L65">                poJSON.put(&quot;message&quot;, &quot;AP Client must not be empty.&quot;);</span>
+<span class="nc" id="L66">                return poJSON;</span>
+            }
+
+<span class="nc bnc" id="L69" title="All 4 branches missed.">            if (poModel.getClientID() == null || &quot;&quot;.equals(poModel.getClientID())) {</span>
+<span class="nc" id="L70">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L71">                poJSON.put(&quot;message&quot;, &quot;Client must not be empty.&quot;);</span>
+<span class="nc" id="L72">                return poJSON;</span>
+            }
+        }
+
+<span class="nc" id="L76">        poModel.setModifyingId(poGRider.Encrypt(poGRider.getUserID()));</span>
+<span class="nc" id="L77">        poModel.setModifiedDate(poGRider.getServerDate());</span>
+
+<span class="nc" id="L79">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L80">        return poJSON;</span>
+    }
+
+    @Override
+    public Model_Payee getModel() {
+<span class="nc" id="L85">        return poModel;</span>
+    }
+
+    @Override
+    public JSONObject searchRecord(String value, boolean byCode) throws SQLException, GuanzonException {
+<span class="nc" id="L90">        String lsSQL = getSQ_Browse();</span>
+<span class="nc bnc" id="L91" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+                lsSQL,
+                value,
+                &quot;ID»Name»Particular»AP Client&quot;,
+                &quot;sPayeeIDx»sPayeeNme»xPrtclrNm»xClientNm&quot;,
+                &quot;a.sPayeeIDx»a.sPayeeNme»IFNULL(b.sDescript, '')»IF(c.sCompnyNm = '', TRIM(CONCAT(c.sLastName, ', ', c.sFrstName, IF(c.sSuffixNm &lt;&gt; '', CONCAT(' ', c.sSuffixNm, ''), ''), ' ', c.sMiddName)), c.sCompnyNm)&quot;,
+                byCode ? 0 : 1);
+
+<span class="nc bnc" id="L99" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L100">            return poModel.openRecord((String) poJSON.get(&quot;sPayeeIDx&quot;));</span>
+        } else {
+<span class="nc" id="L102">            poJSON = new JSONObject();</span>
+<span class="nc" id="L103">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L104">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L105">            return poJSON;</span>
+        }
+    }
+    
+    public JSONObject searchRecordbyClientID(String value, boolean byCode) throws SQLException, GuanzonException {
+<span class="nc" id="L110">        String lsSQL = getSQ_Browse();</span>
+
+<span class="nc bnc" id="L112" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+                lsSQL,
+                value,
+                &quot;ID»Name»Particular»AP Client&quot;,
+                &quot;sClientID»sPayeeNme»xPrtclrNm»xClientNm&quot;,
+                &quot;a.sClientID»a.sPayeeNme»IFNULL(b.sDescript, '')»IF(c.sCompnyNm = '', TRIM(CONCAT(c.sLastName, ', ', c.sFrstName, IF(c.sSuffixNm &lt;&gt; '', CONCAT(' ', c.sSuffixNm, ''), ''), ' ', c.sMiddName)), c.sCompnyNm)&quot;,
+                byCode ? 0 : 1);
+
+<span class="nc bnc" id="L120" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L121">            return poModel.openRecord((String) poJSON.get(&quot;sPayeeIDx&quot;));</span>
+        } else {
+<span class="nc" id="L123">            poJSON = new JSONObject();</span>
+<span class="nc" id="L124">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L125">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L126">            return poJSON;</span>
+        }
+    }
+    
+    public JSONObject searchRecordbyAPClientID(String value, boolean byCode) throws SQLException, GuanzonException {
+<span class="nc" id="L131">        String lsSQL = getSQ_Browse();</span>
+
+<span class="nc bnc" id="L133" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+                lsSQL,
+                value,
+                &quot;ID»Name»Particular»AP Client&quot;,
+                &quot;sAPClntID»sPayeeNme»xPrtclrNm»xClientNm&quot;,
+                &quot;a.sAPClntID»a.sPayeeNme»IFNULL(b.sDescript, '')»IF(c.sCompnyNm = '', TRIM(CONCAT(c.sLastName, ', ', c.sFrstName, IF(c.sSuffixNm &lt;&gt; '', CONCAT(' ', c.sSuffixNm, ''), ''), ' ', c.sMiddName)), c.sCompnyNm)&quot;,
+                byCode ? 0 : 1);
+
+<span class="nc bnc" id="L141" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L142">            return poModel.openRecord((String) poJSON.get(&quot;sPayeeIDx&quot;));</span>
+        } else {
+<span class="nc" id="L144">            poJSON = new JSONObject();</span>
+<span class="nc" id="L145">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L146">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L147">            return poJSON;</span>
+        }
+    }
+
+    @Override
+    public String getSQ_Browse() {
+<span class="nc" id="L153">        String lsCondition = &quot;&quot;;</span>
+
+<span class="nc bnc" id="L155" title="All 2 branches missed.">        if (psRecdStat.length() &gt; 1) {</span>
+<span class="nc bnc" id="L156" title="All 2 branches missed.">            for (int lnCtr = 0; lnCtr &lt;= psRecdStat.length() - 1; lnCtr++) {</span>
+<span class="nc" id="L157">                lsCondition += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psRecdStat.charAt(lnCtr)));</span>
+            }
+
+<span class="nc" id="L160">            lsCondition = &quot;a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
+        } else {
+<span class="nc" id="L162">            lsCondition = &quot;a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
+        }
+
+<span class="nc" id="L165">        String lsSQL = &quot;SELECT&quot;</span>
+                + &quot;  a.sPayeeIDx&quot;
+                + &quot;, a.sPayeeNme&quot;
+                + &quot;, a.sPrtclrID&quot;
+                + &quot;, a.sAPClntID&quot;
+                + &quot;, a.sClientID&quot;
+                + &quot;, a.cRecdStat&quot;
+                + &quot;, a.sModified&quot;
+                + &quot;, a.dModified&quot;
+                + &quot;, IFNULL(b.sDescript, '') xPrtclrNm&quot;
+                + &quot;, IF(c.sCompnyNm = '', TRIM(CONCAT(c.sLastName, ', ', c.sFrstName, IF(c.sSuffixNm &lt;&gt; '', CONCAT(' ', c.sSuffixNm, ''), ''), ' ', c.sMiddName)), c.sCompnyNm) xClientNm&quot;
+                + &quot; FROM Payee a&quot;
+                + &quot; LEFT JOIN Particular b ON a.sPrtclrID = b.sPrtclrID&quot;
+                + &quot; LEFT JOIN Client_Master c ON a.sClientID = c.sClientID&quot;;
+
+<span class="nc" id="L180">        return MiscUtil.addCondition(lsSQL, lsCondition);</span>
+    }
+    public String getSQ_Browsex() {
+<span class="nc" id="L183">        String lsCondition = &quot;&quot;;</span>
+
+<span class="nc bnc" id="L185" title="All 2 branches missed.">        if (psRecdStat.length() &gt; 1) {</span>
+<span class="nc bnc" id="L186" title="All 2 branches missed.">            for (int lnCtr = 0; lnCtr &lt;= psRecdStat.length() - 1; lnCtr++) {</span>
+<span class="nc" id="L187">                lsCondition += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psRecdStat.charAt(lnCtr)));</span>
+            }
+
+<span class="nc" id="L190">            lsCondition = &quot;a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
+        } else {
+<span class="nc" id="L192">            lsCondition = &quot;a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
+        }
+
+<span class="nc" id="L195">        String lsSQL = &quot;SELECT&quot;</span>
+                + &quot;  a.sPayeeIDx&quot;
+                + &quot;, a.sPayeeNme&quot;
+                + &quot;, a.sPrtclrID&quot;
+                + &quot;, a.sAPClntID&quot;
+                + &quot;, a.sClientID&quot;
+                + &quot;, a.cRecdStat&quot;
+                + &quot;, a.sModified&quot;
+                + &quot;, a.dModified&quot;
+                + &quot;, IFNULL(b.sDescript, '') xPrtclrNm&quot;
+                + &quot;, IF(c.sCompnyNm = '', TRIM(CONCAT(c.sLastName, ', ', c.sFrstName, IF(c.sSuffixNm &lt;&gt; '', CONCAT(' ', c.sSuffixNm, ''), ''), ' ', c.sMiddName)), c.sCompnyNm) xClientNm&quot;
+                + &quot; FROM Payee a&quot;
+                + &quot; LEFT JOIN Particular b ON a.sPrtclrID = b.sPrtclrID&quot;
+                + &quot; LEFT JOIN Client_Master c ON a.sClientID = c.sClientID&quot;;
+
+<span class="nc" id="L210">        return MiscUtil.addCondition(lsSQL, lsCondition);</span>
+    }
+
+    public JSONObject searchRecordbyCompany(String value, boolean byCode) throws SQLException, GuanzonException {
+<span class="nc" id="L214">        String lsSQL = getSQ_Browse();</span>
+
+<span class="nc bnc" id="L216" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+                lsSQL,
+                value,
+                &quot;ID»Suplier Name»Contact Person&quot;,
+                &quot;sPayeeIDx»xClientNm»sPayeeNme&quot;,
+                &quot;a.sPayeeIDx»IF(c.sCompnyNm = '', TRIM(CONCAT(c.sLastName, ', ', c.sFrstName, IF(c.sSuffixNm &lt;&gt; '', CONCAT(' ', c.sSuffixNm, ''), ''), ' ', c.sMiddName)), c.sCompnyNm)»a.sPayeeNme&quot;,
+                byCode ? 0 : 1);
+
+<span class="nc bnc" id="L224" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L225">            return poModel.openRecord((String) poJSON.get(&quot;sPayeeIDx&quot;));</span>
+        } else {
+<span class="nc" id="L227">            poJSON = new JSONObject();</span>
+<span class="nc" id="L228">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L229">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L230">            return poJSON;</span>
+        }
+    }
+        public JSONObject searchRecordbyClient(String value, String ParticularID, boolean byCode) throws SQLException, GuanzonException{
+<span class="nc" id="L234">        String lsSQL = getSQ_Browse();</span>
+<span class="nc" id="L235">        String lsCondition = &quot;&quot;;</span>
+
+<span class="nc bnc" id="L237" title="All 4 branches missed.">        if (ParticularID != null &amp;&amp; !ParticularID.isEmpty()) {</span>
+<span class="nc" id="L238">            lsCondition = &quot;a.sPrtclrID = &quot; + SQLUtil.toSQL(ParticularID);</span>
+        }
+
+<span class="nc" id="L241">         lsSQL = MiscUtil.addCondition(getSQ_Browse(), lsCondition);</span>
+        
+<span class="nc bnc" id="L243" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
+                lsSQL,
+                value,
+                &quot;ClientID»ID»Name»Particular»AP Client&quot;,
+                &quot;sClientID»sPayeeIDx»sPayeeNme»xPrtclrNm»xClientNm&quot;,
+                &quot;a.sClientID»a.sPayeeIDx»a.sPayeeNme»IFNULL(b.sDescript, '')»IF(c.sCompnyNm = '', TRIM(CONCAT(c.sLastName, ', ', c.sFrstName, IF(c.sSuffixNm &lt;&gt; '', CONCAT(' ', c.sSuffixNm, ''), ''), ' ', c.sMiddName)), c.sCompnyNm)&quot;,
+                byCode ? 0 : 1);
+
+<span class="nc bnc" id="L251" title="All 2 branches missed.">        if (poJSON != null) {</span>
+<span class="nc" id="L252">            return poModel.openRecord((String) poJSON.get(&quot;sPayeeIDx&quot;));</span>
+        } else {
+<span class="nc" id="L254">            poJSON = new JSONObject();</span>
+<span class="nc" id="L255">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L256">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
+<span class="nc" id="L257">            return poJSON;</span>
+        }
+    } 
+        
+    public JSONObject searchPayee(String clientID) throws SQLException {
+<span class="nc" id="L262">    String lsSQL = &quot;SELECT sPayeeIDx FROM Payee&quot;;</span>
+<span class="nc" id="L263">    lsSQL = MiscUtil.addCondition(lsSQL,</span>
+<span class="nc" id="L264">            &quot; sClientID = &quot; + SQLUtil.toSQL(clientID)</span>
+            + &quot; ORDER BY sPayeeIDx DESC LIMIT 1&quot;);
+
+<span class="nc" id="L267">    try (ResultSet loRS = poGRider.executeQuery(lsSQL)) {</span>
+<span class="nc" id="L268">        JSONObject result = new JSONObject();</span>
+
+<span class="nc bnc" id="L270" title="All 4 branches missed.">        if (loRS != null &amp;&amp; loRS.next()) {</span>
+<span class="nc" id="L271">            result.put(&quot;sPayeeIDx&quot;, loRS.getString(&quot;sPayeeIDx&quot;));</span>
+        } else {
+<span class="nc" id="L273">            result.put(&quot;sPayeeIDx&quot;, null);</span>
+        }
+<span class="nc" id="L275">        result.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L276">        return result;</span>
+    }
+}  
+        
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

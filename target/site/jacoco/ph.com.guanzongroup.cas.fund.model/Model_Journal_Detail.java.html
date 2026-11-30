@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_Journal_Detail.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-fund</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.fund.model</a> &gt; <span class="el_source">Model_Journal_Detail.java</span></div><h1>Model_Journal_Detail.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.fund.model;
+
+import java.sql.SQLException;
+import java.util.Date;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.json.simple.JSONObject;
+import ph.com.guanzongroup.cas.param.model.Model_Account_Chart;
+import ph.com.guanzongroup.cas.param.services.ParamModels;
+
+<span class="nc" id="L14">public class Model_Journal_Detail extends Model {</span>
+    Model_Account_Chart poAccountChart;
+    
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L20">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+
+<span class="nc" id="L22">            poEntity.last();</span>
+<span class="nc" id="L23">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L25">            MiscUtil.initRowSet(poEntity);</span>
+
+            //assign default values
+<span class="nc" id="L28">            poEntity.updateObject(&quot;dForMonth&quot;, SQLUtil.toDate(&quot;1900-01-01&quot;, SQLUtil.FORMAT_SHORT_DATE));</span>
+<span class="nc" id="L29">            poEntity.updateObject(&quot;nEntryNox&quot;, 0);</span>
+<span class="nc" id="L30">            poEntity.updateObject(&quot;nDebitAmt&quot;, 0.0000);</span>
+<span class="nc" id="L31">            poEntity.updateObject(&quot;nCredtAmt&quot;, 0.0000);</span>
+<span class="nc" id="L32">            poEntity.updateObject(&quot;cReversex&quot;, &quot;+&quot;);</span>
+            //end - assign default values
+
+<span class="nc" id="L35">            poEntity.insertRow();</span>
+<span class="nc" id="L36">            poEntity.moveToCurrentRow();</span>
+
+<span class="nc" id="L38">            poEntity.absolute(1);</span>
+
+<span class="nc" id="L40">            ID = &quot;sTransNox&quot;;</span>
+<span class="nc" id="L41">            ID2 = &quot;nEntryNox&quot;;</span>
+<span class="nc" id="L42">            ID3 = &quot;sAcctCode&quot;;</span>
+            
+
+<span class="nc" id="L45">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L46">        } catch (SQLException e) {</span>
+<span class="nc" id="L47">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L48">            System.exit(1);</span>
+<span class="nc" id="L49">        }</span>
+<span class="nc" id="L50">    }</span>
+
+    public JSONObject setTransactionNo(String transactionNo) {
+<span class="nc" id="L53">        return setValue(&quot;sTransNox&quot;, transactionNo);</span>
+    }
+
+    public String getTransactionNo() {
+<span class="nc" id="L57">        return (String) getValue(&quot;sTransNox&quot;);</span>
+    }
+    
+    public JSONObject setEntryNumber(int entryNo){
+<span class="nc" id="L61">        return setValue(&quot;nEntryNox&quot;, entryNo);</span>
+    }
+
+    public int getEntryNumber() {
+<span class="nc" id="L65">        return (int) getValue(&quot;nEntryNox&quot;);</span>
+    }
+    
+    public JSONObject setAccountCode(String accountCode) {
+<span class="nc" id="L69">        return setValue(&quot;sAcctCode&quot;, accountCode);</span>
+    }
+
+    public String getAccountCode() {
+<span class="nc" id="L73">        return (String) getValue(&quot;sAcctCode&quot;);</span>
+    }
+    
+    public JSONObject setDebitAmount(double amount){
+<span class="nc" id="L77">        return setValue(&quot;nDebitAmt&quot;, amount);</span>
+    }
+
+    public double getDebitAmount() {
+<span class="nc" id="L81">        return Double.parseDouble(String.valueOf(getValue(&quot;nDebitAmt&quot;)));</span>
+    }
+    
+    public JSONObject setCreditAmount(double amount){
+<span class="nc" id="L85">        return setValue(&quot;nCredtAmt&quot;, amount);</span>
+    }
+
+    public double getCreditAmount() {
+<span class="nc" id="L89">        return Double.parseDouble(String.valueOf(getValue(&quot;nCredtAmt&quot;)));</span>
+    }
+    
+    public JSONObject isReverse(boolean isReverse) {
+<span class="nc bnc" id="L93" title="All 2 branches missed.">        return setValue(&quot;cReversex&quot;, isReverse ? &quot;+&quot; : &quot;-&quot;);</span>
+    }
+
+    public boolean isReverse() {
+<span class="nc" id="L97">        return ((String) getValue(&quot;cReversex&quot;)).equals(&quot;+&quot;);</span>
+    }
+    
+    public JSONObject setForMonthOf(Date date){
+<span class="nc" id="L101">        return setValue(&quot;dForMonth&quot;, date);</span>
+    }
+
+    public Date getForMonthOf() {
+<span class="nc" id="L105">        return (Date) getValue(&quot;dForMonth&quot;);</span>
+    }
+        
+    @Override
+    public String getNextCode(){
+<span class="nc" id="L110">        return &quot;&quot;; </span>
+    }
+    
+    public Model_Account_Chart Account_Chart() throws SQLException, GuanzonException{
+<span class="nc bnc" id="L114" title="All 2 branches missed.">        if (poAccountChart == null) {</span>
+<span class="nc" id="L115">            poAccountChart = new ParamModels(poGRider).AccountChart();</span>
+        }
+<span class="nc bnc" id="L117" title="All 2 branches missed.">        if (!&quot;&quot;.equals((String) getValue(&quot;sAcctCode&quot;))){</span>
+<span class="nc bnc" id="L118" title="All 2 branches missed.">            if (poAccountChart.getEditMode() == EditMode.READY &amp;&amp; </span>
+<span class="nc bnc" id="L119" title="All 2 branches missed.">                poAccountChart.getAccountCode().equals((String) getValue(&quot;sAcctCode&quot;)))</span>
+<span class="nc" id="L120">                return poAccountChart;</span>
+            else{
+<span class="nc" id="L122">                poJSON = poAccountChart.openRecord((String) getValue(&quot;sAcctCode&quot;));</span>
+
+<span class="nc bnc" id="L124" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;)))</span>
+<span class="nc" id="L125">                    return poAccountChart;</span>
+                else {
+<span class="nc" id="L127">                    poAccountChart.initialize();</span>
+<span class="nc" id="L128">                    return poAccountChart;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L132">            poAccountChart.initialize();</span>
+<span class="nc" id="L133">            return poAccountChart;</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

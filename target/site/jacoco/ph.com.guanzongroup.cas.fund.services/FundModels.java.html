@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>FundModels.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-fund</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.fund.services</a> &gt; <span class="el_source">FundModels.java</span></div><h1>FundModels.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.fund.services;
+
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.cas.fund.model.Model_Cache_Payable_Detail;
+import ph.com.guanzongroup.cas.fund.model.Model_Cache_Payable_Master;
+import ph.com.guanzongroup.cas.fund.model.Model_Journal_Detail;
+import ph.com.guanzongroup.cas.fund.model.Model_Journal_Master;
+import ph.com.guanzongroup.cas.fund.model.Model_PO_Master;
+import ph.com.guanzongroup.cas.fund.model.Model_Particular;
+import ph.com.guanzongroup.cas.fund.model.Model_Payee;
+import ph.com.guanzongroup.cas.fund.model.Model_Payment_Request_Detail;
+import ph.com.guanzongroup.cas.fund.model.Model_Payment_Request_Master;
+import ph.com.guanzongroup.cas.fund.model.Model_Recurring_Expense;
+import ph.com.guanzongroup.cas.fund.model.Model_Recurring_Expense_Payment_Monitor;
+import ph.com.guanzongroup.cas.fund.model.Model_Recurring_Expense_Schedule;
+import ph.com.guanzongroup.cas.fund.model.Model_Recurring_Issuance;
+
+/**
+ * Creates the cas-fund models (same names as cas-cashflow's CashflowModels).
+ * Each call gives a new model: CashflowModels kept one per factory, so two
+ * callers of the same factory shared one record.
+ */
+public class FundModels {
+
+    private final GRiderCAS poGRider;
+
+<span class="nc" id="L28">    public FundModels(GRiderCAS foGRider) {</span>
+<span class="nc" id="L29">        poGRider = foGRider;</span>
+<span class="nc" id="L30">    }</span>
+
+    public Model_Payee Payee() {
+<span class="nc" id="L33">        return init(new Model_Payee(), &quot;Model_Payee&quot;, &quot;Payee&quot;);</span>
+    }
+
+    public Model_Particular Particular() {
+<span class="nc" id="L37">        return init(new Model_Particular(), &quot;Model_Particular&quot;, &quot;Particular&quot;);</span>
+    }
+
+    public Model_Payment_Request_Master PaymentRequestMaster() {
+<span class="nc" id="L41">        return init(new Model_Payment_Request_Master(), &quot;Model_Payment_Request_Master&quot;, &quot;Payment_Request_Master&quot;);</span>
+    }
+
+    public Model_Payment_Request_Detail PaymentRequestDetail() {
+<span class="nc" id="L45">        return init(new Model_Payment_Request_Detail(), &quot;Model_Payment_Request_Detail&quot;, &quot;Payment_Request_Detail&quot;);</span>
+    }
+
+    public Model_Recurring_Issuance Recurring_Issuance() {
+<span class="nc" id="L49">        return init(new Model_Recurring_Issuance(), &quot;Model_Recurring_Issuance&quot;, &quot;Recurring_Issuance&quot;);</span>
+    }
+
+    public Model_Recurring_Expense Recurring_Expense() {
+<span class="nc" id="L53">        return init(new Model_Recurring_Expense(), &quot;Model_Recurring_Expense&quot;, &quot;Recurring_Expense&quot;);</span>
+    }
+
+    public Model_Recurring_Expense_Schedule Recurring_Expense_Schedule() {
+<span class="nc" id="L57">        return init(new Model_Recurring_Expense_Schedule(), &quot;Model_Recurring_Expense_Schedule&quot;, &quot;Recurring_Expense_Schedule&quot;);</span>
+    }
+
+    public Model_Recurring_Expense_Payment_Monitor Recurring_Expense_Payment_Monitor() {
+<span class="nc" id="L61">        return init(new Model_Recurring_Expense_Payment_Monitor(), &quot;Model_Recurring_Expense_Payment_Monitor&quot;, &quot;Recurring_Expense_Payment_Monitor&quot;);</span>
+    }
+
+    public Model_Journal_Master Journal_Master() {
+<span class="nc" id="L65">        return init(new Model_Journal_Master(), &quot;Model_Journal_Master&quot;, &quot;Journal_Master&quot;);</span>
+    }
+
+    public Model_Journal_Detail Journal_Detail() {
+<span class="nc" id="L69">        return init(new Model_Journal_Detail(), &quot;Model_Journal_Detail&quot;, &quot;Journal_Detail&quot;);</span>
+    }
+
+    public Model_Cache_Payable_Master Cache_Payable_Master() {
+<span class="nc" id="L73">        return init(new Model_Cache_Payable_Master(), &quot;Model_Cache_Payable_Master&quot;, &quot;Cache_Payable_Master&quot;);</span>
+    }
+
+    public Model_Cache_Payable_Detail Cache_Payable_Detail() {
+<span class="nc" id="L77">        return init(new Model_Cache_Payable_Detail(), &quot;Model_Cache_Payable_Detail&quot;, &quot;Cache_Payable_Detail&quot;);</span>
+    }
+
+    /** A purchase order, read only (see {@link Model_PO_Master}). */
+    public Model_PO_Master PurchaseOrderMaster() {
+<span class="nc" id="L82">        return init(new Model_PO_Master(), &quot;Model_PO_Master&quot;, &quot;PO_Master&quot;);</span>
+    }
+
+    private &lt;T extends Model&gt; T init(T foModel, String fsXML, String fsTable) {
+<span class="nc bnc" id="L86" title="All 2 branches missed.">        if (poGRider == null) {</span>
+<span class="nc" id="L87">            System.err.println(&quot;FundModels.&quot; + fsTable + &quot;: Application driver is not set.&quot;);</span>
+<span class="nc" id="L88">            return null;</span>
+        }
+<span class="nc" id="L90">        foModel.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L91">        foModel.setXML(fsXML);</span>
+<span class="nc" id="L92">        foModel.setTableName(fsTable);</span>
+<span class="nc" id="L93">        foModel.initialize();</span>
+<span class="nc" id="L94">        return foModel;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

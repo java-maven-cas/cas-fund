@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CachePayable.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-fund</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.fund.controller</a> &gt; <span class="el_source">CachePayable.java</span></div><h1>CachePayable.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.fund.controller;
+
+import java.sql.SQLException;
+import java.util.Iterator;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.agent.services.Transaction;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.constant.TransactionStatus;
+import ph.com.guanzongroup.cas.param.controller.Branch;
+import ph.com.guanzongroup.cas.param.controller.Company;
+import ph.com.guanzongroup.cas.param.controller.Industry;
+import ph.com.guanzongroup.cas.param.services.ParamControllers;
+import org.json.simple.JSONObject;
+import org.json.simple.parser.ParseException;
+import ph.com.guanzongroup.cas.fund.model.Model_Cache_Payable_Detail;
+import ph.com.guanzongroup.cas.fund.model.Model_Cache_Payable_Master;
+import ph.com.guanzongroup.cas.fund.services.FundModels;
+import ph.com.guanzongroup.cas.fund.status.CachePayableStatus;
+
+<span class="fc" id="L22">public class CachePayable extends Transaction{   </span>
+    public JSONObject InitTransaction(){      
+<span class="nc" id="L24">        SOURCE_CODE = &quot;CcPy&quot;;</span>
+        
+<span class="nc" id="L26">        poMaster = new FundModels(poGRider).Cache_Payable_Master();</span>
+<span class="nc" id="L27">        poDetail = new FundModels(poGRider).Cache_Payable_Detail();</span>
+        
+<span class="nc" id="L29">        return super.initialize();</span>
+    }
+    
+    public JSONObject NewTransaction() throws CloneNotSupportedException{        
+<span class="nc" id="L33">        return super.newTransaction();</span>
+    }
+    
+    public JSONObject SaveTransaction() throws SQLException, GuanzonException, CloneNotSupportedException{
+<span class="nc" id="L37">        return super.saveTransaction();</span>
+    }
+    
+    
+    public JSONObject OpenTransaction(String transactionNo) throws CloneNotSupportedException, SQLException, GuanzonException{        
+<span class="nc" id="L42">        return openTransaction(transactionNo);</span>
+    }
+    
+    public JSONObject UpdateTransaction(){
+<span class="nc" id="L46">        return super.updateTransaction();</span>
+    }
+    
+    public JSONObject PaidTransaction(String remarks)
+            throws ParseException,
+            SQLException,
+            GuanzonException,
+            CloneNotSupportedException {
+<span class="nc" id="L54">        poJSON = new JSONObject();</span>
+
+<span class="nc" id="L56">        String lsStatus = CachePayableStatus.PAID;</span>
+
+<span class="nc bnc" id="L58" title="All 2 branches missed.">        if (getEditMode() != EditMode.READY) {</span>
+<span class="nc" id="L59">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L60">            poJSON.put(&quot;message&quot;, &quot;No transacton was loaded.&quot;);</span>
+<span class="nc" id="L61">            return poJSON;</span>
+        }
+
+<span class="nc bnc" id="L64" title="All 2 branches missed.">        if (lsStatus.equals((String) Master().getValue(&quot;cTranStat&quot;))) {</span>
+<span class="nc" id="L65">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L66">            poJSON.put(&quot;message&quot;, &quot;Transaction was already paid.&quot;);</span>
+<span class="nc" id="L67">            return poJSON;</span>
+        }
+
+        //validator
+<span class="nc" id="L71">        poJSON = isEntryOkay(CachePayableStatus.PAID);</span>
+<span class="nc bnc" id="L72" title="All 2 branches missed.">        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L73">            return poJSON;</span>
+        }
+        
+
+        //change status
+<span class="nc" id="L78">        poJSON = statusChange(Master().getTable(), (String) Master().getValue(&quot;sTransNox&quot;), remarks, lsStatus, false, true);</span>
+<span class="nc bnc" id="L79" title="All 2 branches missed.">        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L80">            poGRider.rollbackTrans();</span>
+<span class="nc" id="L81">            return poJSON;</span>
+        }
+
+<span class="nc" id="L84">        poJSON = new JSONObject();</span>
+<span class="nc" id="L85">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L86">        poJSON.put(&quot;message&quot;, &quot;Transaction paid successfully.&quot;);</span>
+<span class="nc" id="L87">        return poJSON;</span>
+    }
+    
+    public JSONObject CancelTransaction(String remarks)
+            throws ParseException,
+            SQLException,
+            GuanzonException,
+            CloneNotSupportedException {
+<span class="nc" id="L95">        poJSON = new JSONObject();</span>
+
+<span class="nc" id="L97">        String lsStatus = CachePayableStatus.CANCELLED;</span>
+
+<span class="nc bnc" id="L99" title="All 2 branches missed.">        if (getEditMode() != EditMode.READY) {</span>
+<span class="nc" id="L100">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L101">            poJSON.put(&quot;message&quot;, &quot;No transacton was loaded.&quot;);</span>
+<span class="nc" id="L102">            return poJSON;</span>
+        }
+
+<span class="nc bnc" id="L105" title="All 2 branches missed.">        if (lsStatus.equals((String) Master().getValue(&quot;cTranStat&quot;))) {</span>
+<span class="nc" id="L106">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L107">            poJSON.put(&quot;message&quot;, &quot;Transaction was already paid.&quot;);</span>
+<span class="nc" id="L108">            return poJSON;</span>
+        }
+
+        //validator
+<span class="nc" id="L112">        poJSON = isEntryOkay(CachePayableStatus.CANCELLED);</span>
+<span class="nc bnc" id="L113" title="All 2 branches missed.">        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L114">            return poJSON;</span>
+        }
+        
+
+        //change status
+<span class="nc" id="L119">        poJSON = statusChange(Master().getTable(), (String) Master().getValue(&quot;sTransNox&quot;), remarks, lsStatus, false, true);</span>
+<span class="nc bnc" id="L120" title="All 2 branches missed.">        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L121">            poGRider.rollbackTrans();</span>
+<span class="nc" id="L122">            return poJSON;</span>
+        }
+
+<span class="nc" id="L125">        poJSON = new JSONObject();</span>
+<span class="nc" id="L126">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L127">        poJSON.put(&quot;message&quot;, &quot;Transaction paid successfully.&quot;);</span>
+<span class="nc" id="L128">        return poJSON;</span>
+    }
+
+    public JSONObject AddDetail() throws CloneNotSupportedException{
+<span class="nc bnc" id="L132" title="All 2 branches missed.">        if (Detail(getDetailCount() - 1).getTransactionType().isEmpty() &amp;&amp; </span>
+<span class="nc bnc" id="L133" title="All 2 branches missed.">            Detail(getDetailCount() - 1).getGrossAmount() == 0.00) {</span>
+<span class="nc" id="L134">            poJSON = new JSONObject();</span>
+<span class="nc" id="L135">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L136">            poJSON.put(&quot;message&quot;, &quot;Last row has insufficient detail.&quot;);</span>
+<span class="nc" id="L137">            return poJSON;</span>
+        }
+        
+<span class="nc" id="L140">        return addDetail();</span>
+    }
+    
+    /*Search Master References*/    
+    public JSONObject SearchIndustry(String value, boolean byCode) throws ExceptionInInitializerError, SQLException, GuanzonException{
+<span class="nc" id="L145">        Industry object = new ParamControllers(poGRider, logwrapr).Industry();</span>
+<span class="nc" id="L146">        object.setRecordStatus(&quot;1&quot;);</span>
+
+<span class="nc" id="L148">        poJSON = object.searchRecord(value, byCode);</span>
+
+<span class="nc bnc" id="L150" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L151">            Master().setIndustryCode(object.getModel().getIndustryId());</span>
+        }    
+        
+<span class="nc" id="L154">        return poJSON;</span>
+    }
+    
+    public JSONObject SearchBranch(String value, boolean byCode) throws ExceptionInInitializerError, SQLException, GuanzonException{
+<span class="nc" id="L158">        Branch object = new ParamControllers(poGRider, logwrapr).Branch();</span>
+<span class="nc" id="L159">        object.setRecordStatus(&quot;1&quot;);</span>
+
+<span class="nc" id="L161">        poJSON = object.searchRecord(value, byCode);</span>
+
+<span class="nc bnc" id="L163" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L164">            Master().setBranchCode(object.getModel().getBranchCode());</span>
+        }    
+        
+<span class="nc" id="L167">        return poJSON;</span>
+    }
+    
+    public JSONObject SearchCompany(String value, boolean byCode) throws ExceptionInInitializerError, SQLException, GuanzonException{
+<span class="nc" id="L171">        Company object = new ParamControllers(poGRider, logwrapr).Company();</span>
+<span class="nc" id="L172">        object.setRecordStatus(&quot;1&quot;);</span>
+
+<span class="nc" id="L174">        poJSON = object.searchRecord(value, byCode);</span>
+
+<span class="nc bnc" id="L176" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L177">            Master().setCompanyId(object.getModel().getCompanyId());</span>
+        }    
+        
+<span class="nc" id="L180">        return poJSON;</span>
+    }
+    
+    public JSONObject SearchClient(String value, boolean byCode) throws ExceptionInInitializerError, SQLException, GuanzonException{
+<span class="nc" id="L184">        poJSON = new JSONObject();</span>
+<span class="nc" id="L185">        poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L186">        poJSON.put(&quot;message&quot;, &quot;Object is not yet supported. Manually pass client id first on master table.&quot;);</span>
+        
+<span class="nc" id="L188">        return poJSON;</span>
+    }
+
+    /*End - Search Master References*/
+        
+    @Override
+    public String getSourceCode(){
+<span class="nc" id="L195">        return SOURCE_CODE;</span>
+    }    
+    
+    @Override
+    public Model_Cache_Payable_Master Master() {
+<span class="nc" id="L200">        return (Model_Cache_Payable_Master) poMaster;</span>
+    }
+
+    @Override
+    public Model_Cache_Payable_Detail Detail(int row) {
+<span class="nc" id="L205">        return (Model_Cache_Payable_Detail) paDetail.get(row);</span>
+    }    
+        
+    @Override
+    public JSONObject willSave() throws SQLException, GuanzonException{
+        /*Put system validations and other assignments here*/
+<span class="nc" id="L211">        poJSON = new JSONObject();</span>
+        
+<span class="nc bnc" id="L213" title="All 2 branches missed.">        if(getEditMode() == EditMode.ADDNEW){</span>
+<span class="nc" id="L214">            Master().setTransactionNo(Master().getNextCode());</span>
+        }
+        
+        //remove items with no stockid or quantity order       
+<span class="nc" id="L218">        Iterator&lt;Model&gt; detail = Detail().iterator();</span>
+<span class="nc bnc" id="L219" title="All 2 branches missed.">        while (detail.hasNext()) {</span>
+<span class="nc" id="L220">            Model item = detail.next(); // Store the item before checking conditions</span>
+
+<span class="nc bnc" id="L222" title="All 2 branches missed.">            if (&quot;&quot;.equals((String) item.getValue(&quot;sTranType&quot;))</span>
+<span class="nc bnc" id="L223" title="All 2 branches missed.">                    || Double.parseDouble(String.valueOf(item.getValue(&quot;nGrossAmt&quot;))) &lt;= 0.00) {</span>
+<span class="nc" id="L224">                detail.remove(); // Correctly remove the item</span>
+            }
+<span class="nc" id="L226">        }</span>
+        
+<span class="nc bnc" id="L228" title="All 2 branches missed.">        if (getDetailCount() &lt;= 0){</span>
+<span class="nc" id="L229">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L230">            poJSON.put(&quot;message&quot;, &quot;No transaction detail to be save.&quot;);</span>
+<span class="nc" id="L231">            return poJSON;</span>
+        }
+        
+<span class="nc bnc" id="L234" title="All 2 branches missed.">        if (getDetailCount() == 1){</span>
+            //do not allow a single item detail with no quantity order
+<span class="nc bnc" id="L236" title="All 2 branches missed.">            if (Detail(0).getGrossAmount() == 0.00) {</span>
+<span class="nc" id="L237">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L238">                poJSON.put(&quot;message&quot;, &quot;Your detail has zero gross amount.&quot;);</span>
+<span class="nc" id="L239">                return poJSON;</span>
+            }
+        }
+
+        //assign other info on detail
+<span class="nc bnc" id="L244" title="All 2 branches missed.">        for (int lnCtr = 0; lnCtr &lt;= getDetailCount() - 1; lnCtr ++){   </span>
+<span class="nc" id="L245">            Detail(lnCtr).setTransactionNo(Master().getTransactionNo());</span>
+<span class="nc" id="L246">            Detail(lnCtr).setEntryNumber(lnCtr + 1);</span>
+        }
+        
+<span class="nc" id="L249">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L250">        return poJSON;</span>
+    }
+    
+    @Override
+    public JSONObject save() {
+        /*Put saving business rules here*/
+<span class="nc" id="L256">        return isEntryOkay(TransactionStatus.STATE_OPEN);</span>
+    }
+    
+    @Override
+    public JSONObject saveOthers() {
+        /*Only modify this if there are other tables to modify except the master and detail tables*/
+<span class="nc" id="L262">        poJSON = new JSONObject();</span>
+        
+<span class="nc" id="L264">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L265">        return poJSON;</span>
+    }
+    
+    @Override
+    public void saveComplete() {
+        /*This procedure was called when saving was complete*/
+<span class="nc" id="L271">    }</span>
+    
+    @Override
+    public JSONObject initFields() {
+        /*Put initial model values here*/
+<span class="nc" id="L276">        poJSON = new JSONObject();</span>
+        
+<span class="nc" id="L278">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L279">        return poJSON;</span>
+    }
+    
+    @Override
+    public void initSQL(){
+<span class="nc" id="L284">        SQL_BROWSE = &quot;&quot;;</span>
+<span class="nc" id="L285">    }</span>
+    
+    @Override
+    protected JSONObject isEntryOkay(String status){
+<span class="nc" id="L289">        poJSON = new JSONObject();</span>
+        
+//        if (Master().getIndustryCode().isEmpty()){
+//            poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//            poJSON.put(&quot;message&quot;, &quot;Industry must not be empty.&quot;);
+//            return poJSON;
+//        }
+        
+<span class="nc bnc" id="L297" title="All 2 branches missed.">        if (Master().getBranchCode().isEmpty()){</span>
+<span class="nc" id="L298">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L299">            poJSON.put(&quot;message&quot;, &quot;Branch must not be empty.&quot;);</span>
+<span class="nc" id="L300">            return poJSON;</span>
+        }
+        
+<span class="nc bnc" id="L303" title="All 2 branches missed.">        if (Master().getCompanyId().isEmpty()){</span>
+<span class="nc" id="L304">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L305">            poJSON.put(&quot;message&quot;, &quot;Company must not be empty.&quot;);</span>
+<span class="nc" id="L306">            return poJSON;</span>
+        }
+        
+<span class="nc bnc" id="L309" title="All 2 branches missed.">        if (Master().getClientId().isEmpty()){</span>
+<span class="nc" id="L310">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L311">            poJSON.put(&quot;message&quot;, &quot;Client must not be empty.&quot;);</span>
+<span class="nc" id="L312">            return poJSON;</span>
+        }
+        
+<span class="nc bnc" id="L315" title="All 2 branches missed.">        if (Master().getClientId().isEmpty()){</span>
+<span class="nc" id="L316">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L317">            poJSON.put(&quot;message&quot;, &quot;Client must not be empty.&quot;);</span>
+<span class="nc" id="L318">            return poJSON;</span>
+        }
+        
+//        if (Master().getBankId().isEmpty()){
+//            poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//            poJSON.put(&quot;message&quot;, &quot;Bank must not be empty.&quot;);
+//            return poJSON;
+//        }
+        
+<span class="nc bnc" id="L327" title="All 2 branches missed.">        if (Master().getGrossAmount() == 0.00){</span>
+<span class="nc" id="L328">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L329">            poJSON.put(&quot;message&quot;, &quot;Transaction gross amount is zero.&quot;);</span>
+<span class="nc" id="L330">            return poJSON;</span>
+        }
+        
+<span class="nc" id="L333">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+                
+<span class="nc" id="L335">        return poJSON;</span>
+    }
+    /**
+     * Changes the status of a transaction after validating the requested status
+     * change and updates the linked transaction for the disbursement process.
+     * &lt;p&gt;
+     * This method invokes {@code statusChange()} to perform all necessary
+     * validations and processing before allowing the status update. If the
+     * validation fails, the corresponding error {@link org.json.JSONObject}
+     * is returned immediately. Otherwise, a successful response is returned.
+     * &lt;/p&gt;
+     *
+     * &lt;b&gt;Purpose:&lt;/b&gt; Used to check and validate status changes before updating
+     * linked transactions on disbursement.
+     *
+     * @author TEEJEI DECELIS
+     * @date Added: August 1, 2026
+     *
+     * @param tableName the name of the transaction table to be updated
+     * @param sourceNo the source transaction number
+     * @param remarks the remarks or reason associated with the status change
+     * @param statusRequest the requested transaction status
+     * @param needConfirmation {@code true} if the status change requires confirmation;
+     *                         {@code false} otherwise
+     * @param withParent {@code true} if the transaction has a parent transaction
+     *                   that should also be considered during validation;
+     *                   {@code false} otherwise
+     * @return a {@link org.json.JSONObject} containing the operation result.
+     *         Returns {@code &quot;success&quot;} if the status change is valid and processed;
+     *         otherwise returns the validation error generated by
+     *         {@code statusChange()}.
+     *
+     * @throws GuanzonException if a business rule or transaction validation fails
+     * @throws SQLException if a database access error occurs
+     * @throws CloneNotSupportedException if cloning of an internal object is not supported
+     */
+    public JSONObject changeStatus(String tableName, String sourceNo, String remarks, String statusRequest, boolean needConfirmation, boolean withParent)
+            throws GuanzonException, SQLException, CloneNotSupportedException {
+<span class="nc" id="L373">        poJSON = new  JSONObject();</span>
+<span class="nc" id="L374">        statusChange( tableName,</span>
+                sourceNo,
+                remarks,
+                statusRequest,
+                needConfirmation,
+                withParent);
+
+<span class="nc bnc" id="L381" title="All 2 branches missed.">        if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L382">            return poJSON;</span>
+        }
+<span class="nc" id="L384">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L385">        poJSON.put(&quot;message&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L386">        return poJSON;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
