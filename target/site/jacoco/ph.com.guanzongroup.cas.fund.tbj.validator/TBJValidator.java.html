@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TBJValidator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-fund</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.fund.tbj.validator</a> &gt; <span class="el_source">TBJValidator.java</span></div><h1>TBJValidator.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.fund.tbj.validator;
+
+import java.util.ArrayList;
+import org.guanzon.appdriver.base.GRiderCAS;
+import org.guanzon.appdriver.iface.GValidator;
+import ph.com.guanzongroup.cas.fund.tbj.model.Model_TBJ_Detail;
+import ph.com.guanzongroup.cas.fund.tbj.model.Model_TBJ_Master;
+import ph.com.guanzongroup.cas.fund.tbj.constant.TBJ_Constant;
+import org.json.simple.JSONObject;
+
+/**
+ * TBJValidator ------------------------------------------------------------
+ * Handles validation logic for Transaction Book Journal (TBJ) transactions.
+ * Ensures that master and detail records meet required criteria before saving,
+ * confirming, or processing other transaction states.
+ * 
+ * Supported transaction statuses include OPEN, CONFIRMED, PAID, CANCELLED, VOID,
+ * POSTED, and RETURNED. Validation rules may differ per status.
+ * 
+ * @author Teejei De Celis (mdot223)
+ * @since 2026-02-05
+ * @startDate 2026-02-05
+ * @endDate   2026-02-06
+ * @version 1.0
+ */
+<span class="nc" id="L26">public class TBJValidator implements GValidator {</span>
+
+    private GRiderCAS poGrider;
+    private String psTranStat;
+    private JSONObject poJSON;
+
+    private Model_TBJ_Master poMaster;
+<span class="nc" id="L33">    private ArrayList&lt;Model_TBJ_Detail&gt; poDetail = new ArrayList&lt;&gt;();</span>
+
+    /**
+     * Sets the application driver for validation.
+     * 
+     * @param applicationDriver instance of GRiderCAS
+     */
+    @Override
+    public void setApplicationDriver(Object applicationDriver) {
+<span class="nc" id="L42">        poGrider = (GRiderCAS) applicationDriver;</span>
+<span class="nc" id="L43">    }</span>
+
+    /**
+     * Sets the transaction status that will determine which validation rules to apply.
+     * 
+     * @param transactionStatus transaction status (OPEN, CONFIRMED, PAID, etc.)
+     */
+    @Override
+    public void setTransactionStatus(String transactionStatus) {
+<span class="nc" id="L52">        psTranStat = transactionStatus;</span>
+<span class="nc" id="L53">    }</span>
+
+    /**
+     * Sets the master record that will be validated.
+     * 
+     * @param value master record object of type Model_TBJ_Master
+     */
+    @Override
+    public void setMaster(Object value) {
+<span class="nc" id="L62">        poMaster = (Model_TBJ_Master) value;</span>
+<span class="nc" id="L63">    }</span>
+
+    /**
+     * Sets the detail records that will be validated.
+     * 
+     * @param value ArrayList of detail objects of type Model_TBJ_Detail
+     */
+    @Override
+    public void setDetail(ArrayList&lt;Object&gt; value) {
+<span class="nc" id="L72">        poDetail.clear();</span>
+<span class="nc bnc" id="L73" title="All 2 branches missed.">        for (Object obj : value) {</span>
+<span class="nc" id="L74">            poDetail.add((Model_TBJ_Detail) obj);</span>
+<span class="nc" id="L75">        }</span>
+<span class="nc" id="L76">    }</span>
+
+    /**
+     * Sets additional data objects that may be required for validation.
+     * Currently not supported.
+     * 
+     * @param value ArrayList of additional objects
+     * @throws UnsupportedOperationException always, as this feature is not implemented
+     */
+    @Override
+    public void setOthers(ArrayList&lt;Object&gt; value) {
+<span class="nc" id="L87">        throw new UnsupportedOperationException(&quot;Not supported yet.&quot;);</span>
+    }
+
+    /**
+     * Performs validation based on the current transaction status.
+     * Delegates to specific private validation methods.
+     * 
+     * @return JSONObject containing validation result (&quot;success&quot; or &quot;error&quot;) and message if applicable
+     */
+    @Override
+    public JSONObject validate() {
+<span class="nc bnc" id="L98" title="All 4 branches missed.">        switch (psTranStat) {</span>
+            case TBJ_Constant.OPEN:
+<span class="nc" id="L100">                return validateNew();</span>
+            case TBJ_Constant.CONFIRMED:
+<span class="nc" id="L102">                return validateConfirmed();</span>
+            case TBJ_Constant.VOID:
+<span class="nc" id="L104">                return validateVoid();</span>
+            default:
+<span class="nc" id="L106">                poJSON = new JSONObject();</span>
+<span class="nc" id="L107">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+        }
+<span class="nc" id="L109">        return poJSON;</span>
+    }
+
+    /**
+     * Validates a new (OPEN) transaction.
+     * Ensures that required master fields are filled and at least one detail account exists.
+     * 
+     * @return JSONObject containing validation result and message if validation fails
+     */
+    private JSONObject validateNew() {
+<span class="nc" id="L119">        poJSON = new JSONObject();</span>
+
+<span class="nc bnc" id="L121" title="All 4 branches missed.">        if (poMaster.getSourceCode() == null || poMaster.getSourceCode().isEmpty()) {</span>
+<span class="nc" id="L122">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L123">            poJSON.put(&quot;message&quot;, &quot;Source Code is not set.&quot;);</span>
+<span class="nc" id="L124">            return poJSON;</span>
+        }
+
+<span class="nc bnc" id="L127" title="All 4 branches missed.">        if (poMaster.getIndustryID() == null || poMaster.getIndustryID().isEmpty()) {</span>
+<span class="nc" id="L128">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L129">            poJSON.put(&quot;message&quot;, &quot;Industry is not set! Please contact MIS Department!&quot;);</span>
+<span class="nc" id="L130">            return poJSON;</span>
+        }
+
+//        if (poMaster.getCategoryID() == null || poMaster.getCategoryID().isEmpty()) {
+//            poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//            poJSON.put(&quot;message&quot;, &quot;Category is not set.&quot;);
+//            return poJSON;
+//        }
+
+
+<span class="nc bnc" id="L140" title="All 4 branches missed.">        if(poMaster.getIndustryID()== null || poMaster.getIndustryID().isEmpty()) {</span>
+<span class="nc" id="L141">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L142">            poJSON.put(&quot;message&quot;, &quot;Industry is not set.&quot;);</span>
+<span class="nc" id="L143">            return poJSON;</span>
+        }
+       
+<span class="nc" id="L146">        String remarks = poMaster.getRemarks();</span>
+
+<span class="nc bnc" id="L148" title="All 4 branches missed.">        if (remarks == null || remarks.trim().isEmpty()) {</span>
+<span class="nc" id="L149">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L150">            poJSON.put(&quot;message&quot;, &quot;Remarks is not set.&quot;);</span>
+<span class="nc" id="L151">            return poJSON;</span>
+        }
+
+<span class="nc bnc" id="L154" title="All 2 branches missed.">        if (remarks.trim().length() &lt; 10) {</span>
+<span class="nc" id="L155">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L156">            poJSON.put(&quot;message&quot;, &quot;Please enter a remarks description with a minimum of 10 characters.&quot;);</span>
+<span class="nc" id="L157">            return poJSON;</span>
+        }
+
+        
+<span class="nc" id="L161">        int lnDetailCount = 0;</span>
+
+<span class="nc bnc" id="L163" title="All 2 branches missed.">        for (int lnCtr = 0; lnCtr &lt; poDetail.size(); lnCtr++) {</span>
+<span class="nc" id="L164">            Model_TBJ_Detail detail = poDetail.get(lnCtr);</span>
+
+            // Check if the entire row is empty
+<span class="nc" id="L167">            boolean isRowEmpty</span>
+<span class="nc bnc" id="L168" title="All 4 branches missed.">                    = (detail.getTableNm()== null || detail.getTableNm().trim().isEmpty())</span>
+<span class="nc bnc" id="L169" title="All 4 branches missed.">                    &amp;&amp; (detail.getDerivedField() == null || detail.getDerivedField().trim().isEmpty())</span>
+<span class="nc bnc" id="L170" title="All 4 branches missed.">                    &amp;&amp; (detail.getAccountType()== null || detail.getAccountType().trim().isEmpty())</span>
+<span class="nc bnc" id="L171" title="All 4 branches missed.">                    &amp;&amp; (detail.getAccountNo()== null || detail.getAccountNo().trim().isEmpty());</span>
+
+<span class="nc bnc" id="L173" title="All 2 branches missed.">            if (!isRowEmpty) {</span>
+<span class="nc" id="L174">                lnDetailCount++;</span>
+            }
+        }
+
+        // Special check: only default row exists and it's empty
+<span class="nc bnc" id="L179" title="All 4 branches missed.">        if (poDetail.size() == 1 &amp;&amp; lnDetailCount == 0) {</span>
+<span class="nc" id="L180">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L181">            poJSON.put(&quot;message&quot;, &quot;Details must have at least one record.&quot;);</span>
+<span class="nc" id="L182">            return poJSON;</span>
+        }
+
+<span class="nc" id="L185">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L186">        return poJSON;</span>
+    }
+
+    /**
+     * Validates a transaction that is being confirmed.
+     * Placeholder for rules specific to CONFIRMED status.
+     * 
+     * @return JSONObject containing validation result
+     */
+    private JSONObject validateConfirmed() {
+<span class="nc" id="L196">        poJSON = new JSONObject();</span>
+
+<span class="nc bnc" id="L198" title="All 4 branches missed.">        if (poMaster.getSourceCode() == null || poMaster.getSourceCode().isEmpty()) {</span>
+<span class="nc" id="L199">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L200">            poJSON.put(&quot;message&quot;, &quot;Source Code is not set.&quot;);</span>
+<span class="nc" id="L201">            return poJSON;</span>
+        }
+
+<span class="nc bnc" id="L204" title="All 4 branches missed.">        if (poMaster.getIndustryID() == null || poMaster.getIndustryID().isEmpty()) {</span>
+<span class="nc" id="L205">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L206">            poJSON.put(&quot;message&quot;, &quot;Industry is not set! Please contact MIS Department!&quot;);</span>
+<span class="nc" id="L207">            return poJSON;</span>
+        }
+
+//        if (poMaster.getCategoryID() == null || poMaster.getCategoryID().isEmpty()) {
+//            poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//            poJSON.put(&quot;message&quot;, &quot;Category is not set.&quot;);
+//            return poJSON;
+//        }
+<span class="nc bnc" id="L215" title="All 4 branches missed.">        if(poMaster.getIndustryID()== null || poMaster.getIndustryID().isEmpty()) {</span>
+<span class="nc" id="L216">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L217">            poJSON.put(&quot;message&quot;, &quot;Industry is not set.&quot;);</span>
+<span class="nc" id="L218">            return poJSON;</span>
+        }
+       
+<span class="nc" id="L221">        String remarks = poMaster.getRemarks();</span>
+
+<span class="nc bnc" id="L223" title="All 4 branches missed.">        if (remarks == null || remarks.trim().isEmpty()) {</span>
+<span class="nc" id="L224">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L225">            poJSON.put(&quot;message&quot;, &quot;Remarks is not set.&quot;);</span>
+<span class="nc" id="L226">            return poJSON;</span>
+        }
+
+<span class="nc bnc" id="L229" title="All 2 branches missed.">        if (remarks.trim().length() &lt; 10) {</span>
+<span class="nc" id="L230">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L231">            poJSON.put(&quot;message&quot;, &quot;Please enter a remarks description with a minimum of 10 characters.&quot;);</span>
+<span class="nc" id="L232">            return poJSON;</span>
+        }
+
+        
+<span class="nc" id="L236">        int lnDetailCount = 0;</span>
+
+<span class="nc bnc" id="L238" title="All 2 branches missed.">        for (int lnCtr = 0; lnCtr &lt; poDetail.size(); lnCtr++) {</span>
+<span class="nc" id="L239">            Model_TBJ_Detail detail = poDetail.get(lnCtr);</span>
+
+            // Check if the entire row is empty
+<span class="nc" id="L242">            boolean isRowEmpty</span>
+<span class="nc bnc" id="L243" title="All 2 branches missed.">                    = (detail.isActive() == false);</span>
+
+<span class="nc bnc" id="L245" title="All 2 branches missed.">            if (!isRowEmpty) {</span>
+<span class="nc" id="L246">                lnDetailCount++;</span>
+            }
+        }
+
+        // Special check: only default row exists and it's empty
+<span class="nc bnc" id="L251" title="All 4 branches missed.">        if (poDetail.size() == 1 &amp;&amp; lnDetailCount == 0) {</span>
+<span class="nc" id="L252">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L253">            poJSON.put(&quot;message&quot;, &quot;Details must have at least one record active.&quot;);</span>
+<span class="nc" id="L254">            return poJSON;</span>
+        }
+
+<span class="nc" id="L257">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L258">        return poJSON;</span>
+    }
+    
+    /**
+     * Validates a transaction that is being void.
+     * Placeholder for rules specific to void status.
+     * 
+     * @return JSONObject containing validation result
+     */
+    private JSONObject validateVoid() {
+<span class="nc" id="L268">        poJSON = new JSONObject();</span>
+<span class="nc" id="L269">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L270">        return poJSON;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

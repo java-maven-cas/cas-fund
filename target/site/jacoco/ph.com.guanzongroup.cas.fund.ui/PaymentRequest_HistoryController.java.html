@@ -101,7 +101,7 @@ import ph.com.guanzongroup.cas.fund.ui.utility.JFXUtil;
     private PRFControllers poGLControllers;
 <span class="nc" id="L102">    private String psFormName = &quot;Payment Request History&quot;;</span>
     private LogWrapper logWrapper;
-    private int pnEditMode;
+<span class="nc" id="L104">    private int pnEditMode = EditMode.UNKNOWN; //no record yet (0 would read as ADDNEW)</span>
     private JSONObject poJSON;
 <span class="nc" id="L106">    private String psIndustryID = &quot;&quot;;</span>
 <span class="nc" id="L107">    private String psCompanyID = &quot;&quot;;</span>
@@ -887,7 +887,7 @@ import ph.com.guanzongroup.cas.fund.ui.utility.JFXUtil;
 <span class="nc" id="L887">                        detail_data.clear();</span>
 <span class="nc" id="L888">                        int detailCount = poGLControllers.PaymentRequest().getDetailCount();</span>
 <span class="nc" id="L889">                        int lnRowCount = 0;</span>
-<span class="nc bnc" id="L890" title="All 4 branches missed.">                        if ((pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE)) {</span>
+<span class="nc bnc" id="L890" title="All 6 branches missed.">                        if (detailCount &gt; 0 &amp;&amp; (pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE)) {</span>
 <span class="nc bnc" id="L891" title="All 4 branches missed.">                            if (poGLControllers.PaymentRequest().Detail(detailCount - 1).getParticularID() != null &amp;&amp; !poGLControllers.PaymentRequest().Detail(detailCount - 1).getParticularID().isEmpty()) {</span>
 <span class="nc" id="L892">                                poGLControllers.PaymentRequest().AddDetail();</span>
 <span class="nc" id="L893">                                detailCount++;</span>

@@ -1,0 +1,1385 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TBJ_ParameterController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-fund</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.fund.ui</a> &gt; <span class="el_source">TBJ_ParameterController.java</span></div><h1>TBJ_ParameterController.java</h1><pre class="source lang-java linenums">/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
+ */
+package ph.com.guanzongroup.cas.fund.ui;
+
+import org.guanzon.appdriver.agent.screen.ScreenFooter;
+import org.guanzon.appdriver.agent.screen.ScreenAccess;
+import org.guanzon.appdriver.agent.screen.ScreenSignals;
+import org.guanzon.appdriver.agent.screen.ScreenInterface;
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView;
+import java.net.URL;
+import java.sql.SQLException;
+import java.text.ParseException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
+import org.guanzon.appdriver.base.GRiderCAS;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.LogWrapper;
+import org.json.simple.JSONObject;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javafx.application.Platform;
+import javafx.beans.property.ReadOnlyBooleanPropertyBase;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.concurrent.Task;
+import javafx.event.EventHandler;
+import javafx.geometry.Pos;
+import javafx.scene.control.ProgressIndicator;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.cell.PropertyValueFactory;
+import static javafx.scene.input.KeyCode.DOWN;
+import static javafx.scene.input.KeyCode.ENTER;
+import static javafx.scene.input.KeyCode.F3;
+import static javafx.scene.input.KeyCode.TAB;
+import static javafx.scene.input.KeyCode.UP;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.StackPane;
+import org.guanzon.appdriver.agent.ShowMessageFX;
+import org.guanzon.appdriver.base.CommonUtils;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.constant.UserRight;
+import ph.com.guanzongroup.cas.fund.tbj.constant.TBJ_Constant;
+import ph.com.guanzongroup.cas.fund.ui.model.ModelTableDetail;
+import ph.com.guanzongroup.cas.fund.ui.utility.CustomCommonUtil;
+import ph.com.guanzongroup.cas.fund.ui.utility.JFXUtil;
+
+/**
+ * FXML Controller class for the TBJ (Transaction Book Journal) Parameter settings.
+ * * &lt;p&gt;This controller manages the user interface and business logic integration for 
+ * configuring system parameters. It facilitates the mapping of transaction sources, 
+ * database tables, and account titles (Debit/Credit) to specific journal entries.&lt;/p&gt;
+ * * &lt;h3&gt;Key Responsibilities:&lt;/h3&gt;
+ * &lt;ul&gt;
+ * &lt;li&gt;&lt;b&gt;State Management:&lt;/b&gt; Orchestrates transitions between Edit Modes (Add New, Update, Ready).&lt;/li&gt;
+ * &lt;li&gt;&lt;b&gt;Data Synchronization:&lt;/b&gt; Coordinates data flow between the FXML view components 
+ * and the underlying {@link ph.com.guanzongroup.cas.fund.tbj.services.TBJControllers} business logic.&lt;/li&gt;
+ * &lt;li&gt;&lt;b&gt;Search &amp; Lookup:&lt;/b&gt; Implements contextual search functionality for Industry, 
+ * Company, Category, and Chart of Accounts.&lt;/li&gt;
+ * &lt;li&gt;&lt;b&gt;Validation:&lt;/b&gt; Ensures data integrity for required fields and status-based 
+ * record locking (Open vs. Confirmed status).&lt;/li&gt;
+ * &lt;/ul&gt;
+ * * &lt;p&gt;This class implements {@link ScreenInterface} to allow the parent application 
+ * to inject global application drivers (GRider) and context IDs (Industry/Company).&lt;/p&gt;
+ * 
+ * @author Teejei De Celis (mdot223)
+ * @since 2026-02-05
+ * @startDate 2026-02-05
+ * @endDate   2026-02-06
+ * @version 1.0
+ * @see Initializable
+ * @see ph.com.guanzongroup.integsys.views.ScreenInterface
+ */
+<span class="nc" id="L92">public class TBJ_ParameterController implements Initializable, ScreenInterface {</span>
+
+    /** cas-app's &quot;close this tab&quot; (integsys used unloadForm). */
+    private Runnable poOnClose;
+
+    @Override
+    public void setOnClose(Runnable foOnClose) {
+<span class="nc" id="L99">        poOnClose = foOnClose;</span>
+<span class="nc" id="L100">    }</span>
+
+    /** Closes the screen: cas-app's tab, else the window it is in. */
+    private void closeScreen(javafx.scene.Node foNode) {
+<span class="nc bnc" id="L104" title="All 2 branches missed.">        if (poOnClose != null) {</span>
+<span class="nc" id="L105">            poOnClose.run();</span>
+<span class="nc bnc" id="L106" title="All 2 branches missed.">        } else if (foNode.getScene() != null) {</span>
+<span class="nc" id="L107">            ((javafx.stage.Stage) foNode.getScene().getWindow()).close();</span>
+        }
+<span class="nc" id="L109">    }</span>
+
+    private GRiderCAS poApp;
+    private FundScreenControllers poTBJControllers;
+<span class="nc" id="L113">    private String psFormName = &quot;TBJ Parameter&quot;;</span>
+    private LogWrapper logWrapper;
+    private int pnEditMode;
+    private JSONObject poJSON;
+<span class="nc" id="L117">    private String psIndustryID = &quot;&quot;;</span>
+<span class="nc" id="L118">    private String psCompanyID = &quot;&quot;;</span>
+<span class="nc" id="L119">    private String psCategoryID = &quot;&quot;;</span>
+<span class="nc" id="L120">    private int pnSelectedDetail = 0;</span>
+<span class="nc" id="L121">    private String psActiveField = &quot;&quot;;</span>
+<span class="nc" id="L122">    private ObservableList&lt;ModelTableDetail&gt; detail_data = FXCollections.observableArrayList();</span>
+
+<span class="nc" id="L124">    ObservableList&lt;String&gt; AccountType = FXCollections.observableArrayList(</span>
+            &quot;Debit&quot;,
+            &quot;Credit&quot;);
+
+    @FXML
+    private AnchorPane AnchorMain,
+            apBrowse,
+            apButton,
+            apMaster,
+            apDetail,
+            apTableDetail;
+
+    @FXML
+    private TextField tfSearchTransaction,
+            tfSearchSource,
+            tfSourceCode,
+            tfCategory,
+            tfTransactionNo,
+            tfFieldName,
+            tfAccountTitle,
+            tfTableName,
+            tfIndustry;
+
+    @FXML
+    private TextArea taRemarks;
+
+    @FXML
+    private Label lblSource,
+            lblStatus;
+
+    @FXML
+    private Button btnBrowse,
+            btnNew,
+            btnUpdate,
+            btnSave,
+            btnCancel,
+            btnClose,
+            btnVoid,
+            btnConfirm;
+
+    @FXML
+    private FontAwesomeIconView btnStatusGlyph;
+
+    @FXML
+    private CheckBox cbIsRequired,
+            cbIsActive;
+
+    @FXML
+    private ComboBox cmbAccountType;
+
+    @FXML
+    private TableView&lt;ModelTableDetail&gt; tblDetails;
+
+    @FXML
+    private TableColumn&lt;ModelTableDetail, String&gt; index00,
+            index01,
+            index02,
+            index03,
+            index04,
+            index05,
+            index06;
+
+    /**
+     * Sets the GRider application driver instance.
+     *
+     * * @param foValue The GRider instance.
+     */
+    /** cas-app asks before closing the tab or switching while a transaction is new or being edited. */
+    @Override
+    public boolean hasUnsavedChanges() {
+<span class="nc bnc" id="L194" title="All 4 branches missed.">        return pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE;</span>
+    }
+
+    @Override
+    public void setGRider(GRiderCAS foValue) {
+<span class="nc" id="L199">        poApp = foValue;</span>
+<span class="nc" id="L200">        JFXUtil.setApplicationDriver(foValue); //integsys' JFXUtil read GUI.oApp</span>
+<span class="nc" id="L201">    }</span>
+
+    /**
+     * Sets the Industry ID for the transaction context.
+     *
+     * * @param fsValue The industry ID.
+     */
+    @Override
+    public void setIndustryID(String fsValue) {
+<span class="nc" id="L210">        psIndustryID = fsValue;</span>
+<span class="nc" id="L211">    }</span>
+
+    /**
+     * Sets the Company ID for the transaction context.
+     *
+     * * @param fsValue The company ID.
+     */
+    @Override
+    public void setCompanyID(String fsValue) {
+<span class="nc" id="L220">        psCompanyID = fsValue;</span>
+<span class="nc" id="L221">    }</span>
+
+    /**
+     * Sets the Category ID for the transaction context.
+     *
+     * * @param fsValue The category ID.
+     */
+    @Override
+    public void setCategoryID(String fsValue) {
+<span class="nc" id="L230">        psCategoryID = fsValue;</span>
+<span class="nc" id="L231">    }</span>
+
+    /**
+     * Initializes the controller class after its root element has been
+     * completely processed.
+     * &lt;p&gt;
+     * This method sets up the initial UI state and internal data structures by:
+     * &lt;ul&gt;
+     * &lt;li&gt;&lt;b&gt;UI Cleanup:&lt;/b&gt; Invoking {@link #ClearAll()} to reset all text
+     * fields and variables.&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Object Lifecycle:&lt;/b&gt; Initializing core controller objects via
+     * {@link #initializeObject()}.&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Event Wiring:&lt;/b&gt; Binding action listeners to buttons, checkboxes,
+     * and table interactions.&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Component Setup:&lt;/b&gt; Configuring the TableView columns and focus
+     * listeners.&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Default State:&lt;/b&gt; Using {@link Platform#runLater} to
+     * programmatically trigger the 'New' button action, ensuring the form
+     * starts in &quot;Add New&quot; mode once the layout is ready.&lt;/li&gt;
+     * &lt;/ul&gt;
+     *
+     * * @param url The location used to resolve relative paths for the root
+     * object.
+     * @param rb The resources used to localize the root object.
+     */
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        // TODO
+<span class="nc" id="L259">        ClearAll();</span>
+<span class="nc" id="L260">        initComboBox();</span>
+<span class="nc" id="L261">        initializeObject();</span>
+<span class="nc" id="L262">        initButtonsClickActions();</span>
+<span class="nc" id="L263">        initFields();</span>
+<span class="nc" id="L264">        initTableDetail();</span>
+<span class="nc" id="L265">        initCheckBox();</span>
+<span class="nc" id="L266">        ScreenFooter.showCompany(lblSource, poApp, psCompanyID);</span>
+<span class="nc" id="L267">        Platform.runLater(() -&gt; btnNew.fire());</span>
+        //user access: hide the buttons of the actions this user may not use (keys as in FundScreens)
+<span class="nc" id="L269">        ScreenAccess.of(poApp, this)</span>
+<span class="nc" id="L270">                .action(&quot;NEW&quot;, btnNew)</span>
+<span class="nc" id="L271">                .action(&quot;UPDATE&quot;, btnUpdate)</span>
+<span class="nc" id="L272">                .action(&quot;CONFIRM&quot;, btnConfirm)</span>
+<span class="nc" id="L273">                .action(&quot;VOID&quot;, btnVoid)</span>
+<span class="nc" id="L274">                .apply();</span>
+<span class="nc" id="L275">    }</span>
+
+    /**
+     * Initializes the TBJ controller and transaction objects.
+     */
+    private void initializeObject() {
+        try {
+<span class="nc" id="L282">            LogWrapper logWrapper = new LogWrapper(&quot;CAS&quot;, System.getProperty(&quot;sys.default.path.temp&quot;) + &quot;cas-error.log&quot;);</span>
+<span class="nc" id="L283">            poTBJControllers = new FundScreenControllers(poApp, logWrapper);</span>
+<span class="nc" id="L284">            poJSON = poTBJControllers.TBJParameter().InitTransaction();</span>
+<span class="nc" id="L285">            poTBJControllers.TBJParameter().setTransactionStatus(&quot;130&quot;);</span>
+//            poTBJControllers.TBJParameter().Master().setIndustryID(psIndustryID);
+//            lblSource.setText(poGLControllers.PaymentRequest().Master().Company().getCompanyName() + &quot; - &quot; + poGLControllers.PaymentRequest().Master().Industry().getDescription());
+<span class="nc" id="L288">        } catch (SQLException | GuanzonException ex) {</span>
+<span class="nc" id="L289">            Logger.getLogger(TBJ_ParameterController.class.getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L290">        }</span>
+<span class="nc" id="L291">    }</span>
+
+    /**
+     * Dynamically adjusts the visibility and layout management of toolbar
+     * buttons based on the current edit mode and transaction status.
+     * &lt;p&gt;
+     * This method implements a state-driven UI pattern:
+     * &lt;ul&gt;
+     * &lt;li&gt;&lt;b&gt;Edit Modes (ADDNEW/UPDATE):&lt;/b&gt; Hides navigation buttons (Browse,
+     * New, Close) and displays action buttons (Save, Cancel).&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Ready Mode:&lt;/b&gt; Displays the &quot;Update&quot; button to allow transitions
+     * into edit mode.&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Status-Based Controls:&lt;/b&gt;
+     * &lt;ul&gt;
+     * &lt;li&gt;If the transaction is {@code OPEN}, it reveals &quot;Void&quot; and &quot;Confirm&quot;
+     * buttons.&lt;/li&gt;
+     * &lt;li&gt;If the transaction is {@code CONFIRMED}, it only reveals the &quot;Void&quot;
+     * button, as confirmation has already occurred.&lt;/li&gt;
+     * &lt;/ul&gt;
+     * &lt;/li&gt;
+     * &lt;/ul&gt;
+     * &lt;p&gt;
+     * &lt;b&gt;Technical Note:&lt;/b&gt; Uses {@code CustomCommonUtil} to sync both the
+     * {@code visible} property (visual presence) and the {@code managed}
+     * property (space reservation in the layout container).&lt;/p&gt;
+     *
+     * * @param fnEditMode The current state of the form as defined in
+     * {@link EditMode}.
+     */
+    private void initButtons(int fnEditMode) {
+        try {
+<span class="nc bnc" id="L322" title="All 4 branches missed.">            boolean lbShow = (fnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE);</span>
+
+<span class="nc bnc" id="L324" title="All 2 branches missed.">            CustomCommonUtil.setVisible(!lbShow, btnBrowse, btnClose, btnNew);</span>
+<span class="nc bnc" id="L325" title="All 2 branches missed.">            CustomCommonUtil.setManaged(!lbShow, btnBrowse, btnClose, btnNew);</span>
+
+<span class="nc" id="L327">            CustomCommonUtil.setVisible(lbShow, btnSave, btnCancel, btnVoid, btnConfirm);</span>
+<span class="nc" id="L328">            CustomCommonUtil.setManaged(lbShow, btnSave, btnCancel, btnVoid, btnConfirm);</span>
+
+<span class="nc" id="L330">            CustomCommonUtil.setVisible(false, btnUpdate, btnVoid, btnConfirm);</span>
+<span class="nc" id="L331">            CustomCommonUtil.setManaged(false, btnUpdate, btnVoid, btnConfirm);</span>
+<span class="nc bnc" id="L332" title="All 2 branches missed.">            if (fnEditMode == EditMode.READY) {</span>
+<span class="nc" id="L333">                CustomCommonUtil.setVisible(true, btnUpdate);</span>
+<span class="nc" id="L334">                CustomCommonUtil.setManaged(true, btnUpdate);</span>
+<span class="nc bnc" id="L335" title="All 2 branches missed.">                if (poTBJControllers.TBJParameter().Master().getTransactionStatus().equals(TBJ_Constant.OPEN)) {</span>
+<span class="nc" id="L336">                    CustomCommonUtil.setVisible(true, btnVoid, btnConfirm);</span>
+<span class="nc" id="L337">                    CustomCommonUtil.setManaged(true, btnVoid, btnConfirm);</span>
+<span class="nc bnc" id="L338" title="All 2 branches missed.">                } else if (poTBJControllers.TBJParameter().Master().getTransactionStatus().equals(TBJ_Constant.CONFIRMED)) {</span>
+<span class="nc" id="L339">                    CustomCommonUtil.setVisible(true, btnVoid);</span>
+<span class="nc" id="L340">                    CustomCommonUtil.setManaged(true, btnVoid);</span>
+                }
+            }
+<span class="nc bnc" id="L343" title="All 2 branches missed.">            if(poTBJControllers.TBJParameter().Master().getTransactionStatus().equals(TBJ_Constant.VOID)){</span>
+<span class="nc" id="L344">                CustomCommonUtil.setVisible(false, btnUpdate);</span>
+<span class="nc" id="L345">                CustomCommonUtil.setManaged(false, btnUpdate);</span>
+            }
+<span class="nc" id="L347">        } catch (SQLException | GuanzonException ex) {</span>
+<span class="nc" id="L348">            Logger.getLogger(TBJ_ParameterController.class.getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L349">        }</span>
+<span class="nc" id="L350">    }</span>
+
+    /**
+     * Aggregates and assigns action event handlers to the form's primary
+     * command buttons.
+     * &lt;p&gt;
+     * This method streamlines the initialization process by:
+     * &lt;ul&gt;
+     * &lt;li&gt;Collecting all toolbar buttons (Browse, New, Update, Save, Cancel,
+     * and Close) into a unified {@link List}.&lt;/li&gt;
+     * &lt;li&gt;Iteratively applying the {@link #handleButtonAction(ActionEvent)}
+     * reference to each button's {@code setOnAction} property.&lt;/li&gt;
+     * &lt;/ul&gt;
+     * &lt;p&gt;
+     * &lt;b&gt;Design Note:&lt;/b&gt; Using a list-based assignment ensures that all
+     * primary interactions follow a consistent execution path through the
+     * central dispatcher, making the code easier to maintain and debug.&lt;/p&gt;
+     */
+    private void initButtonsClickActions() {
+<span class="nc" id="L369">        List&lt;Button&gt; buttons = Arrays.asList(btnBrowse, btnNew, btnUpdate, btnSave, btnCancel, btnClose,btnConfirm,btnVoid);</span>
+<span class="nc" id="L370">        buttons.forEach(button -&gt; button.setOnAction(this::handleButtonAction));</span>
+<span class="nc" id="L371">    }</span>
+
+    /**
+     * Central event handler for all button-driven actions in the interface.
+     * &lt;p&gt;
+     * This method manages the high-level workflow of the transaction parameter
+     * form, including lifecycle transitions and data persistence. Key
+     * functionalities include:
+     * &lt;ul&gt;
+     * &lt;li&gt;&lt;b&gt;Navigation &amp; Cleanup:&lt;/b&gt; Handles form closure with confirmation
+     * and clearing of UI states during cancellations.&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Transaction Lifecycle:&lt;/b&gt; Manages &quot;New&quot;, &quot;Update&quot;, &quot;Save&quot;,
+     * &quot;Confirm&quot;, and &quot;Void&quot; operations by communicating with the business logic
+     * controller.&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Search (Browse):&lt;/b&gt; Executes context-sensitive searches based on
+     * {@code psActiveField} (e.g., searching by Transaction vs. Source).&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;User Permissions:&lt;/b&gt; Implements logic to prompt for immediate
+     * confirmation after saving if the user has sufficient access levels (above
+     * {@code ENCODER}).&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;State Synchronization:&lt;/b&gt; Automatically refreshes button
+     * visibility and field editability by invoking {@link #initButtons} and
+     * {@link #initFields} after every successful action.&lt;/li&gt;
+     * &lt;/ul&gt;
+     * &lt;p&gt;
+     * &lt;b&gt;Implementation Note:&lt;/b&gt; Uses {@code poJSON} results from the
+     * controller to determine success or failure, displaying visual feedback
+     * via {@link ShowMessageFX}.&lt;/p&gt;
+     *
+     * * @param event The {@link ActionEvent} triggered by the user
+     * interaction.
+     * @throws SQLException If database communication fails during transaction
+     * updates.
+     * @throws GuanzonException If business rule violations occur.
+     * @throws CloneNotSupportedException If object cloning fails during state
+     * transitions.
+     */
+    private void handleButtonAction(ActionEvent event) {
+        try {
+<span class="nc" id="L409">            String lsButton = ((Button) event.getSource()).getId();</span>
+<span class="nc bnc" id="L410" title="All 9 branches missed.">            switch (lsButton) {</span>
+                case &quot;btnClose&quot;:
+<span class="nc bnc" id="L412" title="All 2 branches missed.">                    if (ShowMessageFX.YesNo(&quot;Are you sure you want to close this form?&quot;, psFormName, null)) {</span>
+<span class="nc" id="L413">                        closeScreen(AnchorMain);</span>
+                    }
+                    break;
+                case &quot;btnBrowse&quot;:
+<span class="nc bnc" id="L417" title="All 3 branches missed.">                    switch (psActiveField) {</span>
+                        case &quot;tfSearchTransaction&quot;:
+                        case &quot;&quot;:
+<span class="nc" id="L420">                            poJSON = poTBJControllers.TBJParameter().SearchTransaction(tfSearchTransaction.getText(), psActiveField);</span>
+<span class="nc" id="L421">                            break;</span>
+                        case &quot;tfSearchSource&quot;:
+<span class="nc" id="L423">                            poJSON = poTBJControllers.TBJParameter().SearchTransaction(tfSearchSource.getText(), psActiveField);</span>
+                            break;
+                    }
+<span class="nc bnc" id="L426" title="All 2 branches missed.">                    if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L427">                        ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
+<span class="nc" id="L428">                        return;</span>
+                    }
+<span class="nc" id="L430">                    pnEditMode = poTBJControllers.TBJParameter().getEditMode();</span>
+<span class="nc" id="L431">                    loadTableDetail();</span>
+<span class="nc" id="L432">                    LoadMaster();</span>
+<span class="nc" id="L433">                    LoadDetail();</span>
+<span class="nc" id="L434">                    break;</span>
+                case &quot;btnNew&quot;:
+<span class="nc" id="L436">                    ClearAll();</span>
+<span class="nc" id="L437">                    poJSON = poTBJControllers.TBJParameter().NewTransaction();</span>
+<span class="nc bnc" id="L438" title="All 2 branches missed.">                    if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L439">                        ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
+<span class="nc" id="L440">                        return;</span>
+                    }
+<span class="nc" id="L442">                    pnEditMode = poTBJControllers.TBJParameter().getEditMode();</span>
+
+<span class="nc" id="L444">                    loadTableDetail();</span>
+<span class="nc" id="L445">                    LoadMaster();</span>
+<span class="nc" id="L446">                    LoadDetail();</span>
+<span class="nc" id="L447">                    initButtons(pnEditMode);</span>
+<span class="nc" id="L448">                    break;</span>
+                case &quot;btnUpdate&quot;:
+<span class="nc bnc" id="L450" title="All 2 branches missed.">                    if(poTBJControllers.TBJParameter().Master().getTransactionNo()== null ||</span>
+<span class="nc bnc" id="L451" title="All 2 branches missed.">                            poTBJControllers.TBJParameter().Master().getTransactionNo().isEmpty()){</span>
+<span class="nc" id="L452">                        ShowMessageFX.Warning(&quot;No transaction was loaded. &quot;, psFormName, null);</span>
+<span class="nc" id="L453">                        return;</span>
+                    }
+                    
+<span class="nc" id="L456">                    poJSON = poTBJControllers.TBJParameter().UpdateTransaction();</span>
+<span class="nc bnc" id="L457" title="All 2 branches missed.">                    if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L458">                        ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
+<span class="nc" id="L459">                        return;</span>
+                    }
+<span class="nc" id="L461">                    pnEditMode = poTBJControllers.TBJParameter().getEditMode();</span>
+<span class="nc" id="L462">                    LoadMaster();</span>
+<span class="nc" id="L463">                    LoadDetail();</span>
+<span class="nc" id="L464">                    loadTableDetail();</span>
+<span class="nc" id="L465">                    initButtons(pnEditMode);</span>
+<span class="nc" id="L466">                    break;</span>
+                case &quot;btnCancel&quot;:
+<span class="nc bnc" id="L468" title="All 2 branches missed.">                    if (ShowMessageFX.YesNo(&quot;Are you sure you want to cancel? \nAny data you have entered will not be saved.&quot;, psFormName,null )) {</span>
+<span class="nc" id="L469">                        ClearAll();</span>
+<span class="nc" id="L470">                        pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L471">                        initButtons(pnEditMode);</span>
+                    }
+                    break;
+                case &quot;btnSave&quot;:
+<span class="nc" id="L475">                    poJSON = ScreenSignals.changed(poTBJControllers.TBJParameter().SaveTransaction());</span>
+<span class="nc bnc" id="L476" title="All 2 branches missed.">                    if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L477">                        ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
+<span class="nc" id="L478">                        return;</span>
+                    }
+<span class="nc" id="L480">                    ShowMessageFX.Information((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
+<span class="nc bnc" id="L481" title="All 2 branches missed.">                    if (poApp.getUserLevel() &gt; UserRight.ENCODER) {</span>
+<span class="nc bnc" id="L482" title="All 2 branches missed.">                        if (ShowMessageFX.YesNo(null, psFormName, &quot;Do you want to confirm this transaction?&quot;)) {</span>
+                            try {
+<span class="nc" id="L484">                                poJSON = ScreenSignals.changed(poTBJControllers.TBJParameter().ConfirmTransaction(&quot;&quot;));</span>
+<span class="nc" id="L485">                            } catch (ParseException ex) {</span>
+<span class="nc" id="L486">                                Logger.getLogger(TBJ_ParameterController.class.getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L487">                            }</span>
+<span class="nc bnc" id="L488" title="All 2 branches missed.">                            if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L489">                                ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
+<span class="nc" id="L490">                                return;</span>
+                            }
+<span class="nc" id="L492">                            ShowMessageFX.Information((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
+                        }
+                    }
+
+<span class="nc" id="L496">                    ClearAll();</span>
+<span class="nc" id="L497">                    btnNew.fire();</span>
+<span class="nc" id="L498">                    break;</span>
+
+                case &quot;btnVoid&quot;:
+                    try {
+<span class="nc" id="L502">                    poJSON = ScreenSignals.changed(poTBJControllers.TBJParameter().VoidTransaction(&quot;&quot;));</span>
+
+<span class="nc bnc" id="L504" title="All 2 branches missed.">                    if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L505">                        ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
+<span class="nc" id="L506">                        return;</span>
+                    }
+<span class="nc" id="L508">                    ShowMessageFX.Information((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
+<span class="nc" id="L509">                        ClearAll();</span>
+<span class="nc" id="L510">                        btnNew.fire();</span>
+<span class="nc" id="L511">                } catch (ParseException ex) {</span>
+<span class="nc" id="L512">                    Logger.getLogger(TBJ_ParameterController.class.getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L513">                }</span>
+<span class="nc" id="L514">                break;</span>
+                case &quot;btnConfirm&quot;:
+                    try {
+<span class="nc" id="L517">                    poJSON = ScreenSignals.changed(poTBJControllers.TBJParameter().ConfirmTransaction(&quot;&quot;));</span>
+
+<span class="nc bnc" id="L519" title="All 2 branches missed.">                    if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L520">                        ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
+<span class="nc" id="L521">                        return;</span>
+                    }
+<span class="nc" id="L523">                    ShowMessageFX.Information((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
+<span class="nc" id="L524">                        ClearAll();</span>
+<span class="nc" id="L525">                        btnNew.fire();</span>
+<span class="nc" id="L526">                } catch (ParseException ex) {</span>
+<span class="nc" id="L527">                    Logger.getLogger(TBJ_ParameterController.class.getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L528">                    ShowMessageFX.Error(ex.getMessage(), psFormName, null);</span>
+<span class="nc" id="L529">                }</span>
+<span class="nc" id="L530">                break;</span>
+
+                default:
+<span class="nc" id="L533">                    ShowMessageFX.Warning(&quot;Please contact admin to assist about no button available&quot;, psFormName, null);</span>
+                    break;
+            }
+<span class="nc" id="L536">            initButtons(pnEditMode);</span>
+<span class="nc" id="L537">            initFields();</span>
+<span class="nc" id="L538">        } catch (CloneNotSupportedException | SQLException | GuanzonException ex) {</span>
+<span class="nc" id="L539">            Logger.getLogger(TBJ_ParameterController.class.getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L540">            ShowMessageFX.Error(ex.getMessage(), psFormName, psFormName);</span>
+<span class="nc" id="L541">        }</span>
+<span class="nc" id="L542">    }</span>
+
+    /**
+     * Orchestrates the initialization of UI component states, event listeners,
+     * and styling.
+     * &lt;p&gt;
+     * This method is responsible for the dynamic behavior of the form based on
+     * the current {@code pnEditMode} and the transaction's status. It performs
+     * the following:
+     * &lt;ul&gt;
+     * &lt;li&gt;&lt;b&gt;State Management:&lt;/b&gt; Enables or disables input fields
+     * (TextFields, CheckBoxes, ComboBoxes) based on whether the form is in an
+     * editable mode (ADDNEW or UPDATE).&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Conditional Logic:&lt;/b&gt;
+     * &lt;ul&gt;
+     * &lt;li&gt;If the transaction is {@code CONFIRMED}, it locks the master panel
+     * and limits interaction to specific detail fields like the 'Active'
+     * checkbox.&lt;/li&gt;
+     * &lt;li&gt;If the transaction is {@code OPEN} or the mode is {@code READY},
+     * specific controls like the 'Active' checkbox are further restricted.&lt;/li&gt;
+     * &lt;/ul&gt;
+     * &lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Event Binding:&lt;/b&gt;
+     * &lt;ul&gt;
+     * &lt;li&gt;Attaches {@link #txtField_KeyPressed(KeyEvent)} to all primary input
+     * fields.&lt;/li&gt;
+     * &lt;li&gt;Applies {@code txtArea_Focus} and {@code txtField_Focus} listeners
+     * via {@link JFXUtil}.&lt;/li&gt;
+     * &lt;li&gt;Assigns the {@link #'comboBoxActionListener'} and configures the
+     * ComboBox cell styling.&lt;/li&gt;
+     * &lt;li&gt;Sets the mouse click handler for the {@code tblDetails}
+     * {@link TableView}.&lt;/li&gt;
+     * &lt;/ul&gt;
+     * &lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Utility Integration:&lt;/b&gt; Utilizes {@code makeClearableReadOnly} to
+     * ensure the Field Name cannot be typed into manually while still allowing
+     * clearance.&lt;/li&gt;
+     * &lt;/ul&gt;
+     *
+     * * @throws SQLException If a database error occurs while checking
+     * transaction status.
+     * @throws GuanzonException If a business logic error occurs during
+     * initialization.
+     */
+    private void initFields() {
+        try {
+            //        try {
+<span class="nc bnc" id="L589" title="All 4 branches missed.">            boolean isEditable = (pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE);</span>
+<span class="nc bnc" id="L590" title="All 2 branches missed.">            JFXUtil.setDisabled(!isEditable,</span>
+                    tfSourceCode,
+                    tfCategory,
+                    tfTransactionNo,
+                    tfFieldName,
+                    tfAccountTitle,
+                    tfTableName,
+                    cbIsActive,
+                    cbIsRequired,
+                    cmbAccountType,
+                    taRemarks,
+                    tfIndustry
+            );
+
+<span class="nc bnc" id="L604" title="All 2 branches missed.">            if (pnEditMode == EditMode.ADDNEW) {</span>
+<span class="nc" id="L605">                apMaster.setDisable(false);</span>
+<span class="nc" id="L606">                apDetail.setDisable(false);</span>
+<span class="nc" id="L607">                cbIsActive.setDisable(isEditable);</span>
+<span class="nc bnc" id="L608" title="All 4 branches missed.">            } else if (pnEditMode == EditMode.UPDATE &amp;&amp; TBJ_Constant.CONFIRMED.equals(poTBJControllers.TBJParameter().Master().getTransactionStatus())) {</span>
+<span class="nc" id="L609">                JFXUtil.setDisabledExcept(true,</span>
+                        apMaster,
+                        taRemarks);
+<span class="nc" id="L612">                JFXUtil.setDisabledExcept(true,</span>
+                        apDetail,
+                        cbIsActive);
+
+<span class="nc bnc" id="L616" title="All 2 branches missed.">                if (poTBJControllers.TBJParameter().Detail(pnSelectedDetail).getEditMode() == EditMode.ADDNEW) {</span>
+<span class="nc" id="L617">                    JFXUtil.setDisabledExcept(false,</span>
+                            apDetail);
+                }
+<span class="nc bnc" id="L620" title="All 4 branches missed.">            } else if (pnEditMode == EditMode.UPDATE &amp;&amp; TBJ_Constant.OPEN.equals(poTBJControllers.TBJParameter().Master().getTransactionStatus())) {</span>
+<span class="nc" id="L621">                apMaster.setDisable(false);</span>
+<span class="nc" id="L622">                apDetail.setDisable(false);</span>
+            }
+
+<span class="nc" id="L625">            List&lt;TextField&gt; loTxtField = Arrays.asList(tfTableName, tfIndustry,tfCategory, tfSourceCode, tfAccountTitle, tfFieldName);</span>
+<span class="nc" id="L626">            loTxtField.forEach(tf -&gt; tf.setOnKeyPressed(event -&gt; txtField_KeyPressed(event)));</span>
+
+<span class="nc" id="L628">            JFXUtil.setFocusListener(txtArea_Focus, taRemarks);</span>
+<span class="nc" id="L629">            JFXUtil.setFocusListener(txtField_Focus, tfSearchSource, tfSearchTransaction);</span>
+
+<span class="nc" id="L631">            tblDetails.setOnMouseClicked(this::tblDetails_Clicked);</span>
+<span class="nc" id="L632">            makeClearableReadOnly(tfFieldName);</span>
+<span class="nc" id="L633">        } catch (SQLException | GuanzonException ex) {</span>
+<span class="nc" id="L634">            Logger.getLogger(TBJ_ParameterController.class.getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L635">            ShowMessageFX.Error(ex.getMessage(), psFormName, null);</span>
+<span class="nc" id="L636">        }</span>
+
+<span class="nc" id="L638">    }</span>
+
+    /**
+     * Initializes the Account Type ComboBox and binds it to the detail model.
+     * &lt;p&gt;
+     * This method performs the following:
+     * &lt;ul&gt;
+     * &lt;li&gt;&lt;b&gt;Data Binding:&lt;/b&gt; Assigns the {@code AccountType} ObservableList
+     * (e.g., &quot;Debit&quot;, &quot;Credit&quot;) as the data source of
+     * {@code cmbAccountType}.&lt;/li&gt;
+     *
+     * &lt;li&gt;&lt;b&gt;UI Styling:&lt;/b&gt; Applies custom styling using
+     * {@code JFXUtil.initComboBoxCellDesignColor}.&lt;/li&gt;
+     *
+     * &lt;li&gt;&lt;b&gt;Selection Handling:&lt;/b&gt; Attaches an {@code setOnAction} listener
+     * that captures the selected index whenever the user changes the
+     * value.&lt;/li&gt;
+     *
+     * &lt;li&gt;&lt;b&gt;Model Update:&lt;/b&gt; Updates the currently selected detail record by
+     * setting {@code setAccountType} using the selected index (stored as a
+     * {@link String}).&lt;/li&gt;
+     *
+     * &lt;li&gt;&lt;b&gt;UI Refresh:&lt;/b&gt; Calls {@link #loadTableDetail()} to refresh the
+     * TableView and reflect the updated account type selection.&lt;/li&gt;
+     * &lt;/ul&gt;
+     *
+     * &lt;p&gt;
+     * &lt;b&gt;Safety Check:&lt;/b&gt; Ensures that {@code pnSelectedDetail} is valid
+     * (greater than or equal to 0) before applying updates.&lt;/p&gt;
+     *
+     * &lt;p&gt;
+     * &lt;b&gt;Error Handling:&lt;/b&gt; Catches and logs {@link SQLException} and
+     * {@link GuanzonException} to prevent application crashes during data/model
+     * updates.&lt;/p&gt;
+     */
+    private void initComboBox(){
+<span class="nc" id="L674">        cmbAccountType.setItems(AccountType); // your ObservableList</span>
+<span class="nc" id="L675">        JFXUtil.initComboBoxCellDesignColor(&quot;#FF8201&quot;, cmbAccountType);</span>
+
+        // Attach combo box listener
+<span class="nc" id="L678">        cmbAccountType.setOnAction(event -&gt; {</span>
+            try {
+<span class="nc bnc" id="L680" title="All 2 branches missed.">                if (pnSelectedDetail &gt;= 0) { // safety check</span>
+<span class="nc bnc" id="L681" title="All 2 branches missed.">                    if(cmbAccountType.getSelectionModel().getSelectedIndex() == 0){</span>
+<span class="nc" id="L682">                            poTBJControllers.TBJParameter()</span>
+<span class="nc" id="L683">                                .Detail(pnSelectedDetail)</span>
+<span class="nc" id="L684">                                .setAccountType(&quot;D&quot;);</span>
+<span class="nc bnc" id="L685" title="All 2 branches missed.">                    }else if(cmbAccountType.getSelectionModel().getSelectedIndex() == 1){</span>
+<span class="nc" id="L686">                            poTBJControllers.TBJParameter()</span>
+<span class="nc" id="L687">                                .Detail(pnSelectedDetail)</span>
+<span class="nc" id="L688">                                .setAccountType(&quot;C&quot;);</span>
+                    }
+<span class="nc" id="L690">                    poJSON = poTBJControllers.TBJParameter().checkDuplicateDetail();</span>
+<span class="nc bnc" id="L691" title="All 2 branches missed.">                    if (!&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L692">                        ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
+<span class="nc" id="L693">                        return;</span>
+                    }
+<span class="nc" id="L695">                    loadTableDetail(); // refresh table after change</span>
+                }
+<span class="nc" id="L697">            } catch (SQLException | GuanzonException ex) {</span>
+<span class="nc" id="L698">                Logger.getLogger(TBJ_ParameterController.class.getName())</span>
+<span class="nc" id="L699">                        .log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L700">                ShowMessageFX.Error(ex.getMessage(), psFormName, null);</span>
+<span class="nc" id="L701">            }</span>
+<span class="nc" id="L702">        });</span>
+<span class="nc" id="L703">        JFXUtil.initComboBoxCellDesignColor(&quot;#FF8201&quot;, cmbAccountType);</span>
+    
+<span class="nc" id="L705">    }</span>
+
+
+    /**
+     * A focus change listener for {@link TextField} components that tracks the
+     * currently active search field.
+     * &lt;p&gt;
+     * Utilizing {@code JFXUtil.FocusListener}, this handler specifically
+     * targets &quot;Lost Focus&quot; events to update the {@code psActiveField} state
+     * variable. This tracking is essential for:
+     * &lt;ul&gt;
+     * &lt;li&gt;Identifying which search criteria (Transaction vs. Source) should be
+     * prioritized during global search executions.&lt;/li&gt;
+     * &lt;li&gt;Maintaining state for context-sensitive keyboard shortcuts.&lt;/li&gt;
+     * &lt;/ul&gt;
+     * &lt;p&gt;
+     * &lt;b&gt;Managed Fields:&lt;/b&gt;&lt;/p&gt;
+     * &lt;ul&gt;
+     * &lt;li&gt;{@code tfSearchTransaction}: Sets active field for transaction-based
+     * lookups.&lt;/li&gt;
+     * &lt;li&gt;{@code tfSearchSource}: Sets active field for source-based
+     * lookups.&lt;/li&gt;
+     * &lt;/ul&gt;
+     */
+<span class="nc" id="L729">    ChangeListener&lt;Boolean&gt; txtField_Focus = JFXUtil.FocusListener(TextField.class,</span>
+            (lsID, lsValue) -&gt; {
+                /* Lost Focus */
+<span class="nc bnc" id="L732" title="All 3 branches missed.">                switch (lsID) {</span>
+                    case &quot;tfSearchTransaction&quot;:
+<span class="nc" id="L734">                        psActiveField = lsID;</span>
+<span class="nc" id="L735">                        break;</span>
+                    case &quot;tfSearchSource&quot;:
+<span class="nc" id="L737">                        psActiveField = lsID;</span>
+                        break;
+                }
+<span class="nc" id="L740">            });</span>
+
+    /**
+     * Initializes action listeners for the detail-level checkboxes.
+     * &lt;p&gt;
+     * This method binds the 'Active' and 'Required' {@link CheckBox} components
+     * to the underlying data model, but only when the application is in
+     * {@code ADDNEW} or {@code UPDATE} mode.
+     * &lt;p&gt;
+     * When a checkbox state changes:
+     * &lt;ul&gt;
+     * &lt;li&gt;The corresponding boolean property in the current
+     * {@code pnSelectedDetail} record is updated via the controller.&lt;/li&gt;
+     * &lt;li&gt;{@link #LoadDetail()} is called to synchronize the UI and ensure any
+     * dependent logic is refreshed.&lt;/li&gt;
+     * &lt;/ul&gt;
+     * &lt;p&gt;
+     * &lt;b&gt;Side Effects:&lt;/b&gt; If an error occurs during model update, the
+     * exception is logged and the UI state might become desynchronized from the
+     * model.&lt;/p&gt;
+     *
+     * * @throws SQLException if a database access error occurs.
+     * @throws GuanzonException if a business logic error is encountered.
+     */
+    private void initCheckBox() {
+        
+<span class="nc bnc" id="L766" title="All 4 branches missed.">        if ((pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE)) {</span>
+<span class="nc" id="L767">            cbIsActive.setOnAction(event -&gt; {</span>
+                try {
+<span class="nc" id="L769">                    poTBJControllers.TBJParameter().Detail(pnSelectedDetail).isActive(cbIsActive.isSelected());</span>
+<span class="nc" id="L770">                    loadTableDetail();</span>
+<span class="nc" id="L771">                } catch (SQLException | GuanzonException ex) {</span>
+<span class="nc" id="L772">                    Logger.getLogger(TBJ_ParameterController.class.getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L773">                }</span>
+<span class="nc" id="L774">            });</span>
+<span class="nc" id="L775">            cbIsRequired.setOnAction(event -&gt; {</span>
+                try {
+<span class="nc" id="L777">                    poTBJControllers.TBJParameter().Detail(pnSelectedDetail).isRequired(cbIsRequired.isSelected());</span>
+<span class="nc" id="L778">                    loadTableDetail();</span>
+<span class="nc" id="L779">                } catch (SQLException | GuanzonException ex) {</span>
+<span class="nc" id="L780">                    Logger.getLogger(TBJ_ParameterController.class.getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L781">                }</span>
+<span class="nc" id="L782">            });</span>
+        }
+<span class="nc" id="L784">    }</span>
+
+    /**
+     * A focus change listener for {@link TextArea} components that manages data
+     * persistence and user selection behavior.
+     * &lt;p&gt;
+     * When the focus state changes, this listener performs the following:
+     * &lt;ul&gt;
+     * &lt;li&gt;&lt;b&gt;Gained Focus (nv = true):&lt;/b&gt; Automatically selects all text
+     * within the TextArea to facilitate quick replacement or editing.&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Lost Focus (nv = false):&lt;/b&gt; Captures the current text and updates
+     * the corresponding &quot;Master&quot; record in the controller. Specifically, it
+     * maps {@code taRemarks} to the Remarks property of the transaction.&lt;/li&gt;
+     * &lt;/ul&gt;
+     * &lt;p&gt;
+     * &lt;b&gt;Technical Note:&lt;/b&gt; It uses
+     * {@code ((ReadOnlyBooleanPropertyBase) o).getBean()} to dynamically
+     * identify the source control, allowing a single listener to be reused
+     * across multiple TextAreas.&lt;/p&gt;
+     *
+     * * @throws SQLException If a database error occurs during the update.
+     * @throws GuanzonException If a business logic violation occurs.
+     */
+<span class="nc" id="L807">    final ChangeListener&lt;? super Boolean&gt; txtArea_Focus = (o, ov, nv) -&gt; {</span>
+<span class="nc" id="L808">        TextArea loTextArea = (TextArea) ((ReadOnlyBooleanPropertyBase) o).getBean();</span>
+<span class="nc" id="L809">        String lsTextAreaID = loTextArea.getId();</span>
+<span class="nc" id="L810">        String lsValue = loTextArea.getText();</span>
+<span class="nc bnc" id="L811" title="All 2 branches missed.">        if (lsValue == null) {</span>
+<span class="nc" id="L812">            return;</span>
+        }
+        try {
+<span class="nc bnc" id="L815" title="All 2 branches missed.">            if (!nv) {</span>
+                /*Lost Focus*/
+<span class="nc bnc" id="L817" title="All 2 branches missed.">                switch (lsTextAreaID) {</span>
+                    case &quot;taRemarks&quot;:
+<span class="nc" id="L819">                        poTBJControllers.TBJParameter().Master().setRemarks(lsValue);</span>
+<span class="nc" id="L820">                        break;</span>
+                }
+            } else {
+<span class="nc" id="L823">                loTextArea.selectAll();</span>
+            }
+<span class="nc" id="L825">        } catch (SQLException | GuanzonException ex) {</span>
+<span class="nc" id="L826">            Logger.getLogger(TBJ_ParameterController.class</span>
+<span class="nc" id="L827">                    .getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L828">        }</span>
+<span class="nc" id="L829">    };</span>
+
+    /**
+     * Handles keyboard events for various text input fields to trigger search
+     * and lookup actions.
+     * &lt;p&gt;
+     * This method listens for specific keys ({@code TAB}, {@code ENTER}, and
+     * {@code F3}) to initiate asynchronous searches via the controller.
+     * Depending on the focused field, it performs:
+     * &lt;ul&gt;
+     * &lt;li&gt;&lt;b&gt;Category Search:&lt;/b&gt; Lookups based on {@code tfCategory} and
+     * updates the master record.&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Source Code Search:&lt;/b&gt; Lookups based on
+     * {@code tfSourceCode}.&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Account Chart Search:&lt;/b&gt; Filters account titles for the specific
+     * detail row.&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Table &amp; Field Search:&lt;/b&gt; Dynamically retrieves available database
+     * tables and fields, ensuring that a Table Name is selected before allowing
+     * a Field Name lookup.&lt;/li&gt;
+     * &lt;/ul&gt;
+     * &lt;p&gt;
+     * Errors during search (e.g., no records found) are caught from the
+     * {@code poJSON} result and displayed to the user via
+     * {@link ShowMessageFX}.
+     * &lt;/p&gt;
+     *
+     * * @param event The {@link KeyEvent} containing the key code and source
+     * field information.
+     */
+    private void txtField_KeyPressed(KeyEvent event) {
+<span class="nc" id="L859">        TextField lsTxtField = (TextField) event.getSource();</span>
+<span class="nc" id="L860">        String txtFieldID = ((TextField) event.getSource()).getId();</span>
+<span class="nc" id="L861">        String lsValue = &quot;&quot;;</span>
+<span class="nc bnc" id="L862" title="All 2 branches missed.">        if (lsTxtField.getText() == null) {</span>
+<span class="nc" id="L863">            lsValue = &quot;&quot;;</span>
+        } else {
+<span class="nc" id="L865">            lsValue = lsTxtField.getText();</span>
+        }
+<span class="nc bnc" id="L867" title="All 2 branches missed.">        if (null != event.getCode()) {</span>
+            try {
+<span class="nc bnc" id="L869" title="All 4 branches missed.">                switch (event.getCode()) {</span>
+                    case TAB:
+                    case ENTER:
+                        
+                    case F3:
+<span class="nc bnc" id="L874" title="All 7 branches missed.">                        switch (txtFieldID) {</span>
+                            case &quot;tfIndustry&quot;:
+<span class="nc" id="L876">                                poJSON = poTBJControllers.TBJParameter().SearchIndustry(lsValue, false);</span>
+<span class="nc bnc" id="L877" title="All 2 branches missed.">                                if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L878">                                    ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
+                                }
+<span class="nc" id="L880">                                tfIndustry.setText(poTBJControllers.TBJParameter().Master().Industry().getDescription());</span>
+<span class="nc" id="L881">                                return;</span>
+                            case &quot;tfCategory&quot;:
+<span class="nc" id="L883">                                poJSON = poTBJControllers.TBJParameter().SearchCategory(lsValue, false);</span>
+<span class="nc bnc" id="L884" title="All 2 branches missed.">                                if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L885">                                    ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
+                                }
+<span class="nc" id="L887">                                tfCategory.setText(poTBJControllers.TBJParameter().Master().Category().getDescription());</span>
+<span class="nc" id="L888">                                return;</span>
+
+                            case &quot;tfSourceCode&quot;:
+<span class="nc" id="L891">                                poJSON = poTBJControllers.TBJParameter().SearchSourceCode(lsValue, false);</span>
+<span class="nc bnc" id="L892" title="All 2 branches missed.">                                if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L893">                                    ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
+                                }
+<span class="nc" id="L895">                                tfSourceCode.setText(poTBJControllers.TBJParameter().Master().TransactionSource().getSourceName());</span>
+<span class="nc" id="L896">                                tfTableName.clear();</span>
+<span class="nc" id="L897">                                return;</span>
+
+                            case &quot;tfAccountTitle&quot;:
+<span class="nc" id="L900">                                poJSON = poTBJControllers.TBJParameter().SearchAccountChart(lsValue, false, pnSelectedDetail);</span>
+<span class="nc bnc" id="L901" title="All 2 branches missed.">                                if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L902">                                    ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
+                                }
+<span class="nc" id="L904">                                poJSON = poTBJControllers.TBJParameter().checkDuplicateDetail();</span>
+<span class="nc bnc" id="L905" title="All 2 branches missed.">                                 if(&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L906">                                      ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
+<span class="nc" id="L907">                                      tfAccountTitle.requestFocus();</span>
+<span class="nc" id="L908">                                      tfAccountTitle.selectAll();</span>
+<span class="nc" id="L909">                                      return;</span>
+                                 }
+<span class="nc" id="L911">                                 tfAccountTitle.setText(poTBJControllers.TBJParameter().Detail(pnSelectedDetail).AccountChart().getDescription());</span>
+<span class="nc" id="L912">                                 loadTableDetail();</span>
+<span class="nc" id="L913">                                return;</span>
+
+                            case &quot;tfTableName&quot;:
+<span class="nc" id="L916">                                poJSON = poTBJControllers.TBJParameter().SearchSourceCodeTable(lsValue, pnSelectedDetail);</span>
+<span class="nc bnc" id="L917" title="All 2 branches missed.">                                if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L918">                                    ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
+                                }
+<span class="nc" id="L920">                                tfTableName.setText(poTBJControllers.TBJParameter().Detail(pnSelectedDetail).getTableNm().trim().replace(&quot;_&quot;, &quot; &quot;));</span>
+<span class="nc" id="L921">                                poJSON = poTBJControllers.TBJParameter().checkDuplicateDetail();</span>
+<span class="nc bnc" id="L922" title="All 2 branches missed.">                                 if(&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L923">                                      ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
+<span class="nc" id="L924">                                      tfAccountTitle.requestFocus();</span>
+<span class="nc" id="L925">                                      tfAccountTitle.selectAll();</span>
+<span class="nc" id="L926">                                      return;</span>
+                                 }
+<span class="nc" id="L928">                                loadTableDetail();</span>
+<span class="nc" id="L929">                                return;</span>
+                            case &quot;tfFieldName&quot;:
+<span class="nc bnc" id="L931" title="All 2 branches missed.">                                if (poTBJControllers.TBJParameter().Detail(pnSelectedDetail).getTableNm() == null</span>
+<span class="nc bnc" id="L932" title="All 2 branches missed.">                                        || poTBJControllers.TBJParameter().Detail(pnSelectedDetail).getTableNm().isEmpty()) {</span>
+<span class="nc" id="L933">                                    ShowMessageFX.Warning(&quot;Table Name is not set!&quot;, psFormName, null);</span>
+<span class="nc" id="L934">                                    return;</span>
+                                }
+                                
+<span class="nc" id="L937">                                poTBJControllers.TBJParameter().show(poTBJControllers.TBJParameter().Detail(pnSelectedDetail).getTableNm().trim().replace(&quot; &quot;, &quot;_&quot;), pnSelectedDetail);</span>
+<span class="nc" id="L938">                                tfFieldName.setText(poTBJControllers.TBJParameter().getFieldName(poTBJControllers.TBJParameter().Detail(pnSelectedDetail).getDerivedField(), pnSelectedDetail));</span>
+<span class="nc" id="L939">                                poJSON = poTBJControllers.TBJParameter().checkDuplicateDetail();</span>
+<span class="nc bnc" id="L940" title="All 2 branches missed.">                                 if(&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L941">                                      ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
+<span class="nc" id="L942">                                      tfAccountTitle.requestFocus();</span>
+<span class="nc" id="L943">                                      tfAccountTitle.selectAll();</span>
+<span class="nc" id="L944">                                      return;</span>
+                                 }
+<span class="nc" id="L946">                                loadTableDetail();</span>
+                                break;
+
+                        }
+
+<span class="nc" id="L951">                        break;</span>
+                    case UP:
+<span class="nc" id="L953">                        break;</span>
+                    case DOWN:
+<span class="nc" id="L955">                        break;</span>
+                    default:
+                        break;
+
+                }
+<span class="nc" id="L960">            } catch (SQLException | GuanzonException | ExceptionInInitializerError ex) {</span>
+<span class="nc" id="L961">                Logger.getLogger(TBJ_ParameterController.class.getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L962">                ShowMessageFX.Error(ex.getMessage(), psFormName, null);</span>
+<span class="nc" id="L963">            }</span>
+        }
+<span class="nc" id="L965">    }</span>
+
+    /**
+     * Populates the primary header (Master) fields with data from the current
+     * transaction.
+     * &lt;p&gt;
+     * This method retrieves high-level transaction data from the controller and
+     * updates the following UI elements:
+     * &lt;ul&gt;
+     * &lt;li&gt;&lt;b&gt;Transaction Identifiers:&lt;/b&gt; Sets the Transaction Number and
+     * Source Code.&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Classification:&lt;/b&gt; Loads the Category description, defaulting to
+     * empty if null.&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Notes:&lt;/b&gt; populates the Remarks {@link TextArea}.&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Visual Status:&lt;/b&gt; Translates the numeric transaction status into
+     * a human-readable string (e.g., &quot;VOID&quot;, &quot;OPEN&quot;, &quot;CONFIRMED&quot;) and updates
+     * the status label.&lt;/li&gt;
+     * &lt;/ul&gt;
+     * &lt;p&gt;
+     * &lt;b&gt;Implementation Note:&lt;/b&gt; Uses a {@code switch} expression based on
+     * {@link TBJ_Constant} to ensure status labels remain consistent with
+     * business logic constants.&lt;/p&gt;
+     *
+     * * @throws SQLException If a database access error occurs during record
+     * retrieval.
+     * @throws GuanzonException If an error occurs within the core business
+     * logic.
+     * @throws NullPointerException If the Master object or its sub-properties
+     * are uninitialized.
+     */
+    private void LoadMaster() {
+        try {
+<span class="nc" id="L997">            tfTransactionNo.setText(poTBJControllers.TBJParameter().Master().getTransactionNo());</span>
+<span class="nc bnc" id="L998" title="All 2 branches missed.">            tfIndustry.setText(poTBJControllers.TBJParameter().Master().Industry().getDescription() == null ? &quot;&quot;</span>
+<span class="nc" id="L999">                    : poTBJControllers.TBJParameter().Master().Industry().getDescription());</span>
+<span class="nc" id="L1000">            tfSourceCode.setText(</span>
+<span class="nc bnc" id="L1001" title="All 2 branches missed.">                    poTBJControllers.TBJParameter().Master().getSourceCode() == null ? &quot;&quot;</span>
+<span class="nc" id="L1002">                    : poTBJControllers.TBJParameter().Master().getSourceCode());</span>
+<span class="nc" id="L1003">            tfCategory.setText(</span>
+<span class="nc bnc" id="L1004" title="All 2 branches missed.">                    poTBJControllers.TBJParameter().Master().Category().getDescription() == null ? &quot;&quot;</span>
+<span class="nc" id="L1005">                    : poTBJControllers.TBJParameter().Master().Category().getDescription());</span>
+<span class="nc" id="L1006">            tfSourceCode.setText(</span>
+<span class="nc bnc" id="L1007" title="All 2 branches missed.">                    poTBJControllers.TBJParameter().Master().getSourceCode() == null ? &quot;&quot;</span>
+<span class="nc" id="L1008">                    : poTBJControllers.TBJParameter().Master().getSourceCode());</span>
+
+<span class="nc bnc" id="L1010" title="All 2 branches missed.">            taRemarks.setText(poTBJControllers.TBJParameter().Master().getRemarks() == null ? &quot;&quot;</span>
+<span class="nc" id="L1011">                    : poTBJControllers.TBJParameter().Master().getRemarks());</span>
+
+<span class="nc" id="L1013">            String lsStatus = &quot;&quot;;</span>
+<span class="nc bnc" id="L1014" title="All 4 branches missed.">            switch (poTBJControllers.TBJParameter().Master().getTransactionStatus()) {</span>
+                case TBJ_Constant.VOID:
+<span class="nc" id="L1016">                    lsStatus = &quot;VOID&quot;;</span>
+<span class="nc" id="L1017">                    break;</span>
+                case TBJ_Constant.OPEN:
+<span class="nc" id="L1019">                    lsStatus = &quot;OPEN&quot;;</span>
+<span class="nc" id="L1020">                    break;</span>
+                case TBJ_Constant.CONFIRMED:
+<span class="nc" id="L1022">                    lsStatus = &quot;CONFIRMED&quot;;</span>
+                    break;
+            }
+<span class="nc" id="L1025">            lblStatus.setText(lsStatus);</span>
+<span class="nc" id="L1026">        } catch (SQLException | GuanzonException | NullPointerException ex) {</span>
+<span class="nc" id="L1027">            Logger.getLogger(TBJ_ParameterController.class.getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L1028">            ShowMessageFX.Error(ex.getMessage(), psFormName, null);</span>
+<span class="nc" id="L1029">        }</span>
+<span class="nc" id="L1030">    }</span>
+
+    /**
+     * Populates the detail input fields with data from the currently selected
+     * record.
+     * &lt;p&gt;
+     * This method retrieves data from the underlying controller based on
+     * {@code pnSelectedDetail} and performs the following UI updates:
+     * &lt;ul&gt;
+     * &lt;li&gt;&lt;b&gt;Account Title:&lt;/b&gt; Sets text from the account chart description,
+     * defaulting to empty if null.&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Table Name:&lt;/b&gt; Formats the table name by trimming whitespace and
+     * replacing underscores with spaces for better readability (e.g.,
+     * &quot;sys_user&quot; becomes &quot;sys user&quot;).&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Field Name:&lt;/b&gt; Fetches the derived field name using the
+     * controller's helper method.&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Account Type:&lt;/b&gt; Parses the account type string to an integer to
+     * set the {@link ComboBox} selection index.&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Checkboxes:&lt;/b&gt; Updates the 'Active' and 'Required' states based
+     * on the boolean flags in the detail model.&lt;/li&gt;
+     * &lt;/ul&gt;
+     *
+     * * @throws SQLException If a database access error occurs.
+     * @throws GuanzonException If an error occurs within the business logic
+     * layer.
+     * @throws NullPointerException If certain detail components are
+     * uninitialized.
+     */
+    private void LoadDetail() {
+        try {
+<span class="nc bnc" id="L1060" title="All 2 branches missed.">            tfAccountTitle.setText(poTBJControllers.TBJParameter().Detail(pnSelectedDetail).AccountChart().getDescription() == null ? &quot;&quot;</span>
+<span class="nc" id="L1061">                    : poTBJControllers.TBJParameter().Detail(pnSelectedDetail).AccountChart().getDescription());</span>
+
+<span class="nc bnc" id="L1063" title="All 2 branches missed.">            tfTableName.setText(poTBJControllers.TBJParameter().Detail(pnSelectedDetail).getTableNm() == null ? &quot;&quot;</span>
+<span class="nc" id="L1064">                    : poTBJControllers.TBJParameter().Detail(pnSelectedDetail).getTableNm().trim().replace(&quot;_&quot;, &quot; &quot;));</span>
+
+<span class="nc" id="L1066">            tfFieldName.setText(poTBJControllers.TBJParameter().getFieldName(poTBJControllers.TBJParameter().Detail(pnSelectedDetail).getDerivedField(), pnSelectedDetail));</span>
+
+<span class="nc" id="L1068">            String accountTypeStr = poTBJControllers.TBJParameter().Detail(pnSelectedDetail).getAccountType();</span>
+
+<span class="nc bnc" id="L1070" title="All 4 branches missed.">            if (accountTypeStr != null &amp;&amp; !accountTypeStr.trim().isEmpty()) {</span>
+
+<span class="nc bnc" id="L1072" title="All 2 branches missed.">                    if(accountTypeStr.equals(&quot;D&quot;)){</span>
+<span class="nc" id="L1073">                        cmbAccountType.getSelectionModel().select(0);</span>
+<span class="nc bnc" id="L1074" title="All 2 branches missed.">                    }else if(accountTypeStr.equals(&quot;C&quot;)){</span>
+<span class="nc" id="L1075">                        cmbAccountType.getSelectionModel().select(1);</span>
+                    }
+//                    int getAccountType = Integer.parseInt(accountTypeStr);
+//                    cmbAccountType.getSelectionModel().select(getAccountType);
+
+            }
+<span class="nc" id="L1081">            cbIsActive.setSelected(</span>
+<span class="nc bnc" id="L1082" title="All 2 branches missed.">                    poTBJControllers.TBJParameter().Detail(pnSelectedDetail) != null</span>
+<span class="nc bnc" id="L1083" title="All 2 branches missed.">                    &amp;&amp; poTBJControllers.TBJParameter().Detail(pnSelectedDetail).isActive()</span>
+            );
+<span class="nc" id="L1085">            cbIsRequired.setSelected(</span>
+<span class="nc bnc" id="L1086" title="All 2 branches missed.">                    poTBJControllers.TBJParameter().Detail(pnSelectedDetail) != null</span>
+<span class="nc bnc" id="L1087" title="All 2 branches missed.">                    &amp;&amp; poTBJControllers.TBJParameter().Detail(pnSelectedDetail).isRequired()</span>
+            );
+
+<span class="nc" id="L1090">        } catch (SQLException | GuanzonException | NullPointerException ex) {</span>
+<span class="nc" id="L1091">            Logger.getLogger(TBJ_ParameterController.class.getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L1092">            ShowMessageFX.Error(ex.getMessage(), psFormName, null);</span>
+<span class="nc" id="L1093">        }</span>
+<span class="nc" id="L1094">    }</span>
+
+    /**
+     * Initializes the configuration and data mapping for the transaction
+     * details table.
+     * &lt;p&gt;
+     * This method handles the structural setup of the {@link TableView}:
+     * &lt;ul&gt;
+     * &lt;li&gt;Maps {@link TableColumn} instances (index00 through index06) to the
+     * corresponding properties in the {@link ModelTableDetail} class using
+     * {@link PropertyValueFactory}.&lt;/li&gt;
+     * &lt;li&gt;Configures a listener on the table's width property to access the
+     * skin's {@code TableHeaderRow} once it is rendered.&lt;/li&gt;
+     * &lt;li&gt;Disables column reordering (drag-and-drop moving of columns) by
+     * forcing the reordering property to remains {@code false}.&lt;/li&gt;
+     * &lt;/ul&gt;
+     * * &lt;p&gt;
+     * &lt;b&gt;Note:&lt;/b&gt; The use of {@link Platform#runLater} ensures that the table
+     * header lookup occurs after the UI has finished its layout pass.&lt;/p&gt;
+     */
+    private void initTableDetail() {
+<span class="nc" id="L1115">        index00.setCellValueFactory(new PropertyValueFactory&lt;&gt;(&quot;index01&quot;));</span>
+<span class="nc" id="L1116">        index01.setCellValueFactory(new PropertyValueFactory&lt;&gt;(&quot;index02&quot;));</span>
+<span class="nc" id="L1117">        index02.setCellValueFactory(new PropertyValueFactory&lt;&gt;(&quot;index03&quot;));</span>
+<span class="nc" id="L1118">        index03.setCellValueFactory(new PropertyValueFactory&lt;&gt;(&quot;index04&quot;));</span>
+<span class="nc" id="L1119">        index04.setCellValueFactory(new PropertyValueFactory&lt;&gt;(&quot;index05&quot;));</span>
+<span class="nc" id="L1120">        index05.setCellValueFactory(new PropertyValueFactory&lt;&gt;(&quot;index06&quot;));</span>
+<span class="nc" id="L1121">        index06.setCellValueFactory(new PropertyValueFactory&lt;&gt;(&quot;index07&quot;));</span>
+
+//        tblDetails.widthProperty().addListener((ObservableValue&lt;? extends Number&gt; source, Number oldWidth, Number newWidth) -&gt; {
+//            Platform.runLater(() -&gt; {
+//                TableHeaderRow header = (TableHeaderRow) tblDetails.lookup(&quot;TableHeaderRow&quot;);
+//                if (header != null) {
+//                    header.reorderingProperty().addListener((ObservableValue&lt;? extends Boolean&gt; observable, Boolean oldValue, Boolean newValue) -&gt; {
+//                        header.setReordering(false);
+//                    });
+//                }
+//            });
+//        });
+        // ✅ Add color for Active column
+<span class="nc" id="L1134">        index06.setCellFactory(col -&gt; new TableCell&lt;ModelTableDetail, String&gt;() {</span>
+            @Override
+            protected void updateItem(String item, boolean empty) {
+<span class="nc" id="L1137">                super.updateItem(item, empty);</span>
+
+<span class="nc bnc" id="L1139" title="All 4 branches missed.">                if (empty || item == null) {</span>
+<span class="nc" id="L1140">                    setText(null);</span>
+<span class="nc" id="L1141">                    setStyle(&quot;&quot;);</span>
+                } else {
+<span class="nc" id="L1143">                    setText(item);</span>
+<span class="nc bnc" id="L1144" title="All 2 branches missed.">                    if (&quot;✔&quot;.equals(item)) {</span>
+<span class="nc" id="L1145">                        setStyle(&quot;-fx-text-fill: green;&quot;);</span>
+                    } else {
+<span class="nc" id="L1147">                        setStyle(&quot;-fx-text-fill: red;&quot;);</span>
+                    }
+                }
+<span class="nc" id="L1150">            }</span>
+        });
+
+        //integsys used the internal TableHeaderRow to stop column dragging
+<span class="nc" id="L1154">        JFXUtil.keepColumnOrder(tblDetails);</span>
+        
+<span class="nc" id="L1156">    }</span>
+
+    /**
+     * Asynchronously loads the transaction detail data into the TableView.
+     * &lt;p&gt;
+     * This method improves UI responsiveness by performing data retrieval on a
+     * background thread. It performs the following steps:
+     * &lt;ul&gt;
+     * &lt;li&gt;Displays a custom {@link ProgressIndicator} within the table
+     * placeholder during loading.&lt;/li&gt;
+     * &lt;li&gt;Checks the current {@code pnEditMode}; if in ADDNEW or UPDATE mode
+     * and the last row is valid, it automatically appends a new blank detail
+     * row.&lt;/li&gt;
+     * &lt;li&gt;Maps raw data from the controller to a {@link List} of
+     * {@link ModelTableDetail} objects, converting numeric types (e.g., &quot;0&quot; to
+     * &quot;Debit&quot;) and boolean states to visual icons (✔/✗).&lt;/li&gt;
+     * &lt;li&gt;Updates the UI's {@code detail_data} observable list and refreshes
+     * table items via {@link Platform#runLater}.&lt;/li&gt;
+     * &lt;li&gt;Cleans up the loading indicator upon task completion (success or
+     * failure).&lt;/li&gt;
+     * &lt;/ul&gt;
+     */
+    private void loadTableDetail() {
+<span class="nc" id="L1179">        ProgressIndicator progressIndicator = new ProgressIndicator();</span>
+<span class="nc" id="L1180">        progressIndicator.setMaxSize(50, 50);</span>
+<span class="nc" id="L1181">        progressIndicator.setStyle(&quot;-fx-accent: #FF8201;&quot;);</span>
+
+<span class="nc" id="L1183">        StackPane loadingPane = new StackPane(progressIndicator);</span>
+<span class="nc" id="L1184">        loadingPane.setAlignment(Pos.CENTER);</span>
+<span class="nc" id="L1185">        loadingPane.setStyle(&quot;-fx-background-color: transparent;&quot;);</span>
+
+<span class="nc" id="L1187">        tblDetails.setPlaceholder(loadingPane);</span>
+<span class="nc" id="L1188">        progressIndicator.setVisible(true);</span>
+
+<span class="nc" id="L1190">        Task&lt;List&lt;ModelTableDetail&gt;&gt; task = new Task&lt;List&lt;ModelTableDetail&gt;&gt;() {</span>
+            @Override
+            protected List&lt;ModelTableDetail&gt; call() throws Exception {
+                try {
+<span class="nc" id="L1194">                    int detailCount = poTBJControllers.TBJParameter().getDetailCount();</span>
+<span class="nc bnc" id="L1195" title="All 4 branches missed.">                    if (pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE) {</span>
+<span class="nc bnc" id="L1196" title="All 2 branches missed.">                        if (poTBJControllers.TBJParameter().Detail(detailCount - 1).getAccountNo() != null</span>
+<span class="nc bnc" id="L1197" title="All 2 branches missed.">                                &amp;&amp; !poTBJControllers.TBJParameter().Detail(detailCount - 1).getAccountNo().isEmpty()) {</span>
+<span class="nc" id="L1198">                            poTBJControllers.TBJParameter().AddDetail();</span>
+<span class="nc" id="L1199">                            detailCount++;</span>
+                        }
+                    }
+
+<span class="nc" id="L1203">                    List&lt;ModelTableDetail&gt; detailsList = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L1204" title="All 2 branches missed.">                    for (int lnCtr = 0; lnCtr &lt; poTBJControllers.TBJParameter().getDetailCount(); lnCtr++) {</span>
+<span class="nc bnc" id="L1205" title="All 2 branches missed.">                        String accountTypeText = (poTBJControllers.TBJParameter().Detail(lnCtr).getAccountType() == null</span>
+<span class="nc bnc" id="L1206" title="All 2 branches missed.">                                || poTBJControllers.TBJParameter().Detail(lnCtr).getAccountType().trim().isEmpty())</span>
+                                ? &quot;&quot;
+<span class="nc bnc" id="L1208" title="All 2 branches missed.">                                : poTBJControllers.TBJParameter().Detail(lnCtr).getAccountType().equals(&quot;D&quot;) ? &quot;Debit&quot; : &quot;Credit&quot;;</span>
+
+<span class="nc" id="L1210">                        detailsList.add(new ModelTableDetail(</span>
+<span class="nc" id="L1211">                                String.valueOf(lnCtr + 1),</span>
+<span class="nc" id="L1212">                                poTBJControllers.TBJParameter().Detail(lnCtr).AccountChart().getDescription(),</span>
+                                accountTypeText,
+<span class="nc" id="L1214">                                poTBJControllers.TBJParameter().Detail(lnCtr).getTableNm(),</span>
+<span class="nc" id="L1215">                                poTBJControllers.TBJParameter().getFieldName(poTBJControllers.TBJParameter().Detail(lnCtr).getDerivedField(), lnCtr),</span>
+<span class="nc bnc" id="L1216" title="All 2 branches missed.">                                poTBJControllers.TBJParameter().Detail(lnCtr).isRequired() ? &quot;✔&quot; : &quot;✗&quot;,</span>
+<span class="nc bnc" id="L1217" title="All 2 branches missed.">                                poTBJControllers.TBJParameter().Detail(lnCtr).isActive() ? &quot;✔&quot; : &quot;✗&quot;,</span>
+                                &quot;&quot;, &quot;&quot;, &quot;&quot;
+                        ));
+                    }
+<span class="nc" id="L1221">                    Platform.runLater(() -&gt; {</span>
+<span class="nc" id="L1222">                        detail_data.setAll(detailsList); // Properly update list</span>
+<span class="nc" id="L1223">                        tblDetails.setItems(detail_data);</span>
+<span class="nc" id="L1224">                        initFields();</span>
+<span class="nc" id="L1225">                    });</span>
+<span class="nc" id="L1226">                    return detailsList;</span>
+<span class="nc" id="L1227">                } catch (GuanzonException | SQLException ex) {</span>
+<span class="nc" id="L1228">                    Logger.getLogger(TBJ_ParameterController.class</span>
+<span class="nc" id="L1229">                            .getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L1230">                    return null;</span>
+                }
+            }
+
+            @Override
+            protected void succeeded() {
+<span class="nc" id="L1236">                progressIndicator.setVisible(false);</span>
+<span class="nc" id="L1237">            }</span>
+
+            @Override
+            protected void failed() {
+<span class="nc" id="L1241">                progressIndicator.setVisible(false);</span>
+<span class="nc" id="L1242">            }</span>
+        };
+
+<span class="nc" id="L1245">        Platform.runLater(task); //integsys ran it in a background thread, which raced with the screen on the same models</span>
+<span class="nc" id="L1246">    }</span>
+
+    /**
+     * Resets all user interface controls and class variables to their default
+     * states.
+     * &lt;p&gt;
+     * This method performs the following cleanup:
+     * &lt;ul&gt;
+     * &lt;li&gt;Clears the text content of all transaction and search
+     * {@link TextField}s.&lt;/li&gt;
+     * &lt;li&gt;Unchecks the 'Active' and 'Required' {@link CheckBox}es.&lt;/li&gt;
+     * &lt;li&gt;Clears the selection in the 'Account Type' {@link ComboBox}.&lt;/li&gt;
+     * &lt;li&gt;Empties the {@link TableView} underlying data list
+     * (detail_data).&lt;/li&gt;
+     * &lt;li&gt;Resets internal indices and trackers (pnSelectedDetail,
+     * psActiveField).&lt;/li&gt;
+     * &lt;/ul&gt;
+     */
+    private void ClearAll() {
+<span class="nc" id="L1265">        Arrays.asList(</span>
+                tfSearchTransaction,
+                tfSearchSource,
+                tfSourceCode,
+                tfCategory,
+                tfTransactionNo,
+                tfFieldName,
+                tfAccountTitle,
+                tfTableName ,
+                tfIndustry
+<span class="nc" id="L1275">        ).forEach(TextField::clear);</span>
+<span class="nc" id="L1276">        cbIsActive.setSelected(false);</span>
+<span class="nc" id="L1277">        cbIsRequired.setSelected(false);</span>
+//        cmbAccountType.getSelectionModel().clearSelection();
+<span class="nc" id="L1279">        detail_data.clear();</span>
+<span class="nc" id="L1280">        pnSelectedDetail = 0;</span>
+<span class="nc" id="L1281">        psActiveField = &quot;&quot;;</span>
+<span class="nc" id="L1282">        taRemarks.clear();</span>
+<span class="nc" id="L1283">        lblStatus.setText(&quot;UNKNOWN&quot;);</span>
+<span class="nc" id="L1284">    }</span>
+
+    /**
+     * Handles mouse click events on the transaction details table.
+     * &lt;p&gt;
+     * When a row is clicked during Add, Update, or Ready modes, this method:
+     * &lt;ul&gt;
+     * &lt;li&gt;Identifies the selected index and item from the TableView.&lt;/li&gt;
+     * &lt;li&gt;Clears the detail input fields (Account Title, Table Name, Field
+     * Name, etc.) to prepare for fresh data loading.&lt;/li&gt;
+     * &lt;li&gt;Invokes {@link #LoadDetail()} to populate the input fields with the
+     * data corresponding to the selected row.&lt;/li&gt;
+     * &lt;li&gt;Sets the input focus to the Account Title field for easier
+     * editing.&lt;/li&gt;
+     * &lt;/ul&gt;
+     *
+     * * @param event The {@link MouseEvent} triggered by clicking the table.
+     */
+    private void tblDetails_Clicked(MouseEvent event) {
+<span class="nc bnc" id="L1303" title="All 6 branches missed.">        if (pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE || pnEditMode == EditMode.READY) {</span>
+<span class="nc" id="L1304">            pnSelectedDetail = tblDetails.getSelectionModel().getSelectedIndex();</span>
+<span class="nc" id="L1305">            ModelTableDetail selectedItem = tblDetails.getSelectionModel().getSelectedItem();</span>
+<span class="nc bnc" id="L1306" title="All 2 branches missed.">            if (event.getClickCount() == 1) {</span>
+<span class="nc" id="L1307">                tfAccountTitle.clear();</span>
+<span class="nc" id="L1308">                tfTableName.clear();</span>
+<span class="nc" id="L1309">                tfFieldName.clear();</span>
+<span class="nc" id="L1310">                cbIsActive.setSelected(false);</span>
+<span class="nc" id="L1311">                cbIsRequired.setSelected(false);</span>
+<span class="nc" id="L1312">                cmbAccountType.getSelectionModel().clearSelection();</span>
+
+<span class="nc bnc" id="L1314" title="All 2 branches missed.">                if (selectedItem != null) {</span>
+<span class="nc bnc" id="L1315" title="All 2 branches missed.">                    if (pnSelectedDetail &gt;= 0) {</span>
+<span class="nc" id="L1316">                        LoadDetail();</span>
+<span class="nc" id="L1317">                        tfAccountTitle.requestFocus();                        </span>
+<span class="nc" id="L1318">                        initFields();</span>
+                    }
+                }
+            }
+        }
+<span class="nc" id="L1323">    }</span>
+
+    /**
+     * Configures a {@link TextField} to behave as a &quot;Clearable Read-Only&quot;
+     * field.
+     * &lt;p&gt;
+     * This utility restricts direct manual input while maintaining the ability
+     * for the user to remove existing values. It implements the following
+     * behaviors:
+     * &lt;ul&gt;
+     * &lt;li&gt;&lt;b&gt;Input Blocking:&lt;/b&gt; Consumes {@code KEY_TYPED} events to prevent
+     * alphanumeric characters from being entered manually.&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Auto-Selection:&lt;/b&gt; Automatically selects all text when the field
+     * gains focus, allowing for immediate clearing or visual emphasis.&lt;/li&gt;
+     * &lt;li&gt;&lt;b&gt;Deletion Support:&lt;/b&gt; Explicitly allows the {@code BACK_SPACE} and
+     * {@code DELETE} keys to clear the field's content, which is useful for
+     * resetting lookup-based selections.&lt;/li&gt;
+     * &lt;/ul&gt;
+     * &lt;p&gt;
+     * This is ideal for fields where data must be selected via a search/browse
+     * dialog rather than direct typing.&lt;/p&gt;
+     *
+     * * @param tf The {@link TextField} to be modified with read-only
+     * clearable behavior.
+     */
+    private void makeClearableReadOnly(final TextField tf) {
+        // 1️⃣ Block typing (letters/numbers)
+<span class="nc" id="L1350">        tf.addEventFilter(KeyEvent.KEY_TYPED, new EventHandler&lt;KeyEvent&gt;() {</span>
+            @Override
+            public void handle(KeyEvent event) {
+<span class="nc" id="L1353">                event.consume();</span>
+<span class="nc" id="L1354">            }</span>
+        });
+
+        // 2️⃣ Select all text when focused
+<span class="nc" id="L1358">        tf.focusedProperty().addListener(new ChangeListener&lt;Boolean&gt;() {</span>
+            @Override
+            public void changed(ObservableValue&lt;? extends Boolean&gt; obs, Boolean oldVal, Boolean newVal) {
+<span class="nc bnc" id="L1361" title="All 2 branches missed.">                if (newVal) { // gained focus</span>
+<span class="nc" id="L1362">                    tf.selectAll();</span>
+                }
+<span class="nc" id="L1364">            }</span>
+        });
+
+        // 3️⃣ Clear value if Backspace or Delete is pressed
+<span class="nc" id="L1368">        tf.addEventFilter(KeyEvent.KEY_PRESSED, new EventHandler&lt;KeyEvent&gt;() {</span>
+            @Override
+            public void handle(KeyEvent event) {
+<span class="nc bnc" id="L1371" title="All 2 branches missed.">                switch (event.getCode()) {</span>
+                    case BACK_SPACE:
+                    case DELETE:
+<span class="nc" id="L1374">                        tf.clear();</span>
+<span class="nc" id="L1375">                        event.consume();</span>
+<span class="nc" id="L1376">                        break;</span>
+                    default:
+                        break;
+                }
+<span class="nc" id="L1380">            }</span>
+        });
+<span class="nc" id="L1382">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

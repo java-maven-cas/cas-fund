@@ -22,7 +22,7 @@ public class FundScreensTest {
     public void everyScreenHasItsFxml() {
         FundScreens screens = new FundScreens();
         assertEquals("cas-fund", screens.getModule());
-        assertEquals(4, screens.getScreens().size());
+        assertEquals(7, screens.getScreens().size());
         for (ScreenEntry entry : screens.getScreens()) {
             assertNotNull(entry.getFxml(), FundScreens.class.getResource(entry.getFxml()));
             assertTrue(entry.getKeys().get(entry.getKeys().size() - 1).startsWith("ph.com.guanzongroup.integsys.views."));

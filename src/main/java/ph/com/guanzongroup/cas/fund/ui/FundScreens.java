@@ -9,7 +9,8 @@ import org.guanzon.appdriver.agent.screen.ScreenProvider;
 /**
  * The payment request (PRF) screens cas-app opens, by the integsys menu
  * objects (xxxSysMenuOthers.sObjectNm) of the screens they replace: entry,
- * confirmation, history and the PRF reports. They work on cas-fund's
+ * confirmation, history and the PRF reports, and the Payee and Particular
+ * files. They work on cas-fund's
  * PaymentRequest, so a PRF made from a PO shows the PO's attachments (links).
  */
 public class FundScreens implements ScreenProvider {
@@ -25,6 +26,7 @@ public class FundScreens implements ScreenProvider {
     static final ScreenAction RETURN = ScreenAction.of("RETURN", "Return");
     static final ScreenAction VOID = ScreenAction.of("VOID", "Void");
     static final ScreenAction ATTACH = ScreenAction.of("ATTACH", "Add / remove attachments");
+    static final ScreenAction ACTIVATE = ScreenAction.of("ACTIVATE", "Activate / deactivate");
 
     @Override
     public String getModule() {
@@ -44,6 +46,17 @@ public class FundScreens implements ScreenProvider {
                 FXML + "PaymentRequest_History.fxml", INTEGSYS + "PaymentRequest_HistoryController"));
         laScreens.add(ScreenEntry.of(PaymentRequestReportsController.class,
                 FXML + "PaymentRequestReports.fxml", INTEGSYS + "PaymentRequestReportsController"));
+        //payee and particular files
+        laScreens.add(ScreenEntry.of(PayeeController.class,
+                FXML + "Payee.fxml", INTEGSYS + "PayeeController")
+                .withActions(NEW, UPDATE, ACTIVATE));
+        laScreens.add(ScreenEntry.of(ParticularController.class,
+                FXML + "Particular.fxml", INTEGSYS + "ParticularController")
+                .withActions(NEW, UPDATE, ACTIVATE));
+        //TBJ parameter: the journal entry template of a transaction source (industry / category)
+        laScreens.add(ScreenEntry.of(TBJ_ParameterController.class,
+                FXML + "TBJ_Parameter.fxml", INTEGSYS + "TBJ_ParameterController")
+                .withActions(NEW, UPDATE, CONFIRM, VOID));
         return laScreens;
     }
 }

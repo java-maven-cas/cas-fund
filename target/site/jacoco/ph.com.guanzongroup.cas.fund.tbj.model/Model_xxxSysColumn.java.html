@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_xxxSysColumn.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-fund</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.fund.tbj.model</a> &gt; <span class="el_source">Model_xxxSysColumn.java</span></div><h1>Model_xxxSysColumn.java</h1><pre class="source lang-java linenums">/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package ph.com.guanzongroup.cas.fund.tbj.model;
+
+import java.sql.SQLException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.json.simple.JSONObject;
+
+/**
+ * Model class for xxxSysColumn table
+ */
+<span class="fc" id="L19">public class Model_xxxSysColumn extends Model {</span>
+
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L24">            poEntity = MiscUtil.xml2ResultSet(</span>
+<span class="nc" id="L25">                    System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, </span>
+<span class="nc" id="L26">                    getTable()</span>
+            );
+
+<span class="nc" id="L29">            poEntity.last();</span>
+<span class="nc" id="L30">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L32">            MiscUtil.initRowSet(poEntity);</span>
+
+            // assign default values
+<span class="nc" id="L35">            poEntity.updateString(&quot;cRecdStat&quot;, &quot;1&quot;);</span>
+<span class="nc" id="L36">            poEntity.updateObject(&quot;sModified&quot;, poGRider.getUserID());</span>
+<span class="nc" id="L37">            poEntity.updateObject(&quot;dModified&quot;, SQLUtil.toDate(xsDateShort(poGRider.getServerDate()), SQLUtil.FORMAT_SHORT_DATE));</span>
+
+<span class="nc" id="L39">            poEntity.insertRow();</span>
+<span class="nc" id="L40">            poEntity.moveToCurrentRow();</span>
+
+<span class="nc" id="L42">            poEntity.absolute(1);</span>
+
+<span class="nc" id="L44">            ID = &quot;sColumnID&quot;;</span>
+
+<span class="nc" id="L46">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L47">        } catch (SQLException e) {</span>
+<span class="nc" id="L48">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L49">            System.exit(1);</span>
+<span class="nc" id="L50">        }</span>
+<span class="nc" id="L51">    }</span>
+
+    private static String xsDateShort(Date fdValue) {
+<span class="nc" id="L54">        SimpleDateFormat sdf = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;);</span>
+<span class="nc" id="L55">        return sdf.format(fdValue);</span>
+    }
+
+    public JSONObject setColumnID(String columnID) {
+<span class="nc" id="L59">        return setValue(&quot;sColumnID&quot;, columnID); </span>
+    }
+    public String getColumnID() { 
+<span class="nc" id="L62">        return (String) getValue(&quot;sColumnID&quot;); </span>
+    }
+
+    public JSONObject setTableNme(String tableName) {
+<span class="nc" id="L66">        return setValue(&quot;sTableNme&quot;, tableName); </span>
+    }
+    public String getTableNme() { 
+<span class="nc" id="L69">        return (String) getValue(&quot;sTableNme&quot;); </span>
+    }
+
+    public JSONObject setColumnName(String columnName) {
+<span class="nc" id="L73">        return setValue(&quot;sColumnNm&quot;, columnName); </span>
+    }
+    public String getColumnName() { 
+<span class="nc" id="L76">        return (String) getValue(&quot;sColumnNm&quot;); </span>
+    }
+
+    public JSONObject setColumnLabel(String columnLabel) {
+<span class="nc" id="L80">        return setValue(&quot;sColLabel&quot;, columnLabel); </span>
+    }
+    public String getColumnLabel() { 
+<span class="nc" id="L83">        return (String) getValue(&quot;sColLabel&quot;); </span>
+    }
+
+    public JSONObject setColumnDesc(String columnDescription) {
+<span class="nc" id="L87">        return setValue(&quot;sColumnDs&quot;, columnDescription); </span>
+    }
+    public String getColumnDesc() { 
+<span class="nc" id="L90">        return (String) getValue(&quot;sColumnDs&quot;); </span>
+    }
+
+    public JSONObject setRemarks(String remarks) {
+<span class="nc" id="L94">        return setValue(&quot;sRemarksx&quot;, remarks); </span>
+    }
+    public String getRemarks() { 
+<span class="nc" id="L97">        return (String) getValue(&quot;sRemarksx&quot;); </span>
+    }
+
+    public JSONObject setPosition(int position) {
+<span class="nc" id="L101">        return setValue(&quot;nPosition&quot;, position); </span>
+    }
+    public int getPosition() { 
+<span class="nc" id="L104">        return (Integer) getValue(&quot;nPosition&quot;); </span>
+    }
+
+    public JSONObject setColumnType(int columnType) {
+<span class="nc" id="L108">        return setValue(&quot;nColumnTp&quot;, columnType); </span>
+    }
+    public int getColumnType() { 
+<span class="nc" id="L111">        return (Integer) getValue(&quot;nColumnTp&quot;); </span>
+    }
+
+    public JSONObject IsNullable(boolean value) {
+        // store &quot;1&quot; for true, &quot;0&quot; for false
+<span class="nc bnc" id="L116" title="All 2 branches missed.">        return setValue(&quot;cIsNullxx&quot;, value ? &quot;1&quot; : &quot;0&quot;);</span>
+    }
+
+    public boolean IsNullable() {
+        // return true if the stored value is &quot;1&quot;
+<span class="nc" id="L121">        String val = (String) getValue(&quot;cIsNullxx&quot;);</span>
+<span class="nc" id="L122">        return &quot;1&quot;.equals(val);</span>
+    }
+
+    public JSONObject setLength(int length) {
+<span class="nc" id="L126">        return setValue(&quot;nLengthxx&quot;, length); </span>
+    }
+    public int getLength() { 
+<span class="nc" id="L129">        return (Integer) getValue(&quot;nLengthxx&quot;); </span>
+    }
+
+    public JSONObject setFixedLength(String fixLength) {
+<span class="nc" id="L133">        return setValue(&quot;cFixedLen&quot;, fixLength); </span>
+    }
+    public String getFixedLength() { 
+<span class="nc" id="L136">        return (String) getValue(&quot;cFixedLen&quot;); </span>
+    }
+
+    public JSONObject setPrecision(int precision) {
+<span class="nc" id="L140">        return setValue(&quot;nPrecisnx&quot;, precision); </span>
+    }
+    public int getPrecision() { 
+<span class="nc" id="L143">        return (Integer) getValue(&quot;nPrecisnx&quot;); </span>
+    }
+
+    public JSONObject setScale(int scale) {
+<span class="nc" id="L147">        return setValue(&quot;nScalexxx&quot;, scale); </span>
+    }
+    public int getScale() { 
+<span class="nc" id="L150">        return (Integer) getValue(&quot;nScalexxx&quot;); </span>
+    }
+
+    public JSONObject setFormat(String format) {
+<span class="nc" id="L154">        return setValue(&quot;sFormatxx&quot;, format); </span>
+    }
+    public String getFormat() { 
+<span class="nc" id="L157">        return (String) getValue(&quot;sFormatxx&quot;); </span>
+    }
+
+    public JSONObject setRegType(String regType) {
+<span class="nc" id="L161">        return setValue(&quot;sRegTypex&quot;, regType); </span>
+    }
+    public String getRegType() { 
+<span class="nc" id="L164">        return (String) getValue(&quot;sRegTypex&quot;); </span>
+    }
+
+    public JSONObject setValueFrom(String valueFrom) {
+<span class="nc" id="L168">        return setValue(&quot;sValueFrm&quot;, valueFrom); </span>
+    }
+    public String getValueFrom() { 
+<span class="nc" id="L171">        return (String) getValue(&quot;sValueFrm&quot;); </span>
+    }
+
+    public JSONObject setValueThrough(String valueThru) {
+<span class="nc" id="L175">        return setValue(&quot;sValueThr&quot;, valueThru); </span>
+    }
+    public String getValueThrough() { 
+<span class="nc" id="L178">        return (String) getValue(&quot;sValueThr&quot;); </span>
+    }
+
+    public JSONObject setValueList(String valueList) {
+<span class="nc" id="L182">        return setValue(&quot;sValueLst&quot;, valueList); </span>
+    }
+    public String getValueList() { 
+<span class="nc" id="L185">        return (String) getValue(&quot;sValueLst&quot;); </span>
+    }
+
+    public JSONObject setRecordStatus(String status) {
+<span class="nc" id="L189">        return setValue(&quot;cRecdStat&quot;, status); </span>
+    }
+    public String getRecordStatus() { 
+<span class="nc" id="L192">        return (String) getValue(&quot;cRecdStat&quot;); </span>
+    }
+
+    public JSONObject setModifyingId(String modifyingId) {
+<span class="nc" id="L196">        return setValue(&quot;sModified&quot;, modifyingId);</span>
+    }
+
+    public String getModifyingId() {
+<span class="nc" id="L200">        return (String) getValue(&quot;sModified&quot;);</span>
+    }
+
+    public JSONObject setModifiedDate(Date modifiedDate) {
+<span class="nc" id="L204">        return setValue(&quot;dModified&quot;, modifiedDate);</span>
+    }
+
+    public Date getModifiedDate() {
+<span class="nc" id="L208">        return (Date) getValue(&quot;dModified&quot;);</span>
+    }
+
+    @Override
+    public String getNextCode() {
+<span class="nc" id="L213">        return MiscUtil.getNextCode(</span>
+<span class="nc" id="L214">                this.getTable(),</span>
+                ID,
+                false,
+<span class="nc" id="L217">                poGRider.getGConnection().getConnection(),</span>
+<span class="nc" id="L218">                poGRider.getBranchCode()</span>
+        );
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

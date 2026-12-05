@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_TBJ_Detail.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-fund</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.fund.tbj.model</a> &gt; <span class="el_source">Model_TBJ_Detail.java</span></div><h1>Model_TBJ_Detail.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.fund.tbj.model;
+
+import java.sql.SQLException;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.agent.services.ReferenceCache;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.cas.param.model.Model_xxxTransactionSourceTable;
+import ph.com.guanzongroup.cas.param.services.ParamModels;
+import ph.com.guanzongroup.cas.fund.tbj.services.TBJModels;
+import org.json.simple.JSONObject;
+import ph.com.guanzongroup.cas.param.model.Model_Account_Chart;
+
+/**
+ * Model_TBJ_Detail --------------------------------------------------------
+ * Data model for Transaction Book Journal (TBJ) detail records.
+ * &lt;p&gt;
+ * Responsible for:
+ * &lt;ul&gt;
+ *     &lt;li&gt;Initializing TBJ detail records with default values.&lt;/li&gt;
+ *     &lt;li&gt;Providing getter/setter methods for all fields in TBJ_Detail table.&lt;/li&gt;
+ *     &lt;li&gt;Managing references to Account Chart, System Table, and System Column models.&lt;/li&gt;
+ *     &lt;li&gt;Interfacing with backend services to open or initialize related records.&lt;/li&gt;
+ * &lt;/ul&gt;
+ * &lt;/p&gt;
+ *
+ * &lt;p&gt;
+ * Start Date: 2026-02-05 &lt;br&gt;
+ * End Date: 2026-02-06
+ * &lt;/p&gt;
+ * 
+ * @author Teejei
+ */
+<span class="nc" id="L36">public class Model_TBJ_Detail extends Model {</span>
+
+    private Model_Account_Chart poAccountChart;
+    private Model_xxxSysTable poxxxSysTable;
+    private Model_xxxSysColumn poxxxSysColumn;
+    private Model_xxxTransactionSourceTable poTransactionSourceTable;
+
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L46">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+
+<span class="nc" id="L48">            poEntity.last();</span>
+<span class="nc" id="L49">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L51">            MiscUtil.initRowSet(poEntity);</span>
+
+            // Assign default values
+<span class="nc" id="L54">            poEntity.updateObject(&quot;nEntryNox&quot;, 0);          // Entry number starts at 0</span>
+<span class="nc" id="L55">            poEntity.updateObject(&quot;cIsReqrdx&quot;, 0);          // Required flag default = true</span>
+<span class="nc" id="L56">            poEntity.updateObject(&quot;cAcctNoSr&quot;, &quot;0&quot;);        // Default account number series</span>
+<span class="nc" id="L57">            poEntity.updateObject(&quot;cActivexx&quot;, 1);          // Active by default</span>
+
+<span class="nc" id="L59">            poEntity.insertRow();</span>
+<span class="nc" id="L60">            poEntity.moveToCurrentRow();</span>
+<span class="nc" id="L61">            poEntity.absolute(1);</span>
+
+<span class="nc" id="L63">            ID = &quot;sGLTranNo&quot;;  // Primary key 1</span>
+<span class="nc" id="L64">            ID2 = &quot;nEntryNox&quot;; // Primary key 2</span>
+
+            // Initialize reference objects
+
+
+<span class="nc" id="L69">            pnEditMode = EditMode.UNKNOWN;</span>
+
+<span class="nc" id="L71">        } catch (SQLException e) {</span>
+<span class="nc" id="L72">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L73">            System.exit(1);</span>
+<span class="nc" id="L74">        }</span>
+<span class="nc" id="L75">    }</span>
+
+    @Override
+    public String getNextCode() {
+<span class="nc" id="L79">        return &quot;&quot;;</span>
+    }
+
+    // --- Transaction Number ---
+    /**
+     * Sets the transaction number for this TBJ detail.
+     * @param transactionNo Transaction number string
+     * @return JSONObject result of the set operation
+     */
+    public JSONObject setTransactionNo(String transactionNo) {
+<span class="nc" id="L89">        return setValue(&quot;sGLTranNo&quot;, transactionNo);</span>
+    }
+
+    /**
+     * Returns the transaction number for this TBJ detail.
+     * @return Transaction number string
+     */
+    public String getTransactionNo() {
+<span class="nc" id="L97">        return (String) getValue(&quot;sGLTranNo&quot;);</span>
+    }
+
+    // --- Entry Number ---
+    /**
+     * Sets the entry number of the TBJ detail.
+     * @param entryNo Integer entry number
+     * @return JSONObject result of the set operation
+     */
+    public JSONObject setEntryNo(int entryNo) {
+<span class="nc" id="L107">        return setValue(&quot;nEntryNox&quot;, entryNo);</span>
+    }
+
+    /**
+     * Returns the entry number of the TBJ detail.
+     * @return Entry number
+     */
+    public int getEntryNo() {
+<span class="nc" id="L115">        return (int) getValue(&quot;nEntryNox&quot;);</span>
+    }
+
+    // --- Table Name ---
+    /**
+     * Sets the database table name associated with this detail.
+     * @param tblName Table name string
+     * @return JSONObject result of the set operation
+     */
+    public JSONObject setTableNm(String tblName) {
+<span class="nc" id="L125">        return setValue(&quot;sTableNme&quot;, tblName);</span>
+    }
+
+    /**
+     * Returns the database table name associated with this detail.
+     * @return Table name string
+     */
+    public String getTableNm() {
+<span class="nc" id="L133">        return (String) getValue(&quot;sTableNme&quot;);</span>
+    }
+
+    // --- Required flag ---
+    /**
+     * Marks the TBJ detail as required or not.
+     * @param isRequired True if required, false otherwise
+     * @return JSONObject result of the set operation
+     */
+    public JSONObject isRequired(boolean isRequired) {
+<span class="nc bnc" id="L143" title="All 2 branches missed.">        return setValue(&quot;cIsReqrdx&quot;, isRequired ? &quot;1&quot; : &quot;0&quot;);</span>
+    }
+
+    /**
+     * Checks if the TBJ detail is required.
+     * @return True if required, false otherwise
+     */
+    public boolean isRequired() {
+<span class="nc" id="L151">        Object value = getValue(&quot;cIsReqrdx&quot;);</span>
+<span class="nc" id="L152">        return &quot;1&quot;.equals(String.valueOf(value));</span>
+    }
+
+    // --- Account Number Series ---
+    /**
+     * Sets the account number series.
+     * @param accountNoSr Series string
+     * @return JSONObject result of the set operation
+     */
+    public JSONObject setAccountNoSr(String accountNoSr) {
+<span class="nc" id="L162">        return setValue(&quot;cAcctNoSr&quot;, accountNoSr);</span>
+    }
+
+    /**
+     * Returns the account number series.
+     * @return Series string
+     */
+    public String getAccountNoSr() {
+<span class="nc" id="L170">        return (String) getValue(&quot;cAcctNoSr&quot;);</span>
+    }
+
+    // --- Account Number ---
+    /**
+     * Sets the account number for this TBJ detail.
+     * @param accountNo Account number string
+     * @return JSONObject result of the set operation
+     */
+    public JSONObject setAccountNo(String accountNo) {
+<span class="nc" id="L180">        return setValue(&quot;sAcctNoxx&quot;, accountNo);</span>
+    }
+
+    /**
+     * Returns the account number for this TBJ detail.
+     * @return Account number string
+     */
+    public String getAccountNo() {
+<span class="nc" id="L188">        return (String) getValue(&quot;sAcctNoxx&quot;);</span>
+    }
+
+    // --- Field Source ---
+    /**
+     * Sets the field source for this TBJ detail.
+     * @param fieldSource Source string
+     * @return JSONObject result of the set operation
+     */
+    public JSONObject setFieldSource(String fieldSource) {
+<span class="nc" id="L198">        return setValue(&quot;sFieldSrc&quot;, fieldSource);</span>
+    }
+
+    /**
+     * Returns the field source for this TBJ detail.
+     * @return Source string
+     */
+    public String getFieldSource() {
+<span class="nc" id="L206">        return (String) getValue(&quot;sFieldSrc&quot;);</span>
+    }
+
+    // --- Precondition ---
+    /**
+     * Sets a precondition formula or rule for this TBJ detail.
+     * @param precondition Precondition string
+     * @return JSONObject result of the set operation
+     */
+    public JSONObject setPrecondition(String precondition) {
+<span class="nc" id="L216">        return setValue(&quot;sPreCondx&quot;, precondition);</span>
+    }
+
+    /**
+     * Returns the precondition formula or rule for this TBJ detail.
+     * @return Precondition string
+     */
+    public String getPrecondition() {
+<span class="nc" id="L224">        return (String) getValue(&quot;sPreCondx&quot;);</span>
+    }
+
+    // --- Account Type ---
+    /**
+     * Sets the account type (e.g., debit, credit) for this TBJ detail.
+     * @param accountType Account type string
+     * @return JSONObject result of the set operation
+     */
+    public JSONObject setAccountType(String accountType) {
+<span class="nc" id="L234">        return setValue(&quot;cAcctType&quot;, accountType);</span>
+    }
+
+    /**
+     * Returns the account type (e.g., debit, credit) for this TBJ detail.
+     * @return Account type string
+     */
+    public String getAccountType() {
+<span class="nc" id="L242">        return (String) getValue(&quot;cAcctType&quot;);</span>
+    }
+
+    // --- Derived Field (Computed Formula) ---
+    /**
+     * Sets the derived field/formula for this TBJ detail.
+     * @param derivedField Computed field formula
+     * @return JSONObject result of the set operation
+     */
+    public JSONObject setDerivedField(String derivedField) {
+<span class="nc" id="L252">        return setValue(&quot;sDervdFld&quot;, derivedField);</span>
+    }
+
+    /**
+     * Returns the derived field/formula for this TBJ detail.
+     * @return Computed field formula
+     */
+    public String getDerivedField() {
+<span class="nc" id="L260">        return (String) getValue(&quot;sDervdFld&quot;);</span>
+    }
+
+    // --- Active Flag ---
+    /**
+     * Sets whether the TBJ detail is active.
+     * @param isActive True if active, false otherwise
+     * @return JSONObject result of the set operation
+     */
+    public JSONObject isActive(boolean isActive) {
+<span class="nc bnc" id="L270" title="All 2 branches missed.">        return setValue(&quot;cActivexx&quot;, isActive ? &quot;1&quot; : &quot;0&quot;);</span>
+    }
+
+    /**
+     * Returns whether the TBJ detail is active.
+     * @return True if active, false otherwise
+     */
+    public boolean isActive() {
+<span class="nc" id="L278">        Object value = getValue(&quot;cActivexx&quot;);</span>
+<span class="nc" id="L279">        return &quot;1&quot;.equals(String.valueOf(value));</span>
+    }
+
+    // --- Account Chart Reference ---
+    /**
+     * Returns the linked account chart object.
+     * Opens or initializes the record if not already loaded.
+     * @return Account chart model
+     * @throws GuanzonException
+     * @throws SQLException
+     */
+    public Model_Account_Chart AccountChart() throws GuanzonException, SQLException {
+<span class="nc bnc" id="L291" title="All 2 branches missed.">        if (poAccountChart == null) {</span>
+<span class="nc" id="L292">            poAccountChart = new ParamModels(poGRider).AccountChart();</span>
+        }
+<span class="nc bnc" id="L294" title="All 2 branches missed.">        if (!&quot;&quot;.equals((String) getValue(&quot;sAcctNoxx&quot;))) {</span>
+<span class="nc bnc" id="L295" title="All 2 branches missed.">            if (poAccountChart.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L296" title="All 2 branches missed.">                    &amp;&amp; poAccountChart.getAccountCode().equals((String) getValue(&quot;sAcctNoxx&quot;))) {</span>
+<span class="nc" id="L297">                return poAccountChart;</span>
+            } else {
+<span class="nc bnc" id="L299" title="All 2 branches missed.">                if (ReferenceCache.tryLoad(&quot;Account_Chart&quot;, (String) getValue(&quot;sAcctNoxx&quot;), poAccountChart)) {</span>
+<span class="nc" id="L300">                    return poAccountChart;</span>
+                }
+<span class="nc" id="L302">                poJSON = poAccountChart.openRecord((String) getValue(&quot;sAcctNoxx&quot;));</span>
+<span class="nc bnc" id="L303" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L304">                    ReferenceCache.store(&quot;Account_Chart&quot;, (String) getValue(&quot;sAcctNoxx&quot;), poAccountChart);</span>
+                }
+<span class="nc bnc" id="L306" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L307">                    return poAccountChart;</span>
+                } else {
+<span class="nc" id="L309">                    poAccountChart.initialize();</span>
+<span class="nc" id="L310">                    return poAccountChart;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L314">            poAccountChart.initialize();</span>
+<span class="nc" id="L315">            return poAccountChart;</span>
+        }
+    }
+
+    // --- System Table Reference ---
+    /**
+     * Returns the linked system table object.
+     * Opens or initializes the record if not already loaded.
+     * @return System table model
+     * @throws SQLException
+     * @throws GuanzonException
+     */
+    public Model_xxxSysTable SysTable() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L328" title="All 2 branches missed.">        if (poxxxSysTable == null) {</span>
+<span class="nc" id="L329">            poxxxSysTable = new TBJModels(poGRider).SysTable();</span>
+        }
+<span class="nc bnc" id="L331" title="All 2 branches missed.">        if (!&quot;&quot;.equals((String) getValue(&quot;sTableNme&quot;))) {</span>
+<span class="nc bnc" id="L332" title="All 2 branches missed.">            if (poxxxSysTable.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L333" title="All 2 branches missed.">                    &amp;&amp; poxxxSysTable.getTableNamex().equals((String) getValue(&quot;sTableNme&quot;))) {</span>
+<span class="nc" id="L334">                return poxxxSysTable;</span>
+            } else {
+<span class="nc" id="L336">                poJSON = poxxxSysTable.openRecord((String) getValue(&quot;sTableNme&quot;));</span>
+<span class="nc bnc" id="L337" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L338">                    return poxxxSysTable;</span>
+                } else {
+<span class="nc" id="L340">                    poxxxSysTable.initialize();</span>
+<span class="nc" id="L341">                    return poxxxSysTable;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L345">            poxxxSysTable.initialize();</span>
+<span class="nc" id="L346">            return poxxxSysTable;</span>
+        }
+    }
+
+    // --- System Column Reference ---
+    /**
+     * Returns the linked system column object.
+     * Opens or initializes the record if not already loaded.
+     * @return System column model
+     * @throws GuanzonException
+     * @throws SQLException
+     */
+    public Model_xxxSysColumn SysColumn() throws GuanzonException, SQLException {
+<span class="nc bnc" id="L359" title="All 2 branches missed.">        if (poxxxSysColumn == null) {</span>
+<span class="nc" id="L360">            poxxxSysColumn = new TBJModels(poGRider).SysColumn();</span>
+        }
+<span class="nc bnc" id="L362" title="All 2 branches missed.">        if (!&quot;&quot;.equals((String) getValue(&quot;sTableNme&quot;))) {</span>
+<span class="nc bnc" id="L363" title="All 2 branches missed.">            if (poxxxSysColumn.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L364" title="All 2 branches missed.">                    &amp;&amp; poxxxSysColumn.getTableNme().equals((String) getValue(&quot;sTableNme&quot;))) {</span>
+<span class="nc" id="L365">                return poxxxSysColumn;</span>
+            } else {
+<span class="nc" id="L367">                poJSON = poxxxSysColumn.openRecord((String) getValue(&quot;sTableNme&quot;));</span>
+<span class="nc bnc" id="L368" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L369">                    return poxxxSysColumn;</span>
+                } else {
+<span class="nc" id="L371">                    poxxxSysColumn.initialize();</span>
+<span class="nc" id="L372">                    return poxxxSysColumn;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L376">            poxxxSysColumn.initialize();</span>
+<span class="nc" id="L377">            return poxxxSysColumn;</span>
+        }
+    }
+    
+    // --- Account Chart Reference ---
+    /**
+     * Returns the linked account chart object.
+     * Opens or initializes the record if not already loaded.
+     * @return Account chart model
+     * @throws GuanzonException
+     * @throws SQLException
+     */
+    public Model_xxxTransactionSourceTable TransactionSourceTable() throws GuanzonException, SQLException {
+<span class="nc bnc" id="L390" title="All 2 branches missed.">        if (poTransactionSourceTable == null) {</span>
+<span class="nc" id="L391">            poTransactionSourceTable = new ParamModels(poGRider).TransactionSourceTable();</span>
+        }
+<span class="nc bnc" id="L393" title="All 2 branches missed.">        if (!&quot;&quot;.equals((String) getValue(&quot;sTableNme&quot;))) {</span>
+<span class="nc bnc" id="L394" title="All 2 branches missed.">            if (poTransactionSourceTable.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L395" title="All 2 branches missed.">                    &amp;&amp; poTransactionSourceTable.getSourceCode().equals((String) getValue(&quot;sTableNme&quot;))) {</span>
+<span class="nc" id="L396">                return poTransactionSourceTable;</span>
+            } else {
+<span class="nc" id="L398">                poJSON = poTransactionSourceTable.openRecord((String) getValue(&quot;sTableNme&quot;));</span>
+<span class="nc bnc" id="L399" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L400">                    return poTransactionSourceTable;</span>
+                } else {
+<span class="nc" id="L402">                    poTransactionSourceTable.initialize();</span>
+<span class="nc" id="L403">                    return poTransactionSourceTable;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L407">            poTransactionSourceTable.initialize();</span>
+<span class="nc" id="L408">            return poTransactionSourceTable;</span>
+        }
+    }
+//    
+//    @Override
+//    public void setEditMode(int editMode) {
+//        this.pnEditMode = editMode;
+//    }
+//    @Override
+//    public JSONObject saveRecord() throws SQLException, GuanzonException {
+//    this.poJSON = new JSONObject();
+//    if (this.pnEditMode == 0 || this.pnEditMode == 2) {
+//      if (this.pnEditMode == 0) {
+//        if (!getNextCode().isEmpty())
+//          setValue(this.ID, getNextCode()); 
+//        String lsSQL = MiscUtil.makeSQL(this);
+//        if (!lsSQL.isEmpty()) {
+//          if (this.poGRider.executeQuery(lsSQL, getTable(), this.poGRider.getBranchCode(), &quot;&quot;, &quot;&quot;) &gt; 0L) {
+//            this.poJSON = new JSONObject();
+//            this.poJSON.put(&quot;result&quot;, &quot;success&quot;);
+//            this.poJSON.put(&quot;message&quot;, &quot;Record saved successfully.&quot;);
+//          } else {
+//            this.poJSON = new JSONObject();
+//            this.poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//            this.poJSON.put(&quot;message&quot;, this.poGRider.getMessage());
+//          } 
+//        } else {
+//          this.poJSON = new JSONObject();
+//          this.poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//          this.poJSON.put(&quot;message&quot;, &quot;No record to save.&quot;);
+//        } 
+//      } else {
+//        Model_TBJ_Detail loOldEntity = new Model_TBJ_Detail();
+//        loOldEntity.setApplicationDriver(this.poGRider);
+//        loOldEntity.setXML(this.XML);
+//        loOldEntity.setTableName(this.TABLE);
+//        loOldEntity.initialize();
+//        if (!this.ID5.isEmpty()) {
+//          loOldEntity.ID5 = this.ID5;
+//          loOldEntity.ID4 = this.ID4;
+//          loOldEntity.ID3 = this.ID3;
+//          loOldEntity.ID2 = this.ID2;
+//          loOldEntity.ID = this.ID;
+//          this.poJSON = loOldEntity.openRecord((String)getValue(this.ID), getValue(this.ID2), getValue(this.ID3), getValue(this.ID4), getValue(this.ID5));
+//        } else if (!this.ID4.isEmpty()) {
+//          loOldEntity.ID4 = this.ID4;
+//          loOldEntity.ID3 = this.ID3;
+//          loOldEntity.ID2 = this.ID2;
+//          loOldEntity.ID = this.ID;
+//          this.poJSON = loOldEntity.openRecord((String)getValue(this.ID), getValue(this.ID2), getValue(this.ID3), getValue(this.ID4));
+//        } else if (!this.ID3.isEmpty()) {
+//          loOldEntity.ID3 = this.ID3;
+//          loOldEntity.ID2 = this.ID2;
+//          loOldEntity.ID = this.ID;
+//          this.poJSON = loOldEntity.openRecord((String)getValue(this.ID), getValue(this.ID2), getValue(this.ID3));
+//        } else if (!this.ID2.isEmpty()) {
+//          loOldEntity.ID2 = this.ID2;
+//          loOldEntity.ID = this.ID;
+//          this.poJSON = loOldEntity.openRecord((String)getValue(this.ID), getValue(this.ID2));
+//        } else {
+//          loOldEntity.ID = this.ID;
+//          this.poJSON = loOldEntity.openRecord((String)getValue(this.ID));
+//        } 
+//        if (&quot;success&quot;.equals(this.poJSON.get(&quot;result&quot;))) {
+//          String lsSQL;
+//          if (this.ID2.isEmpty()) {
+//            lsSQL = MiscUtil.makeSQL(this, loOldEntity, this.ID + &quot; = &quot; + SQLUtil.toSQL(getValue(this.ID)));
+//          } else if (this.ID3.isEmpty()) {
+//            lsSQL = MiscUtil.makeSQL(this, loOldEntity, this.ID + &quot; = &quot; + SQLUtil.toSQL(getValue(this.ID)) + &quot; AND &quot; + this.ID2 + &quot; = &quot; + 
+//                SQLUtil.toSQL(getValue(this.ID2)));
+//          } else if (this.ID4.isEmpty()) {
+//            lsSQL = MiscUtil.makeSQL(this, loOldEntity, this.ID + &quot; = &quot; + SQLUtil.toSQL(getValue(this.ID)) + &quot; AND &quot; + this.ID2 + &quot; = &quot; + 
+//                SQLUtil.toSQL(getValue(this.ID2)) + &quot; AND &quot; + this.ID3 + &quot; = &quot; + 
+//                SQLUtil.toSQL(getValue(this.ID3)));
+//          } else if (this.ID5.isEmpty()) {
+//            lsSQL = MiscUtil.makeSQL(this, loOldEntity, this.ID + &quot; = &quot; + SQLUtil.toSQL(getValue(this.ID)) + &quot; AND &quot; + this.ID2 + &quot; = &quot; + 
+//                SQLUtil.toSQL(getValue(this.ID2)) + &quot; AND &quot; + this.ID3 + &quot; = &quot; + 
+//                SQLUtil.toSQL(getValue(this.ID3)) + &quot; AND &quot; + this.ID4 + &quot; = &quot; + 
+//                SQLUtil.toSQL(getValue(this.ID4)));
+//          } else {
+//            lsSQL = MiscUtil.makeSQL(this, loOldEntity, this.ID + &quot; = &quot; + SQLUtil.toSQL(getValue(this.ID)) + &quot; AND &quot; + this.ID2 + &quot; = &quot; + 
+//                SQLUtil.toSQL(getValue(this.ID2)) + &quot; AND &quot; + this.ID3 + &quot; = &quot; + 
+//                SQLUtil.toSQL(getValue(this.ID3)) + &quot; AND &quot; + this.ID4 + &quot; = &quot; + 
+//                SQLUtil.toSQL(getValue(this.ID4)) + &quot; AND &quot; + this.ID5 + &quot; = &quot; + 
+//                SQLUtil.toSQL(getValue(this.ID5)));
+//          } 
+//          if (!lsSQL.isEmpty()) {
+//            if (this.poGRider.executeQuery(lsSQL, getTable(), this.poGRider.getBranchCode(), &quot;&quot;, &quot;&quot;) &gt; 0L) {
+//              this.poJSON = new JSONObject();
+//              this.poJSON.put(&quot;result&quot;, &quot;success&quot;);
+//              this.poJSON.put(&quot;message&quot;, &quot;Record saved successfully.&quot;);
+//            } else {
+//              this.poJSON = new JSONObject();
+//              this.poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//              this.poJSON.put(&quot;message&quot;, this.poGRider.getMessage());
+//            } 
+//          } else {
+//            this.poJSON = new JSONObject();
+//            this.poJSON.put(&quot;result&quot;, &quot;success&quot;);
+//            this.poJSON.put(&quot;message&quot;, &quot;No updates has been made.&quot;);
+//          } 
+//        } else {
+//          this.poJSON = new JSONObject();
+//          this.poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//          this.poJSON.put(&quot;message&quot;, &quot;Record discrepancy. Unable to save record.&quot;);
+//        } 
+//      } 
+//    } else {
+//      this.poJSON = new JSONObject();
+//      this.poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//      this.poJSON.put(&quot;message&quot;, &quot;Invalid update mode. Unable to save record.&quot;);
+//      return this.poJSON;
+//    } 
+//    return this.poJSON;
+//  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

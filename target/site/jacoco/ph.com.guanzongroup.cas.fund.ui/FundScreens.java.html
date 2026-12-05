@@ -9,42 +9,55 @@ import org.guanzon.appdriver.agent.screen.ScreenProvider;
 /**
  * The payment request (PRF) screens cas-app opens, by the integsys menu
  * objects (xxxSysMenuOthers.sObjectNm) of the screens they replace: entry,
- * confirmation, history and the PRF reports. They work on cas-fund's
+ * confirmation, history and the PRF reports, and the Payee and Particular
+ * files. They work on cas-fund's
  * PaymentRequest, so a PRF made from a PO shows the PO's attachments (links).
  */
-<span class="fc" id="L15">public class FundScreens implements ScreenProvider {</span>
+<span class="fc" id="L16">public class FundScreens implements ScreenProvider {</span>
 
     private static final String INTEGSYS = &quot;ph.com.guanzongroup.integsys.views.&quot;;
     private static final String FXML = &quot;/ph/com/guanzongroup/cas/fund/ui/&quot;;
 
     //the buttons user access can allow or deny; each screen hides the denied ones with
     //ScreenAccess in initialize(). Keep the keys the same in both places.
-<span class="fc" id="L22">    static final ScreenAction NEW = ScreenAction.of(&quot;NEW&quot;, &quot;New&quot;);</span>
-<span class="fc" id="L23">    static final ScreenAction UPDATE = ScreenAction.of(&quot;UPDATE&quot;, &quot;Update&quot;);</span>
-<span class="fc" id="L24">    static final ScreenAction CONFIRM = ScreenAction.of(&quot;CONFIRM&quot;, &quot;Confirm&quot;);</span>
-<span class="fc" id="L25">    static final ScreenAction RETURN = ScreenAction.of(&quot;RETURN&quot;, &quot;Return&quot;);</span>
-<span class="fc" id="L26">    static final ScreenAction VOID = ScreenAction.of(&quot;VOID&quot;, &quot;Void&quot;);</span>
-<span class="fc" id="L27">    static final ScreenAction ATTACH = ScreenAction.of(&quot;ATTACH&quot;, &quot;Add / remove attachments&quot;);</span>
+<span class="fc" id="L23">    static final ScreenAction NEW = ScreenAction.of(&quot;NEW&quot;, &quot;New&quot;);</span>
+<span class="fc" id="L24">    static final ScreenAction UPDATE = ScreenAction.of(&quot;UPDATE&quot;, &quot;Update&quot;);</span>
+<span class="fc" id="L25">    static final ScreenAction CONFIRM = ScreenAction.of(&quot;CONFIRM&quot;, &quot;Confirm&quot;);</span>
+<span class="fc" id="L26">    static final ScreenAction RETURN = ScreenAction.of(&quot;RETURN&quot;, &quot;Return&quot;);</span>
+<span class="fc" id="L27">    static final ScreenAction VOID = ScreenAction.of(&quot;VOID&quot;, &quot;Void&quot;);</span>
+<span class="fc" id="L28">    static final ScreenAction ATTACH = ScreenAction.of(&quot;ATTACH&quot;, &quot;Add / remove attachments&quot;);</span>
+<span class="fc" id="L29">    static final ScreenAction ACTIVATE = ScreenAction.of(&quot;ACTIVATE&quot;, &quot;Activate / deactivate&quot;);</span>
 
     @Override
     public String getModule() {
-<span class="fc" id="L31">        return &quot;cas-fund&quot;;</span>
+<span class="fc" id="L33">        return &quot;cas-fund&quot;;</span>
     }
 
     @Override
     public List&lt;ScreenEntry&gt; getScreens() {
-<span class="fc" id="L36">        List&lt;ScreenEntry&gt; laScreens = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L37">        laScreens.add(ScreenEntry.of(PaymentRequest_EntryController.class,</span>
+<span class="fc" id="L38">        List&lt;ScreenEntry&gt; laScreens = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L39">        laScreens.add(ScreenEntry.of(PaymentRequest_EntryController.class,</span>
                 FXML + &quot;PaymentRequest_Entry.fxml&quot;, INTEGSYS + &quot;PaymentRequest_EntryController&quot;)
-<span class="fc" id="L39">                .withActions(NEW, UPDATE, VOID, ATTACH));</span>
-<span class="fc" id="L40">        laScreens.add(ScreenEntry.of(PaymentRequest_ConfirmationController.class,</span>
+<span class="fc" id="L41">                .withActions(NEW, UPDATE, VOID, ATTACH));</span>
+<span class="fc" id="L42">        laScreens.add(ScreenEntry.of(PaymentRequest_ConfirmationController.class,</span>
                 FXML + &quot;PaymentRequest_Confirmation.fxml&quot;, INTEGSYS + &quot;PaymentRequest_ConfirmationController&quot;)
-<span class="fc" id="L42">                .withActions(UPDATE, CONFIRM, RETURN, VOID, ATTACH));</span>
-<span class="fc" id="L43">        laScreens.add(ScreenEntry.of(PaymentRequest_HistoryController.class,</span>
+<span class="fc" id="L44">                .withActions(UPDATE, CONFIRM, RETURN, VOID, ATTACH));</span>
+<span class="fc" id="L45">        laScreens.add(ScreenEntry.of(PaymentRequest_HistoryController.class,</span>
                 FXML + &quot;PaymentRequest_History.fxml&quot;, INTEGSYS + &quot;PaymentRequest_HistoryController&quot;));
-<span class="fc" id="L45">        laScreens.add(ScreenEntry.of(PaymentRequestReportsController.class,</span>
+<span class="fc" id="L47">        laScreens.add(ScreenEntry.of(PaymentRequestReportsController.class,</span>
                 FXML + &quot;PaymentRequestReports.fxml&quot;, INTEGSYS + &quot;PaymentRequestReportsController&quot;));
-<span class="fc" id="L47">        return laScreens;</span>
+        //payee and particular files
+<span class="fc" id="L50">        laScreens.add(ScreenEntry.of(PayeeController.class,</span>
+                FXML + &quot;Payee.fxml&quot;, INTEGSYS + &quot;PayeeController&quot;)
+<span class="fc" id="L52">                .withActions(NEW, UPDATE, ACTIVATE));</span>
+<span class="fc" id="L53">        laScreens.add(ScreenEntry.of(ParticularController.class,</span>
+                FXML + &quot;Particular.fxml&quot;, INTEGSYS + &quot;ParticularController&quot;)
+<span class="fc" id="L55">                .withActions(NEW, UPDATE, ACTIVATE));</span>
+        //TBJ parameter: the journal entry template of a transaction source (industry / category)
+<span class="fc" id="L57">        laScreens.add(ScreenEntry.of(TBJ_ParameterController.class,</span>
+                FXML + &quot;TBJ_Parameter.fxml&quot;, INTEGSYS + &quot;TBJ_ParameterController&quot;)
+<span class="fc" id="L59">                .withActions(NEW, UPDATE, CONFIRM, VOID));</span>
+<span class="fc" id="L60">        return laScreens;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -101,7 +101,7 @@ public class PaymentRequest_HistoryController implements Initializable, ScreenIn
     private PRFControllers poGLControllers;
     private String psFormName = "Payment Request History";
     private LogWrapper logWrapper;
-    private int pnEditMode;
+    private int pnEditMode = EditMode.UNKNOWN; //no record yet (0 would read as ADDNEW)
     private JSONObject poJSON;
     private String psIndustryID = "";
     private String psCompanyID = "";
@@ -887,7 +887,7 @@ public class PaymentRequest_HistoryController implements Initializable, ScreenIn
                         detail_data.clear();
                         int detailCount = poGLControllers.PaymentRequest().getDetailCount();
                         int lnRowCount = 0;
-                        if ((pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE)) {
+                        if (detailCount > 0 && (pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE)) {
                             if (poGLControllers.PaymentRequest().Detail(detailCount - 1).getParticularID() != null && !poGLControllers.PaymentRequest().Detail(detailCount - 1).getParticularID().isEmpty()) {
                                 poGLControllers.PaymentRequest().AddDetail();
                                 detailCount++;
