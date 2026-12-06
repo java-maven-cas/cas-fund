@@ -28,14 +28,14 @@ import ph.com.guanzongroup.cas.fund.services.FundModels;
         JSONObject loJSON;
 <span class="fc bfc" id="L29" title="All 2 branches covered.">        if (foClient.getPayeeContacts().isEmpty()) {</span>
 <span class="fc" id="L30">            loJSON = save(foApp, foClient.getClientId(), foClient.getClientId(), foClient.getCompanyName());</span>
-        } else {
+<span class="fc" id="L31">        } else {</span>
 <span class="fc" id="L32">            loJSON = null;</span>
 <span class="fc bfc" id="L33" title="All 2 branches covered.">            for (PayeeContact loContact : foClient.getPayeeContacts()) {</span>
 <span class="fc" id="L34">                loJSON = save(foApp, foClient.getClientId(), loContact.getClientId(), loContact.getName());</span>
 <span class="fc bfc" id="L35" title="All 2 branches covered.">                if (!isSuccess(loJSON)) {</span>
 <span class="fc" id="L36">                    return loJSON;</span>
                 }
-<span class="fc" id="L38">            }</span>
+            }
         }
 <span class="fc" id="L40">        return loJSON;</span>
     }

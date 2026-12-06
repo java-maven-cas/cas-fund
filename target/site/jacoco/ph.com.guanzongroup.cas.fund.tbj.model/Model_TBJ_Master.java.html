@@ -71,7 +71,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L71">        } catch (SQLException e) {</span>
 <span class="nc" id="L72">            logwrapr.severe(e.getMessage());</span>
 <span class="nc" id="L73">            System.exit(1);</span>
-<span class="nc" id="L74">        }</span>
+        }
 <span class="nc" id="L75">    }</span>
 
     /**
@@ -230,8 +230,8 @@ import org.json.simple.JSONObject;
     public String getNextCode() {
 <span class="nc" id="L231">        return MiscUtil.getNextCode(</span>
 <span class="nc" id="L232">                this.getTable(),</span>
-                ID,
-                true,
+<span class="nc" id="L233">                ID,</span>
+<span class="nc" id="L234">                true,</span>
 <span class="nc" id="L235">                poGRider.getGConnection().getConnection(),</span>
 <span class="nc" id="L236">                poGRider.getBranchCode()</span>
         );

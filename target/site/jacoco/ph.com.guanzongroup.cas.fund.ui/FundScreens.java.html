@@ -37,25 +37,25 @@ import ph.com.guanzongroup.appdriver.agent.screen.ScreenProvider;
     public List&lt;ScreenEntry&gt; getScreens() {
 <span class="fc" id="L38">        List&lt;ScreenEntry&gt; laScreens = new ArrayList&lt;&gt;();</span>
 <span class="fc" id="L39">        laScreens.add(ScreenEntry.of(PaymentRequest_EntryController.class,</span>
-                FXML + &quot;PaymentRequest_Entry.fxml&quot;, INTEGSYS + &quot;PaymentRequest_EntryController&quot;)
+<span class="fc" id="L40">                FXML + &quot;PaymentRequest_Entry.fxml&quot;, INTEGSYS + &quot;PaymentRequest_EntryController&quot;)</span>
 <span class="fc" id="L41">                .withActions(NEW, UPDATE, VOID, ATTACH));</span>
 <span class="fc" id="L42">        laScreens.add(ScreenEntry.of(PaymentRequest_ConfirmationController.class,</span>
-                FXML + &quot;PaymentRequest_Confirmation.fxml&quot;, INTEGSYS + &quot;PaymentRequest_ConfirmationController&quot;)
+<span class="fc" id="L43">                FXML + &quot;PaymentRequest_Confirmation.fxml&quot;, INTEGSYS + &quot;PaymentRequest_ConfirmationController&quot;)</span>
 <span class="fc" id="L44">                .withActions(UPDATE, CONFIRM, RETURN, VOID, ATTACH));</span>
 <span class="fc" id="L45">        laScreens.add(ScreenEntry.of(PaymentRequest_HistoryController.class,</span>
-                FXML + &quot;PaymentRequest_History.fxml&quot;, INTEGSYS + &quot;PaymentRequest_HistoryController&quot;));
+<span class="fc" id="L46">                FXML + &quot;PaymentRequest_History.fxml&quot;, INTEGSYS + &quot;PaymentRequest_HistoryController&quot;));</span>
 <span class="fc" id="L47">        laScreens.add(ScreenEntry.of(PaymentRequestReportsController.class,</span>
-                FXML + &quot;PaymentRequestReports.fxml&quot;, INTEGSYS + &quot;PaymentRequestReportsController&quot;));
+<span class="fc" id="L48">                FXML + &quot;PaymentRequestReports.fxml&quot;, INTEGSYS + &quot;PaymentRequestReportsController&quot;));</span>
         //payee and particular files
 <span class="fc" id="L50">        laScreens.add(ScreenEntry.of(PayeeController.class,</span>
-                FXML + &quot;Payee.fxml&quot;, INTEGSYS + &quot;PayeeController&quot;)
+<span class="fc" id="L51">                FXML + &quot;Payee.fxml&quot;, INTEGSYS + &quot;PayeeController&quot;)</span>
 <span class="fc" id="L52">                .withActions(NEW, UPDATE, ACTIVATE));</span>
 <span class="fc" id="L53">        laScreens.add(ScreenEntry.of(ParticularController.class,</span>
-                FXML + &quot;Particular.fxml&quot;, INTEGSYS + &quot;ParticularController&quot;)
+<span class="fc" id="L54">                FXML + &quot;Particular.fxml&quot;, INTEGSYS + &quot;ParticularController&quot;)</span>
 <span class="fc" id="L55">                .withActions(NEW, UPDATE, ACTIVATE));</span>
         //TBJ parameter: the journal entry template of a transaction source (industry / category)
 <span class="fc" id="L57">        laScreens.add(ScreenEntry.of(TBJ_ParameterController.class,</span>
-                FXML + &quot;TBJ_Parameter.fxml&quot;, INTEGSYS + &quot;TBJ_ParameterController&quot;)
+<span class="fc" id="L58">                FXML + &quot;TBJ_Parameter.fxml&quot;, INTEGSYS + &quot;TBJ_ParameterController&quot;)</span>
 <span class="fc" id="L59">                .withActions(NEW, UPDATE, CONFIRM, VOID));</span>
 <span class="fc" id="L60">        return laScreens;</span>
     }

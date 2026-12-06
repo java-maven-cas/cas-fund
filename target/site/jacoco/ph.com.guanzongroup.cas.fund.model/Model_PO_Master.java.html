@@ -37,7 +37,7 @@ import ph.com.guanzongroup.cas.clt.services.ClientModels;
 <span class="nc" id="L37">            pnEditMode = EditMode.UNKNOWN;</span>
 <span class="nc" id="L38">        } catch (SQLException e) {</span>
 <span class="nc" id="L39">            Models.initFailed(logwrapr, getClass(), e);</span>
-<span class="nc" id="L40">        }</span>
+        }
 <span class="nc" id="L41">    }</span>
 
     public String getTransactionNo() {
@@ -105,7 +105,7 @@ import ph.com.guanzongroup.cas.clt.services.ClientModels;
 <span class="nc" id="L105">        poJSON = poSupplier.openRecord(lsId);</span>
 <span class="nc bnc" id="L106" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L107">            ReferenceCache.store(&quot;Client_Master&quot;, lsId, poSupplier);</span>
-        } else {
+<span class="nc" id="L108">        } else {</span>
 <span class="nc" id="L109">            poSupplier.initialize();</span>
         }
 <span class="nc" id="L111">        return poSupplier;</span>

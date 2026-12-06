@@ -78,13 +78,13 @@ import ph.com.guanzongroup.cas.fund.services.FundModels;
     public JSONObject searchRecord(String value, boolean byCode) throws SQLException, GuanzonException {
         //not filtered by industry: the account chart join was removed in cas-cashflow (05-20-2026)
 <span class="nc" id="L80">        String lsSQL = getSQ_Browse();</span>
-<span class="nc bnc" id="L81" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;ID»Description&quot;,
-                &quot;sPrtclrID»sDescript&quot;,
-                &quot;a.sPrtclrID»a.sDescript&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L81">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L82">                lsSQL,</span>
+<span class="nc" id="L83">                value,</span>
+<span class="nc" id="L84">                &quot;ID»Description&quot;,</span>
+<span class="nc" id="L85">                &quot;sPrtclrID»sDescript&quot;,</span>
+<span class="nc" id="L86">                &quot;a.sPrtclrID»a.sDescript&quot;,</span>
+<span class="nc bnc" id="L87" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L89" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L90">            return poModel.openRecord((String) poJSON.get(&quot;sPrtclrID&quot;));</span>
@@ -106,7 +106,7 @@ import ph.com.guanzongroup.cas.fund.services.FundModels;
             }
 
 <span class="nc" id="L108">            lsCondition = &quot;a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-        } else {
+<span class="nc" id="L109">        } else {</span>
 <span class="nc" id="L110">            lsCondition = &quot;a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
         }
 

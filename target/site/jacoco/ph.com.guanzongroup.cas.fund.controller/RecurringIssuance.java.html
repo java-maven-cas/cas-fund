@@ -81,13 +81,13 @@ import ph.com.guanzongroup.cas.fund.services.FundModels;
     public JSONObject searchRecord(String value, boolean byCode) throws SQLException, GuanzonException{
 <span class="nc" id="L82">        String lsSQL = getSQ_Browse();</span>
         
-<span class="nc bnc" id="L84" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Particular»Branch»Payee»AccountNo»Amount»Due Date&quot;,
-                &quot;xPrtclrNm»xBranchNm»xPayeeNme»sAcctNoxx»nAmountxx»dDueUntil&quot;,
-                &quot;IFNULL(b.sDescript, '')»IFNULL(c.sBranchNm, '')»IFNULL(d.sPayeeNme, '')»a.sAcctNoxx»a.dDueUntil&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L84">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L85">                lsSQL,</span>
+<span class="nc" id="L86">                value,</span>
+<span class="nc" id="L87">                &quot;Particular»Branch»Payee»AccountNo»Amount»Due Date&quot;,</span>
+<span class="nc" id="L88">                &quot;xPrtclrNm»xBranchNm»xPayeeNme»sAcctNoxx»nAmountxx»dDueUntil&quot;,</span>
+<span class="nc" id="L89">                &quot;IFNULL(b.sDescript, '')»IFNULL(c.sBranchNm, '')»IFNULL(d.sPayeeNme, '')»a.sAcctNoxx»a.dDueUntil&quot;,</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L92" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L93">            return poModel.openRecord((String) poJSON.get(&quot;sPrtclrID&quot;),</span>
@@ -112,7 +112,7 @@ import ph.com.guanzongroup.cas.fund.services.FundModels;
             }
 
 <span class="nc" id="L114">            lsCondition = &quot;a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-        } else {
+<span class="nc" id="L115">        } else {</span>
 <span class="nc" id="L116">            lsCondition = &quot;a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
         }
         

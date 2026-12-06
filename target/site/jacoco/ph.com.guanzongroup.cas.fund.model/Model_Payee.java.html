@@ -58,7 +58,7 @@ import ph.com.guanzongroup.cas.fund.services.FundModels;
 <span class="nc" id="L58">            pnEditMode = EditMode.UNKNOWN;</span>
 <span class="nc" id="L59">        } catch (SQLException e) {</span>
 <span class="nc" id="L60">            Models.initFailed(logwrapr, getClass(), e);</span>
-<span class="nc" id="L61">        }</span>
+        }
 <span class="nc" id="L62">    }</span>
 
     @Override
@@ -148,7 +148,7 @@ import ph.com.guanzongroup.cas.fund.services.FundModels;
 <span class="nc" id="L148">        poJSON = poParticular.openRecord(lsId);</span>
 <span class="nc bnc" id="L149" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L150">            ReferenceCache.store(&quot;Particular&quot;, lsId, poParticular);</span>
-        } else {
+<span class="nc" id="L151">        } else {</span>
 <span class="nc" id="L152">            poParticular.initialize();</span>
         }
 <span class="nc" id="L154">        return poParticular;</span>
@@ -207,7 +207,7 @@ import ph.com.guanzongroup.cas.fund.services.FundModels;
 <span class="nc" id="L207">        poJSON = poClientAddress.openRecord(lsAddressId);</span>
 <span class="nc bnc" id="L208" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L209">            ReferenceCache.store(&quot;Client_Address&quot;, lsAddressId, poClientAddress);</span>
-        } else {
+<span class="nc" id="L210">        } else {</span>
 <span class="nc" id="L211">            poClientAddress.initialize();</span>
         }
 <span class="nc" id="L213">        return poClientAddress;</span>
@@ -234,7 +234,7 @@ import ph.com.guanzongroup.cas.fund.services.FundModels;
 <span class="nc" id="L234">            poJSON = new JSONObject();</span>
 <span class="nc" id="L235">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L236">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L237">        }</span>
+        }
 <span class="nc" id="L238">        return lsAddressId;</span>
     }
 
@@ -260,7 +260,7 @@ import ph.com.guanzongroup.cas.fund.services.FundModels;
 <span class="nc" id="L260">                poJSON = new JSONObject();</span>
 <span class="nc" id="L261">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L262">                poJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
-            } else {
+<span class="nc" id="L263">            } else {</span>
 <span class="nc" id="L264">                poJSON = new JSONObject();</span>
 <span class="nc" id="L265">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L266">                poJSON.put(&quot;message&quot;, &quot;No record to load.&quot;);</span>
@@ -269,7 +269,7 @@ import ph.com.guanzongroup.cas.fund.services.FundModels;
 <span class="nc" id="L269">            poJSON = new JSONObject();</span>
 <span class="nc" id="L270">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L271">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L272">        }</span>
+        }
 
 <span class="nc" id="L274">        return poJSON;</span>
     }
@@ -288,7 +288,7 @@ import ph.com.guanzongroup.cas.fund.services.FundModels;
 <span class="nc" id="L288">        poJSON = foModel.openRecord(fsId);</span>
 <span class="nc bnc" id="L289" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L290">            ReferenceCache.store(&quot;Client_Master&quot;, fsId, foModel);</span>
-        } else {
+<span class="nc" id="L291">        } else {</span>
 <span class="nc" id="L292">            foModel.initialize();</span>
         }
 <span class="nc" id="L294">        return foModel;</span>

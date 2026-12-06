@@ -88,13 +88,13 @@ import ph.com.guanzongroup.cas.fund.services.FundModels;
     @Override
     public JSONObject searchRecord(String value, boolean byCode) throws SQLException, GuanzonException {
 <span class="nc" id="L90">        String lsSQL = getSQ_Browse();</span>
-<span class="nc bnc" id="L91" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;ID»Name»Particular»AP Client&quot;,
-                &quot;sPayeeIDx»sPayeeNme»xPrtclrNm»xClientNm&quot;,
-                &quot;a.sPayeeIDx»a.sPayeeNme»IFNULL(b.sDescript, '')»IF(c.sCompnyNm = '', TRIM(CONCAT(c.sLastName, ', ', c.sFrstName, IF(c.sSuffixNm &lt;&gt; '', CONCAT(' ', c.sSuffixNm, ''), ''), ' ', c.sMiddName)), c.sCompnyNm)&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L91">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L92">                lsSQL,</span>
+<span class="nc" id="L93">                value,</span>
+<span class="nc" id="L94">                &quot;ID»Name»Particular»AP Client&quot;,</span>
+<span class="nc" id="L95">                &quot;sPayeeIDx»sPayeeNme»xPrtclrNm»xClientNm&quot;,</span>
+<span class="nc" id="L96">                &quot;a.sPayeeIDx»a.sPayeeNme»IFNULL(b.sDescript, '')»IF(c.sCompnyNm = '', TRIM(CONCAT(c.sLastName, ', ', c.sFrstName, IF(c.sSuffixNm &lt;&gt; '', CONCAT(' ', c.sSuffixNm, ''), ''), ' ', c.sMiddName)), c.sCompnyNm)&quot;,</span>
+<span class="nc bnc" id="L97" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L99" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L100">            return poModel.openRecord((String) poJSON.get(&quot;sPayeeIDx&quot;));</span>
@@ -109,13 +109,13 @@ import ph.com.guanzongroup.cas.fund.services.FundModels;
     public JSONObject searchRecordbyClientID(String value, boolean byCode) throws SQLException, GuanzonException {
 <span class="nc" id="L110">        String lsSQL = getSQ_Browse();</span>
 
-<span class="nc bnc" id="L112" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;ID»Name»Particular»AP Client&quot;,
-                &quot;sClientID»sPayeeNme»xPrtclrNm»xClientNm&quot;,
-                &quot;a.sClientID»a.sPayeeNme»IFNULL(b.sDescript, '')»IF(c.sCompnyNm = '', TRIM(CONCAT(c.sLastName, ', ', c.sFrstName, IF(c.sSuffixNm &lt;&gt; '', CONCAT(' ', c.sSuffixNm, ''), ''), ' ', c.sMiddName)), c.sCompnyNm)&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L112">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L113">                lsSQL,</span>
+<span class="nc" id="L114">                value,</span>
+<span class="nc" id="L115">                &quot;ID»Name»Particular»AP Client&quot;,</span>
+<span class="nc" id="L116">                &quot;sClientID»sPayeeNme»xPrtclrNm»xClientNm&quot;,</span>
+<span class="nc" id="L117">                &quot;a.sClientID»a.sPayeeNme»IFNULL(b.sDescript, '')»IF(c.sCompnyNm = '', TRIM(CONCAT(c.sLastName, ', ', c.sFrstName, IF(c.sSuffixNm &lt;&gt; '', CONCAT(' ', c.sSuffixNm, ''), ''), ' ', c.sMiddName)), c.sCompnyNm)&quot;,</span>
+<span class="nc bnc" id="L118" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L120" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L121">            return poModel.openRecord((String) poJSON.get(&quot;sPayeeIDx&quot;));</span>
@@ -130,13 +130,13 @@ import ph.com.guanzongroup.cas.fund.services.FundModels;
     public JSONObject searchRecordbyAPClientID(String value, boolean byCode) throws SQLException, GuanzonException {
 <span class="nc" id="L131">        String lsSQL = getSQ_Browse();</span>
 
-<span class="nc bnc" id="L133" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;ID»Name»Particular»AP Client&quot;,
-                &quot;sAPClntID»sPayeeNme»xPrtclrNm»xClientNm&quot;,
-                &quot;a.sAPClntID»a.sPayeeNme»IFNULL(b.sDescript, '')»IF(c.sCompnyNm = '', TRIM(CONCAT(c.sLastName, ', ', c.sFrstName, IF(c.sSuffixNm &lt;&gt; '', CONCAT(' ', c.sSuffixNm, ''), ''), ' ', c.sMiddName)), c.sCompnyNm)&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L133">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L134">                lsSQL,</span>
+<span class="nc" id="L135">                value,</span>
+<span class="nc" id="L136">                &quot;ID»Name»Particular»AP Client&quot;,</span>
+<span class="nc" id="L137">                &quot;sAPClntID»sPayeeNme»xPrtclrNm»xClientNm&quot;,</span>
+<span class="nc" id="L138">                &quot;a.sAPClntID»a.sPayeeNme»IFNULL(b.sDescript, '')»IF(c.sCompnyNm = '', TRIM(CONCAT(c.sLastName, ', ', c.sFrstName, IF(c.sSuffixNm &lt;&gt; '', CONCAT(' ', c.sSuffixNm, ''), ''), ' ', c.sMiddName)), c.sCompnyNm)&quot;,</span>
+<span class="nc bnc" id="L139" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L141" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L142">            return poModel.openRecord((String) poJSON.get(&quot;sPayeeIDx&quot;));</span>
@@ -158,7 +158,7 @@ import ph.com.guanzongroup.cas.fund.services.FundModels;
             }
 
 <span class="nc" id="L160">            lsCondition = &quot;a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-        } else {
+<span class="nc" id="L161">        } else {</span>
 <span class="nc" id="L162">            lsCondition = &quot;a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
         }
 
@@ -188,7 +188,7 @@ import ph.com.guanzongroup.cas.fund.services.FundModels;
             }
 
 <span class="nc" id="L190">            lsCondition = &quot;a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-        } else {
+<span class="nc" id="L191">        } else {</span>
 <span class="nc" id="L192">            lsCondition = &quot;a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
         }
 
@@ -213,13 +213,13 @@ import ph.com.guanzongroup.cas.fund.services.FundModels;
     public JSONObject searchRecordbyCompany(String value, boolean byCode) throws SQLException, GuanzonException {
 <span class="nc" id="L214">        String lsSQL = getSQ_Browse();</span>
 
-<span class="nc bnc" id="L216" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;ID»Suplier Name»Contact Person&quot;,
-                &quot;sPayeeIDx»xClientNm»sPayeeNme&quot;,
-                &quot;a.sPayeeIDx»IF(c.sCompnyNm = '', TRIM(CONCAT(c.sLastName, ', ', c.sFrstName, IF(c.sSuffixNm &lt;&gt; '', CONCAT(' ', c.sSuffixNm, ''), ''), ' ', c.sMiddName)), c.sCompnyNm)»a.sPayeeNme&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L216">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L217">                lsSQL,</span>
+<span class="nc" id="L218">                value,</span>
+<span class="nc" id="L219">                &quot;ID»Suplier Name»Contact Person&quot;,</span>
+<span class="nc" id="L220">                &quot;sPayeeIDx»xClientNm»sPayeeNme&quot;,</span>
+<span class="nc" id="L221">                &quot;a.sPayeeIDx»IF(c.sCompnyNm = '', TRIM(CONCAT(c.sLastName, ', ', c.sFrstName, IF(c.sSuffixNm &lt;&gt; '', CONCAT(' ', c.sSuffixNm, ''), ''), ' ', c.sMiddName)), c.sCompnyNm)»a.sPayeeNme&quot;,</span>
+<span class="nc bnc" id="L222" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L224" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L225">            return poModel.openRecord((String) poJSON.get(&quot;sPayeeIDx&quot;));</span>
@@ -240,13 +240,13 @@ import ph.com.guanzongroup.cas.fund.services.FundModels;
 
 <span class="nc" id="L241">         lsSQL = MiscUtil.addCondition(getSQ_Browse(), lsCondition);</span>
         
-<span class="nc bnc" id="L243" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;ClientID»ID»Name»Particular»AP Client&quot;,
-                &quot;sClientID»sPayeeIDx»sPayeeNme»xPrtclrNm»xClientNm&quot;,
-                &quot;a.sClientID»a.sPayeeIDx»a.sPayeeNme»IFNULL(b.sDescript, '')»IF(c.sCompnyNm = '', TRIM(CONCAT(c.sLastName, ', ', c.sFrstName, IF(c.sSuffixNm &lt;&gt; '', CONCAT(' ', c.sSuffixNm, ''), ''), ' ', c.sMiddName)), c.sCompnyNm)&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L243">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L244">                lsSQL,</span>
+<span class="nc" id="L245">                value,</span>
+<span class="nc" id="L246">                &quot;ClientID»ID»Name»Particular»AP Client&quot;,</span>
+<span class="nc" id="L247">                &quot;sClientID»sPayeeIDx»sPayeeNme»xPrtclrNm»xClientNm&quot;,</span>
+<span class="nc" id="L248">                &quot;a.sClientID»a.sPayeeIDx»a.sPayeeNme»IFNULL(b.sDescript, '')»IF(c.sCompnyNm = '', TRIM(CONCAT(c.sLastName, ', ', c.sFrstName, IF(c.sSuffixNm &lt;&gt; '', CONCAT(' ', c.sSuffixNm, ''), ''), ' ', c.sMiddName)), c.sCompnyNm)&quot;,</span>
+<span class="nc bnc" id="L249" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L251" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L252">            return poModel.openRecord((String) poJSON.get(&quot;sPayeeIDx&quot;));</span>
@@ -269,7 +269,7 @@ import ph.com.guanzongroup.cas.fund.services.FundModels;
 
 <span class="nc bnc" id="L270" title="All 4 branches missed.">        if (loRS != null &amp;&amp; loRS.next()) {</span>
 <span class="nc" id="L271">            result.put(&quot;sPayeeIDx&quot;, loRS.getString(&quot;sPayeeIDx&quot;));</span>
-        } else {
+<span class="nc" id="L272">        } else {</span>
 <span class="nc" id="L273">            result.put(&quot;sPayeeIDx&quot;, null);</span>
         }
 <span class="nc" id="L275">        result.put(&quot;result&quot;, &quot;success&quot;);</span>
