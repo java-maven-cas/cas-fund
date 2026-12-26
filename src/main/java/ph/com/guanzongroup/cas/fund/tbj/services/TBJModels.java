@@ -2,8 +2,8 @@ package ph.com.guanzongroup.cas.fund.tbj.services;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
 import ph.com.guanzongroup.cas.fund.tbj.model.Model_TBJ_Detail;
 import ph.com.guanzongroup.cas.fund.tbj.model.Model_TBJ_Master;
 import ph.com.guanzongroup.cas.fund.tbj.model.Model_xxxSysColumn;

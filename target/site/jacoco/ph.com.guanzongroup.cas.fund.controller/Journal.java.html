@@ -6,15 +6,15 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.agent.services.Transaction;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.TransactionStatus;
-import org.guanzon.appdriver.constant.UserRight;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.agent.services.Transaction;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.TransactionStatus;
+import ph.com.guanzongroup.appdriver.constant.UserRight;
 import ph.com.guanzongroup.cas.param.controller.AccountChart;
 import ph.com.guanzongroup.cas.param.controller.Branch;
 import ph.com.guanzongroup.cas.param.controller.Company;
@@ -138,7 +138,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L138">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc bnc" id="L139" title="All 2 branches missed.">        if (lbConfirm) {</span>
 <span class="nc" id="L140">            poJSON.put(&quot;message&quot;, &quot;Transaction confirmed successfully.&quot;);</span>
-        } else {
+<span class="nc" id="L141">        } else {</span>
 <span class="nc" id="L142">            poJSON.put(&quot;message&quot;, &quot;Transaction confirmation request submitted successfully.&quot;);</span>
         }
 
@@ -195,7 +195,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L195">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc bnc" id="L196" title="All 2 branches missed.">        if (lbConfirm) {</span>
 <span class="nc" id="L197">            poJSON.put(&quot;message&quot;, &quot;Transaction returned successfully.&quot;);</span>
-        } else {
+<span class="nc" id="L198">        } else {</span>
 <span class="nc" id="L199">            poJSON.put(&quot;message&quot;, &quot;Transaction returning request submitted successfully.&quot;);</span>
         }
 
@@ -247,7 +247,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L247">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc bnc" id="L248" title="All 2 branches missed.">        if (lbConfirm) {</span>
 <span class="nc" id="L249">            poJSON.put(&quot;message&quot;, &quot;Transaction cancelled successfully.&quot;);</span>
-        } else {
+<span class="nc" id="L250">        } else {</span>
 <span class="nc" id="L251">            poJSON.put(&quot;message&quot;, &quot;Transaction cancellation request submitted successfully.&quot;);</span>
         }
 <span class="nc" id="L253">        return poJSON;</span>
@@ -302,7 +302,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L302">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc bnc" id="L303" title="All 2 branches missed.">        if (lbConfirm) {</span>
 <span class="nc" id="L304">            poJSON.put(&quot;message&quot;, &quot;Transaction voided successfully.&quot;);</span>
-        } else {
+<span class="nc" id="L305">        } else {</span>
 <span class="nc" id="L306">            poJSON.put(&quot;message&quot;, &quot;Transaction voiding request submitted successfully.&quot;);</span>
         }
 
@@ -352,7 +352,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L352">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc bnc" id="L353" title="All 2 branches missed.">        if (lbConfirm) {</span>
 <span class="nc" id="L354">            poJSON.put(&quot;message&quot;, &quot;Transaction reopened successfully.&quot;);</span>
-        } else {
+<span class="nc" id="L355">        } else {</span>
 <span class="nc" id="L356">            poJSON.put(&quot;message&quot;, &quot;Transaction reopening request submitted successfully.&quot;);</span>
         }
 
@@ -433,7 +433,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L433">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L434">            poJSON.put(&quot;message&quot;, MiscUtil.getException(ex));</span>
 <span class="nc" id="L435">            return poJSON;</span>
-<span class="nc" id="L436">        }</span>
+        }
         
 <span class="nc" id="L438">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L439">        poJSON.put(&quot;message&quot;, &quot;success&quot;);</span>
@@ -533,7 +533,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L533">                    .log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L534">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L535">            poJSON.put(&quot;message&quot;, MiscUtil.getException(ex));</span>
-<span class="nc" id="L536">        }</span>
+        }
 
 <span class="nc" id="L538">        poJSON.put(&quot;debit&quot;, ldblDebit);</span>
 <span class="nc" id="L539">        poJSON.put(&quot;credit&quot;, ldblCredit);</span>
@@ -675,7 +675,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc bnc" id="L675" title="All 2 branches missed.">                &amp;&amp; item.getEditMode() == EditMode.ADDNEW){</span>
 <span class="nc" id="L676">                detail.remove(); // Correctly remove the item</span>
             }
-<span class="nc" id="L678">        }</span>
+        }
 
         //assign other info on detail
 <span class="nc bnc" id="L681" title="All 2 branches missed.">        for (int lnCtr = 0; lnCtr &lt;= getDetailCount() - 1; lnCtr++) {</span>

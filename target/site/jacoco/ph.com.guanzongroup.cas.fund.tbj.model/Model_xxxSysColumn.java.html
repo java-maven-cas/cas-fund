@@ -7,10 +7,10 @@ package ph.com.guanzongroup.cas.fund.tbj.model;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
 import org.json.simple.JSONObject;
 
 /**
@@ -47,7 +47,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L47">        } catch (SQLException e) {</span>
 <span class="nc" id="L48">            logwrapr.severe(e.getMessage());</span>
 <span class="nc" id="L49">            System.exit(1);</span>
-<span class="nc" id="L50">        }</span>
+        }
 <span class="nc" id="L51">    }</span>
 
     private static String xsDateShort(Date fdValue) {
@@ -212,8 +212,8 @@ import org.json.simple.JSONObject;
     public String getNextCode() {
 <span class="nc" id="L213">        return MiscUtil.getNextCode(</span>
 <span class="nc" id="L214">                this.getTable(),</span>
-                ID,
-                false,
+<span class="nc" id="L215">                ID,</span>
+<span class="nc" id="L216">                false,</span>
 <span class="nc" id="L217">                poGRider.getGConnection().getConnection(),</span>
 <span class="nc" id="L218">                poGRider.getBranchCode()</span>
         );

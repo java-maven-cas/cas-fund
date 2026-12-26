@@ -11,12 +11,12 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.agent.services.ReferenceCache;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.agent.services.ReferenceCache;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
 import ph.com.guanzongroup.cas.fund.status.PurchaseOrderStatus;
 import ph.com.guanzongroup.cas.param.model.Model_Branch;
 import ph.com.guanzongroup.cas.param.model.Model_Company;
@@ -81,7 +81,7 @@ import ph.com.guanzongroup.cas.fund.status.PaymentRequestStatus;
 <span class="nc" id="L81">            pnEditMode = EditMode.UNKNOWN;</span>
 <span class="nc" id="L82">        } catch (SQLException e) {</span>
 <span class="nc" id="L83">            Models.initFailed(logwrapr, getClass(), e);</span>
-<span class="nc" id="L84">        }</span>
+        }
 <span class="nc" id="L85">    }</span>
 
     private static String xsDateShort(Date fdValue) {
@@ -506,7 +506,7 @@ import ph.com.guanzongroup.cas.fund.status.PaymentRequestStatus;
 <span class="nc bnc" id="L506" title="All 2 branches missed.">                                if (loValue == null) {</span>
 <span class="nc" id="L507">                                    loValue = toTimestamp(loRS.getString(lnCtr)); // fallback</span>
                                 }
-                                break;
+<span class="nc" id="L509">                                break;</span>
                             default:
 <span class="nc" id="L511">                                loValue = loRS.getObject(lnCtr);</span>
                                 break;
@@ -520,7 +520,7 @@ import ph.com.guanzongroup.cas.fund.status.PaymentRequestStatus;
 <span class="nc" id="L520">                this.poJSON = new JSONObject();</span>
 <span class="nc" id="L521">                this.poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L522">                this.poJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
-            } else {
+<span class="nc" id="L523">            } else {</span>
 <span class="nc" id="L524">                this.poJSON = new JSONObject();</span>
 <span class="nc" id="L525">                this.poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L526">                this.poJSON.put(&quot;message&quot;, &quot;No record to load.&quot;);</span>
@@ -529,7 +529,7 @@ import ph.com.guanzongroup.cas.fund.status.PaymentRequestStatus;
 <span class="nc" id="L529">            this.poJSON = new JSONObject();</span>
 <span class="nc" id="L530">            this.poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L531">            this.poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L532">        }</span>
+        }
 <span class="nc" id="L533">        return this.poJSON;</span>
     }
 
@@ -551,12 +551,12 @@ import ph.com.guanzongroup.cas.fund.status.PaymentRequestStatus;
 
         // Try all possible formats
 <span class="nc" id="L553">        String[] laFormats = {</span>
-            &quot;yyyy-MM-dd HH:mm:ss.SSS&quot;, 
-            &quot;yyyy-MM-dd HH:mm:ss&quot;,
-            &quot;yyyy-MM-dd'T'HH:mm:ss.SSS&quot;, 
-            &quot;yyyy-MM-dd'T'HH:mm:ss&quot;, 
-            &quot;MM/dd/yyyy HH:mm:ss&quot;, 
-            &quot;yyyy-MM-dd&quot;, 
+<span class="nc" id="L554">            &quot;yyyy-MM-dd HH:mm:ss.SSS&quot;, </span>
+<span class="nc" id="L555">            &quot;yyyy-MM-dd HH:mm:ss&quot;,</span>
+<span class="nc" id="L556">            &quot;yyyy-MM-dd'T'HH:mm:ss.SSS&quot;, </span>
+<span class="nc" id="L557">            &quot;yyyy-MM-dd'T'HH:mm:ss&quot;, </span>
+<span class="nc" id="L558">            &quot;MM/dd/yyyy HH:mm:ss&quot;, </span>
+<span class="nc" id="L559">            &quot;yyyy-MM-dd&quot;, </span>
         };
 
 <span class="nc bnc" id="L562" title="All 2 branches missed.">        for (String lsFormat : laFormats) {</span>

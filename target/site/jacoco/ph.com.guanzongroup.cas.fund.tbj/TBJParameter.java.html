@@ -27,16 +27,16 @@ import javafx.scene.text.FontWeight;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.agent.services.Transaction;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.UserRight;
-import org.guanzon.appdriver.iface.GValidator;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.agent.services.Transaction;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.UserRight;
+import ph.com.guanzongroup.appdriver.iface.GValidator;
 import ph.com.guanzongroup.cas.param.controller.Category;
 import ph.com.guanzongroup.cas.param.controller.Industry;
 import ph.com.guanzongroup.cas.param.controller.TransactionSource;
@@ -272,7 +272,7 @@ import ph.com.guanzongroup.cas.param.controller.AccountChart;
 
 <span class="nc bnc" id="L273" title="All 2 branches missed.">        if (lbConfirm) {</span>
 <span class="nc" id="L274">            poJSON.put(&quot;message&quot;, &quot;Transaction confirmed successfully.&quot;);</span>
-        } else {
+<span class="nc" id="L275">        } else {</span>
 <span class="nc" id="L276">            poJSON.put(&quot;message&quot;, &quot;Transaction confirmation request submitted successfully.&quot;);</span>
         }
 
@@ -379,7 +379,7 @@ import ph.com.guanzongroup.cas.param.controller.AccountChart;
 
 <span class="nc bnc" id="L380" title="All 2 branches missed.">        if (lbConfirm) {</span>
 <span class="nc" id="L381">            poJSON.put(&quot;message&quot;, &quot;Transaction void successfully.&quot;);</span>
-        } else {
+<span class="nc" id="L382">        } else {</span>
 <span class="nc" id="L383">            poJSON.put(&quot;message&quot;, &quot;Transaction void request submitted successfully.&quot;);</span>
         }
 
@@ -449,7 +449,7 @@ import ph.com.guanzongroup.cas.param.controller.AccountChart;
 <span class="nc bnc" id="L449" title="All 4 branches missed.">            if (tableNme == null || tableNme.isEmpty()) {</span>
 <span class="nc" id="L450">                detail.remove();</span>
             }
-<span class="nc" id="L452">        }</span>
+        }
 
 <span class="nc bnc" id="L454" title="All 2 branches missed.">        for (int lnCtr = 0; lnCtr &lt;= getDetailCount() - 1; lnCtr++) {</span>
 <span class="nc" id="L455">            Detail(lnCtr).setTransactionNo(Master().getTransactionNo());</span>
@@ -548,10 +548,10 @@ import ph.com.guanzongroup.cas.param.controller.AccountChart;
 <span class="nc" id="L548">                 String tranNo = rs.getString(&quot;sGLTranNo&quot;);</span>
 <span class="nc" id="L549">                 poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L550">                 poJSON.put(&quot;message&quot;, &quot;A duplicate record was found with the same Source Code, Industry, Category, and Status.\n&quot;</span>
-                         + &quot;Transaction No: &quot; + tranNo + &quot;.\n&quot;
+<span class="nc" id="L551">                         + &quot;Transaction No: &quot; + tranNo + &quot;.\n&quot;</span>
                          + &quot;Please review your entries or use a different combination.&quot;);
-<span class="nc" id="L553">             }</span>
-         } else {
+             }
+<span class="nc" id="L554">         } else {</span>
 <span class="nc" id="L555">             poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
          }
 
@@ -788,12 +788,12 @@ import ph.com.guanzongroup.cas.param.controller.AccountChart;
 <span class="nc" id="L788">        String lsSQL = &quot;SELECT sSourceCD, sTableNme, cTablePri, cTableTyp FROM xxxTransactionSourceTable &quot;</span>
 <span class="nc" id="L789">                + &quot;WHERE sSourceCD LIKE &quot; + SQLUtil.toSQL(&quot;%&quot; + Master().getSourceCode());</span>
 <span class="nc" id="L790">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Source Code»Table Name&quot;,
-                &quot;sSourceCD»sTableNme&quot;,
-                &quot;sSourceCD»sTableNme&quot;,
-                1);
+<span class="nc" id="L791">                lsSQL,</span>
+<span class="nc" id="L792">                value,</span>
+<span class="nc" id="L793">                &quot;Source Code»Table Name&quot;,</span>
+<span class="nc" id="L794">                &quot;sSourceCD»sTableNme&quot;,</span>
+<span class="nc" id="L795">                &quot;sSourceCD»sTableNme&quot;,</span>
+<span class="nc" id="L796">                1);</span>
 
 <span class="nc bnc" id="L798" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L799">            poJSON = openTransaction((String) poJSON.get(&quot;sSourceCD&quot;));</span>
@@ -922,7 +922,7 @@ import ph.com.guanzongroup.cas.param.controller.AccountChart;
 <span class="nc" id="L922">                lsTransStat += &quot;, &quot; + SQLUtil.toSQL(Character.toString(psTranStat.charAt(lnCtr)));</span>
             }
 <span class="nc" id="L924">            lsTransStat = &quot; a.cTranStat IN (&quot; + lsTransStat.substring(2) + &quot;)&quot;;</span>
-        } else {
+<span class="nc" id="L925">        } else {</span>
 <span class="nc" id="L926">            lsTransStat = &quot; a.cTranStat = &quot; + SQLUtil.toSQL(psTranStat);</span>
         }
 <span class="nc" id="L928">        initSQL();</span>
@@ -941,12 +941,12 @@ import ph.com.guanzongroup.cas.param.controller.AccountChart;
         }
         
 <span class="nc" id="L943">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                fsValue,
-                &quot;Transaction No»Source»Category»Status&quot;,
-                &quot;a.sGLTranNo»b.sSourceNm»c.sDescript»status&quot;,
-                &quot;a.sGLTranNo»b.sSourceNm»c.sDescript»status&quot;,
-                1);
+<span class="nc" id="L944">                lsSQL,</span>
+<span class="nc" id="L945">                fsValue,</span>
+<span class="nc" id="L946">                &quot;Transaction No»Source»Category»Status&quot;,</span>
+<span class="nc" id="L947">                &quot;a.sGLTranNo»b.sSourceNm»c.sDescript»status&quot;,</span>
+<span class="nc" id="L948">                &quot;a.sGLTranNo»b.sSourceNm»c.sDescript»status&quot;,</span>
+<span class="nc" id="L949">                1);</span>
 
 <span class="nc bnc" id="L951" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L952">            return OpenTransaction((String) poJSON.get(&quot;sGLTranNo&quot;));</span>
@@ -1001,7 +1001,7 @@ import ph.com.guanzongroup.cas.param.controller.AccountChart;
 <span class="nc" id="L1001">        VBox modalRoot = new VBox(15);</span>
 <span class="nc" id="L1002">        modalRoot.setPadding(new Insets(20));</span>
 <span class="nc" id="L1003">        modalRoot.setStyle(</span>
-                &quot;-fx-background-color: rgba(255, 255, 255, 0.95);&quot; + // semi-transparent white
+<span class="nc" id="L1004">                &quot;-fx-background-color: rgba(255, 255, 255, 0.95);&quot; + // semi-transparent white</span>
                 &quot;-fx-background-radius: 15;&quot; + // rounded corners
                 &quot;-fx-border-radius: 15;&quot;+ 
                 &quot;-fx-border-color: #cccccc;&quot;+ // subtle border
@@ -1045,7 +1045,7 @@ import ph.com.guanzongroup.cas.param.controller.AccountChart;
 <span class="nc" id="L1045">            btn.setPrefSize(50, 50);</span>
 <span class="nc" id="L1046">            btn.setFont(Font.font(&quot;System&quot;, FontWeight.BOLD, 20));</span>
 <span class="nc" id="L1047">            btn.setStyle(</span>
-                    &quot;-fx-background-color: #4CAF50;&quot;
+<span class="nc" id="L1048">                    &quot;-fx-background-color: #4CAF50;&quot;</span>
                     + &quot;-fx-text-fill: white;&quot;
                     + &quot;-fx-background-radius: 5;&quot;
             );
@@ -1082,7 +1082,7 @@ import ph.com.guanzongroup.cas.param.controller.AccountChart;
 <span class="nc" id="L1082">            Button colBtn = new Button(col.description);</span>
 <span class="nc" id="L1083">            colBtn.setMinWidth(150);</span>
 <span class="nc" id="L1084">            colBtn.setStyle(</span>
-                    &quot;-fx-font-size: 13px;&quot;
+<span class="nc" id="L1085">                    &quot;-fx-font-size: 13px;&quot;</span>
                     + &quot;-fx-background-color: #2196F3;&quot;
                     + &quot;-fx-text-fill: white;&quot;
                     + &quot;-fx-background-radius: 5;&quot;
@@ -1121,7 +1121,7 @@ import ph.com.guanzongroup.cas.param.controller.AccountChart;
 
         // common style
 <span class="nc" id="L1123">        String buttonStyle</span>
-                = &quot;-fx-font-size: 14px;&quot;
+<span class="nc" id="L1124">                = &quot;-fx-font-size: 14px;&quot;</span>
                 + &quot;-fx-font-weight: bold;&quot;
                 + &quot;-fx-background-color: #4CAF50;&quot;
                 + &quot;-fx-text-fill: white;&quot;
@@ -1151,7 +1151,7 @@ import ph.com.guanzongroup.cas.param.controller.AccountChart;
 <span class="nc" id="L1151">            StringBuilder finalFormula = new StringBuilder();</span>
 <span class="nc bnc" id="L1152" title="All 2 branches missed.">            for (String t : formulaTokens) {</span>
 <span class="nc" id="L1153">                finalFormula.append(t);</span>
-<span class="nc" id="L1154">            }</span>
+            }
 
 <span class="nc" id="L1156">            Detail(detailRow).setDerivedField(finalFormula.toString());</span>
 <span class="nc" id="L1157">            modal.close();</span>
@@ -1312,7 +1312,7 @@ import ph.com.guanzongroup.cas.param.controller.AccountChart;
 
         // --- 2. Build SQL ---
 <span class="nc" id="L1314">        StringBuilder lsSQL = new StringBuilder(</span>
-                &quot;SELECT &quot;
+<span class="nc" id="L1315">                &quot;SELECT &quot;</span>
                 + &quot;sColumnNm, &quot;
                 + &quot;sColumnDs &quot;
                 + &quot;FROM xxxSysColumn &quot;
@@ -1348,7 +1348,7 @@ import ph.com.guanzongroup.cas.param.controller.AccountChart;
 <span class="nc" id="L1348">                    entry.getKey(),</span>
 <span class="nc" id="L1349">                    entry.getValue()</span>
             );
-<span class="nc" id="L1351">        }</span>
+        }
 <span class="nc" id="L1352">        return formattedFormula;</span>
     } 
     

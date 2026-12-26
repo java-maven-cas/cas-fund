@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PayeeController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-fund</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.fund.ui</a> &gt; <span class="el_source">PayeeController.java</span></div><h1>PayeeController.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.fund.ui;
 
-import org.guanzon.appdriver.agent.screen.ScreenFooter;
-import org.guanzon.appdriver.agent.screen.ScreenAccess;
-import org.guanzon.appdriver.agent.screen.ScreenInterface;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenFooter;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenAccess;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenInterface;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -21,20 +21,20 @@ import static javafx.scene.input.KeyCode.UP;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.base.CommonUtils;
-import org.guanzon.appdriver.base.LogWrapper;
-import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.base.CommonUtils;
+import ph.com.guanzongroup.appdriver.base.LogWrapper;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
 import org.json.simple.JSONObject;
 import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javafx.application.Platform;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.constant.RecordStatus;
-import org.guanzon.appdriver.constant.UserRight;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.constant.RecordStatus;
+import ph.com.guanzongroup.appdriver.constant.UserRight;
 import ph.com.guanzongroup.cas.clt.controller.AP_Client_Master;
 import ph.com.guanzongroup.cas.clt.services.ClientControllers;
 import ph.com.guanzongroup.cas.fund.controller.Particular;
@@ -132,7 +132,7 @@ import ph.com.guanzongroup.cas.fund.ui.utility.JFXUtil;
 <span class="nc" id="L132">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L133">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L134">            ShowMessageFX.Error(MiscUtil.getException(ex), &quot;Computerized Acounting System&quot;, pxeModuleName);</span>
-<span class="nc" id="L135">        }</span>
+        }
         //user access: hide the buttons of the actions this user may not use (keys as in FundScreens)
 <span class="nc" id="L137">        ScreenAccess.of(oApp, this)</span>
 <span class="nc" id="L138">                .action(&quot;NEW&quot;, btnNew)</span>
@@ -149,7 +149,7 @@ import ph.com.guanzongroup.cas.fund.ui.utility.JFXUtil;
 <span class="nc" id="L149">            oParameters.Payee().setWithUI(true);</span>
 <span class="nc" id="L150">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L151">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L152">        }</span>
+        }
 <span class="nc" id="L153">    }</span>
 
     private void ClickButton() {
@@ -173,7 +173,7 @@ import ph.com.guanzongroup.cas.fund.ui.utility.JFXUtil;
 <span class="nc bnc" id="L173" title="All 2 branches missed.">                        if (ShowMessageFX.YesNo(null, &quot;Computerized Acounting System&quot;, &quot;Do you really want to cancel this record? \nAny data collected will not be kept.&quot;)) {</span>
 <span class="nc" id="L174">                            closeScreen(AnchorMain);</span>
                         }
-                        break;
+<span class="nc" id="L176">                        break;</span>
                     case &quot;btnNew&quot;:
 <span class="nc" id="L178">                        clearAllFields();</span>
 <span class="nc" id="L179">                        poJSON = oParameters.Payee().newRecord();</span>
@@ -183,7 +183,7 @@ import ph.com.guanzongroup.cas.fund.ui.utility.JFXUtil;
 <span class="nc" id="L183">                            pnEditMode = oParameters.Payee().getEditMode();</span>
 <span class="nc" id="L184">                            initButton(pnEditMode);</span>
 <span class="nc" id="L185">                            loadRecord();</span>
-                        } else {
+<span class="nc" id="L186">                        } else {</span>
 <span class="nc" id="L187">                            ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), &quot;Computerized Acounting System&quot;, pxeModuleName);</span>
                         }
 <span class="nc" id="L189">                        break;</span>
@@ -216,7 +216,7 @@ import ph.com.guanzongroup.cas.fund.ui.utility.JFXUtil;
 <span class="nc" id="L216">                            pnEditMode = EditMode.UNKNOWN;</span>
 <span class="nc" id="L217">                            initButton(pnEditMode);</span>
                         }
-                        break;
+<span class="nc" id="L219">                        break;</span>
                     case &quot;btnSave&quot;:
 <span class="nc" id="L221">                        oParameters.Payee().getModel().setModifyingId(oApp.Encrypt(oApp.getUserID()));</span>
 <span class="nc" id="L222">                        oParameters.Payee().getModel().setModifiedDate(oApp.getServerDate());</span>
@@ -226,7 +226,7 @@ import ph.com.guanzongroup.cas.fund.ui.utility.JFXUtil;
 <span class="nc" id="L226">                            Platform.runLater(() -&gt; {</span>
 <span class="nc" id="L227">                                btnNew.fire();</span>
 <span class="nc" id="L228">                            });</span>
-                        } else {
+<span class="nc" id="L229">                        } else {</span>
 <span class="nc" id="L230">                            ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), &quot;Computerized Acounting System&quot;, pxeModuleName);</span>
                         }
 <span class="nc" id="L232">                        break;</span>
@@ -245,7 +245,7 @@ import ph.com.guanzongroup.cas.fund.ui.utility.JFXUtil;
                                 } else {
 <span class="nc" id="L246">                                    ShowMessageFX.Information(&quot;Parameter deactivated successfully&quot;, &quot;Computerized Accounting System&quot;, pxeModuleName);</span>
                                 }
-                            } else {
+<span class="nc" id="L248">                            } else {</span>
 <span class="nc" id="L249">                                poJSON = oParameters.Payee().activateRecord();</span>
 <span class="nc bnc" id="L250" title="All 2 branches missed.">                                if (&quot;error&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L251">                                    ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), &quot;Computerized Accounting System&quot;, pxeModuleName);</span>
@@ -270,7 +270,7 @@ import ph.com.guanzongroup.cas.fund.ui.utility.JFXUtil;
                 }
 <span class="nc" id="L271">            } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
 <span class="nc" id="L272">                Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L273">            }</span>
+            }
         }
 <span class="nc" id="L275">    }</span>
 
@@ -332,23 +332,23 @@ import ph.com.guanzongroup.cas.fund.ui.utility.JFXUtil;
 <span class="nc bnc" id="L332" title="All 2 branches missed.">                        if(lsValue.isEmpty()){</span>
 <span class="nc" id="L333">                            oParameters.Payee().getModel().setParticularID(&quot;&quot;);</span>
                         }
-                        break;
+<span class="nc" id="L335">                        break;</span>
                     case 4:
 <span class="nc bnc" id="L337" title="All 2 branches missed.">                        if(lsValue.isEmpty()){</span>
 <span class="nc" id="L338">                            oParameters.Payee().getModel().setAPClientID(&quot;&quot;);</span>
                         }
-                        break;
+<span class="nc" id="L340">                        break;</span>
                     case 5:
 <span class="nc bnc" id="L342" title="All 2 branches missed.">                        if(lsValue.isEmpty()){</span>
 <span class="nc" id="L343">                            oParameters.Payee().getModel().setClientID(&quot;&quot;);</span>
                         }
-                        break;
+<span class="nc" id="L345">                        break;</span>
                     default:
                         break;
                 }
 <span class="nc" id="L349">            } catch (Exception e) {</span>
-<span class="nc" id="L350">            }</span>
-        } else {
+            }
+<span class="nc" id="L351">        } else {</span>
 <span class="nc" id="L352">            txtField.selectAll();</span>
         }
 <span class="nc" id="L354">    };</span>
@@ -399,7 +399,7 @@ import ph.com.guanzongroup.cas.fund.ui.utility.JFXUtil;
                             break;
                     }
                 case ENTER:
-            }
+<span class="nc" id="L402">            }</span>
 <span class="nc bnc" id="L403" title="All 4 branches missed.">            switch (event.getCode()) {</span>
                 case ENTER:
 <span class="nc" id="L405">                    CommonUtils.SetNextFocus(txtField);</span>
@@ -411,7 +411,7 @@ import ph.com.guanzongroup.cas.fund.ui.utility.JFXUtil;
             }
 <span class="nc" id="L412">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L413">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L414">        }</span>
+        }
 <span class="nc" id="L415">    }</span>
 
     private void txtSeeks_KeyPressed(KeyEvent event) {
@@ -438,7 +438,7 @@ import ph.com.guanzongroup.cas.fund.ui.utility.JFXUtil;
                             break;
                     }
                 case ENTER:
-            }
+<span class="nc" id="L441">            }</span>
 <span class="nc bnc" id="L442" title="All 4 branches missed.">            switch (event.getCode()) {</span>
                 case ENTER:
 <span class="nc" id="L444">                    CommonUtils.SetNextFocus(txtField);</span>
@@ -450,7 +450,7 @@ import ph.com.guanzongroup.cas.fund.ui.utility.JFXUtil;
             }
 <span class="nc" id="L451">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L452">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L453">        }</span>
+        }
 <span class="nc" id="L454">    }</span>
 
     private void loadRecord() {
@@ -476,7 +476,7 @@ import ph.com.guanzongroup.cas.fund.ui.utility.JFXUtil;
 <span class="nc" id="L476">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L477">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L478">            ShowMessageFX.Error(MiscUtil.getException(ex), &quot;Computerized Acounting System&quot;, pxeModuleName);</span>
-<span class="nc" id="L479">        }</span>
+        }
 <span class="nc" id="L480">    }</span>
 
 }

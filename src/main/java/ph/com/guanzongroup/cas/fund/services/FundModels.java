@@ -1,7 +1,7 @@
 package ph.com.guanzongroup.cas.fund.services;
 
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
 import ph.com.guanzongroup.cas.fund.model.Model_Cache_Payable_Detail;
 import ph.com.guanzongroup.cas.fund.model.Model_Cache_Payable_Master;
 import ph.com.guanzongroup.cas.fund.model.Model_Journal_Detail;

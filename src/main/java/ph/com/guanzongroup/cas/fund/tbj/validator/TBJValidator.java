@@ -1,8 +1,8 @@
 package ph.com.guanzongroup.cas.fund.tbj.validator;
 
 import java.util.ArrayList;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.iface.GValidator;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.iface.GValidator;
 import ph.com.guanzongroup.cas.fund.tbj.model.Model_TBJ_Detail;
 import ph.com.guanzongroup.cas.fund.tbj.model.Model_TBJ_Master;
 import ph.com.guanzongroup.cas.fund.tbj.constant.TBJ_Constant;

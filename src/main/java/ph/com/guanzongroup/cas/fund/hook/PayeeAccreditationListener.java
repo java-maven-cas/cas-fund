@@ -1,6 +1,6 @@
 package ph.com.guanzongroup.cas.fund.hook;
 
-import org.guanzon.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
 import org.json.simple.JSONObject;
 import ph.com.guanzongroup.cas.clt.hook.ClientAccreditationListener;
 import ph.com.guanzongroup.cas.fund.model.Model_Payee;

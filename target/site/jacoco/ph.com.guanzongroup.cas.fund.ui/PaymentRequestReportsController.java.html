@@ -21,16 +21,16 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.LogWrapper;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.LogWrapper;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import ph.com.guanzongroup.cas.fund.controller.PaymentRequest;
-import org.guanzon.appdriver.agent.screen.ScreenAccess;
-import org.guanzon.appdriver.agent.screen.ScreenFooter;
-import org.guanzon.appdriver.agent.screen.ScreenInterface;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenAccess;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenFooter;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenInterface;
 import ph.com.guanzongroup.cas.fund.status.PaymentRequestStatus;
 import ph.com.guanzongroup.cas.fund.ui.model.ModelTableDetail;
 import ph.com.guanzongroup.cas.fund.ui.utility.CustomCommonUtil;
@@ -179,7 +179,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L179">            throw new RuntimeException(e);</span>
 <span class="nc" id="L180">        } catch (GuanzonException e) {</span>
 <span class="nc" id="L181">            throw new RuntimeException(e);</span>
-<span class="nc" id="L182">        }</span>
+        }
 
 <span class="nc" id="L184">    }</span>
 
@@ -189,7 +189,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L189">                btnPrint.setVisible(false);</span>
 <span class="nc" id="L190">                btnPrint.setManaged(false);</span>
 <span class="nc" id="L191">            });</span>
-        } else {
+<span class="nc" id="L192">        } else {</span>
 <span class="nc" id="L193">            Platform.runLater(() -&gt; {</span>
 <span class="nc" id="L194">                btnPrint.setVisible(true);</span>
 <span class="nc" id="L195">                btnPrint.setManaged(true);</span>
@@ -205,7 +205,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L205">    }</span>
 
 <span class="nc" id="L207">    EventHandler&lt;ActionEvent&gt; comboBoxActionListener = JFXUtil.CmbActionListener(</span>
-            (cmbId, selectedIndex, selectedValue) -&gt; {
+<span class="nc" id="L208">            (cmbId, selectedIndex, selectedValue) -&gt; {</span>
                 try {
 <span class="nc bnc" id="L210" title="All 2 branches missed.">                switch (cmbId) {</span>
 
@@ -219,7 +219,7 @@ import java.util.logging.Logger;
                 }
 <span class="nc" id="L220">                } catch (SQLException | GuanzonException e) {</span>
 <span class="nc" id="L221">                    throw new RuntimeException(e);</span>
-<span class="nc" id="L222">                }</span>
+                }
 <span class="nc" id="L223">            }</span>
     );
 
@@ -240,18 +240,18 @@ import java.util.logging.Logger;
 
 <span class="nc bnc" id="L241" title="All 4 branches missed.">        if (dpDateFrom.getValue() == null || dpDateThru.getValue() == null) {</span>
 <span class="nc" id="L242">            ShowMessageFX.Warning(null,</span>
-                    &quot;Please select both Date From and Date Thru.&quot;,
-                    &quot;Warning&quot;,
-                    null);
+<span class="nc" id="L243">                    &quot;Please select both Date From and Date Thru.&quot;,</span>
+<span class="nc" id="L244">                    &quot;Warning&quot;,</span>
+<span class="nc" id="L245">                    null);</span>
 <span class="nc" id="L246">            return;</span>
         }
 
 <span class="nc bnc" id="L249" title="All 2 branches missed.">        if (dpDateThru.getValue().isBefore(dpDateFrom.getValue())) {</span>
 
 <span class="nc" id="L251">            ShowMessageFX.Warning(null,</span>
-                    &quot;Date Thru cannot be earlier than Date From.&quot;,
-                    &quot;Warning&quot;,
-                    null);
+<span class="nc" id="L252">                    &quot;Date Thru cannot be earlier than Date From.&quot;,</span>
+<span class="nc" id="L253">                    &quot;Warning&quot;,</span>
+<span class="nc" id="L254">                    null);</span>
 
             // Reset Date Thru to current date
 <span class="nc" id="L257">            dpDateThru.setValue(LocalDate.now());</span>
@@ -305,7 +305,7 @@ import java.util.logging.Logger;
 <span class="nc bnc" id="L305" title="All 2 branches missed.">                    if (ShowMessageFX.YesNo(&quot;Are you sure you want to close this form?&quot;, psFormName, null)) {</span>
 <span class="nc" id="L306">                        closeScreen(AnchorMain);</span>
                     }
-                    break;
+<span class="nc" id="L308">                    break;</span>
                 case &quot;btnRetrieve&quot;:
 <span class="nc" id="L310">                    loadTableMaster();</span>
 <span class="nc" id="L311">                    initPrint();</span>
@@ -320,15 +320,15 @@ import java.util.logging.Logger;
             }
 <span class="nc" id="L321">        } catch (SQLException  | GuanzonException e) {</span>
 <span class="nc" id="L322">            throw new RuntimeException(e);</span>
-<span class="nc" id="L323">        }</span>
+        }
 <span class="nc" id="L324">    }</span>
 
     private void InitCriterea() {
 <span class="nc" id="L327">        TextField[] textFields = {</span>
-                tfSearchReqBranch,
-                tfSearchExpBranch,
-                tfSearchDept,
-                tfSearchPayee
+<span class="nc" id="L328">                tfSearchReqBranch,</span>
+<span class="nc" id="L329">                tfSearchExpBranch,</span>
+<span class="nc" id="L330">                tfSearchDept,</span>
+<span class="nc" id="L331">                tfSearchPayee</span>
         };
 
 <span class="nc bnc" id="L334" title="All 2 branches missed.">        for (TextField tf : textFields) {</span>
@@ -352,14 +352,14 @@ import java.util.logging.Logger;
 <span class="nc" id="L352">                        poPaymentRequest.PaymentRequest().Master().setSummarized(true);</span>
 <span class="nc" id="L353">                    } catch (SQLException | GuanzonException e) {</span>
 <span class="nc" id="L354">                        throw new RuntimeException(e);</span>
-<span class="nc" id="L355">                    }</span>
+                    }
 <span class="nc bnc" id="L356" title="All 2 branches missed.">                } else if (selected == rbPresentation02) {</span>
                     try {
 <span class="nc" id="L358">                    isSummarized = false;</span>
 <span class="nc" id="L359">                    poPaymentRequest.PaymentRequest().Master().setSummarized(false);</span>
 <span class="nc" id="L360">                    } catch (SQLException | GuanzonException e) {</span>
 <span class="nc" id="L361">                        throw new RuntimeException(e);</span>
-<span class="nc" id="L362">                    }</span>
+                    }
                 }
 
 <span class="nc" id="L365">                clear();</span>
@@ -375,7 +375,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L375">        String lsValue = &quot;&quot;;</span>
 <span class="nc bnc" id="L376" title="All 2 branches missed.">        if (lsTxtField.getText() == null) {</span>
 <span class="nc" id="L377">            lsValue = &quot;&quot;;</span>
-        } else {
+<span class="nc" id="L378">        } else {</span>
 <span class="nc" id="L379">            lsValue = lsTxtField.getText();</span>
         }
 <span class="nc bnc" id="L381" title="All 2 branches missed.">        if (null != event.getCode()) {</span>
@@ -406,7 +406,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L406">                                    isSearching = false;</span>
                                 }
 
-<span class="nc" id="L409">                                break;</span>
+                                break;
                             case &quot;tfSearchExpBranch&quot;:
 <span class="nc" id="L411">                                isSearching = true;</span>
 
@@ -427,7 +427,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L427">                                    isSearching = false;</span>
                                 }
 
-<span class="nc" id="L430">                                break;</span>
+                                break;
 
                             case &quot;tfSearchDept&quot;:
 <span class="nc" id="L433">                                isSearching = true;</span>
@@ -449,7 +449,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L449">                                    isSearching = false;</span>
                                 }
 
-<span class="nc" id="L452">                                break;</span>
+                                break;
                             case &quot;tfSearchPayee&quot;:
 <span class="nc" id="L454">                                isSearching = true;</span>
 
@@ -472,7 +472,7 @@ import java.util.logging.Logger;
 
                                 break;
                         }
-<span class="nc" id="L475">                        break;</span>
+                        break;
                     case UP:
 <span class="nc" id="L477">                        break;</span>
                     case DOWN:
@@ -483,12 +483,12 @@ import java.util.logging.Logger;
 <span class="nc" id="L483">            } catch (ExceptionInInitializerError ex) {</span>
 <span class="nc" id="L484">                Logger.getLogger(PaymentRequestReportsController.class.getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L485">                ShowMessageFX.Error(ex.getMessage(), psFormName, null);</span>
-<span class="nc" id="L486">            }</span>
+            }
         }
 <span class="nc" id="L488">    }</span>
 
 <span class="nc" id="L490">    ChangeListener&lt;Boolean&gt; txtField_Focus = JFXUtil.FocusListener(TextField.class,</span>
-            (lsID, lsValue) -&gt; {
+<span class="nc" id="L491">            (lsID, lsValue) -&gt; {</span>
 <span class="nc bnc" id="L492" title="All 2 branches missed.">                if (isSearching) {</span>
 <span class="nc" id="L493">                    return;</span>
                 }
@@ -500,19 +500,19 @@ import java.util.logging.Logger;
 <span class="nc" id="L500">                            searchReqBranch = &quot;&quot;;</span>
 <span class="nc" id="L501">                            loadTableMaster();</span>
                         }
-                        break;
+<span class="nc" id="L503">                        break;</span>
                     case &quot;tfSearchExpBranch&quot;:
 <span class="nc bnc" id="L505" title="All 4 branches missed.">                        if(lsValue == null || lsValue.isEmpty()){</span>
 <span class="nc" id="L506">                            searchExpBranch = &quot;&quot;;</span>
 <span class="nc" id="L507">                            loadTableMaster();</span>
                         }
-                        break;
+<span class="nc" id="L509">                        break;</span>
                     case &quot;tfSearchDept&quot;:
 <span class="nc bnc" id="L511" title="All 4 branches missed.">                        if(lsValue == null || lsValue.isEmpty()){</span>
 <span class="nc" id="L512">                            searchDept = &quot;&quot;;</span>
 <span class="nc" id="L513">                            loadTableMaster();</span>
                         }
-                        break;
+<span class="nc" id="L515">                        break;</span>
                     case &quot;tfSearchPayee&quot;:
 <span class="nc bnc" id="L517" title="All 4 branches missed.">                        if (lsValue == null || lsValue.isEmpty()) {</span>
 <span class="nc" id="L518">                            searchPayee = &quot;&quot;;</span>
@@ -602,7 +602,7 @@ import java.util.logging.Logger;
 
 <span class="nc" id="L603">            index17.setVisible(false);</span>
 
-        } else {
+<span class="nc" id="L605">        } else {</span>
 
 
             // DETAIL MODE
@@ -687,7 +687,7 @@ import java.util.logging.Logger;
 
                 try {
 
-                    ObservableList&lt;ModelTableDetail&gt; tempData
+<span class="nc" id="L690">                    ObservableList&lt;ModelTableDetail&gt; tempData</span>
 <span class="nc" id="L691">                            = FXCollections.observableArrayList();</span>
 
 <span class="nc bnc" id="L693" title="All 2 branches missed.">                    if (data != null) {</span>
@@ -703,7 +703,7 @@ import java.util.logging.Logger;
 <span class="nc" id="L703">                                        searchExpBranch,</span>
 <span class="nc" id="L704">                                        searchDept,</span>
 <span class="nc" id="L705">                                        searchPayee);</span>
-                    } else {
+<span class="nc" id="L706">                    } else {</span>
 <span class="nc" id="L707">                        poJSON = poPaymentRequest.PaymentRequest()</span>
 <span class="nc" id="L708">                                .RetriveSummaryDetailedReports(false,</span>
 <span class="nc" id="L709">                                        dpDateFrom.getValue(),</span>
@@ -741,7 +741,7 @@ import java.util.logging.Logger;
 <span class="nc bnc" id="L741" title="All 2 branches missed.">                                        obj.get(&quot;nTranTotl&quot;) == null ? &quot;&quot; : CustomCommonUtil.setIntegerValueToDecimalFormat(Double.parseDouble(obj.get(&quot;nTranTotl&quot;).toString()), true),</span>
 <span class="nc bnc" id="L742" title="All 2 branches missed.">                                        obj.get(&quot;cTranStat&quot;) == null ? &quot;&quot; : obj.get(&quot;cTranStat&quot;).toString()</span>
                                 ));
-                            } else {
+<span class="nc" id="L744">                            } else {</span>
 <span class="nc" id="L745">                                tempData.add(new ModelTableDetail(</span>
 <span class="nc" id="L746">                                        String.valueOf(i + 1),</span>
 <span class="nc bnc" id="L747" title="All 2 branches missed.">                                        obj.get(&quot;sTransNox&quot;) == null ? &quot;&quot; : obj.get(&quot;sTransNox&quot;).toString(),</span>
@@ -778,7 +778,7 @@ import java.util.logging.Logger;
 
 <span class="nc bnc" id="L779" title="All 2 branches missed.">                        if (detail_data.isEmpty()) {</span>
 <span class="nc" id="L780">                            tblVwOrderDetails.setPlaceholder(</span>
-                                    new Label(&quot;NO RECORD TO LOAD&quot;));
+<span class="nc" id="L781">                                    new Label(&quot;NO RECORD TO LOAD&quot;));</span>
                         }
 
 <span class="nc" id="L784">                        tblVwOrderDetails.setItems(detail_data);</span>
@@ -786,7 +786,7 @@ import java.util.logging.Logger;
 
 <span class="nc" id="L787">                } catch (Exception ex) {</span>
 <span class="nc" id="L788">                    ex.printStackTrace();</span>
-<span class="nc" id="L789">                }</span>
+                }
 
 <span class="nc" id="L791">                return null;</span>
             }
@@ -803,12 +803,12 @@ import java.util.logging.Logger;
 
 <span class="nc bnc" id="L804" title="All 2 branches missed.">                if (detail_data.isEmpty()) {</span>
 <span class="nc" id="L805">                    tblVwOrderDetails.setPlaceholder(</span>
-                            new Label(&quot;NO RECORD TO LOAD&quot;));
+<span class="nc" id="L806">                            new Label(&quot;NO RECORD TO LOAD&quot;));</span>
 
 <span class="nc" id="L808">                    ShowMessageFX.Warning(</span>
-                            &quot;NO RECORD TO LOAD.&quot;,
+<span class="nc" id="L809">                            &quot;NO RECORD TO LOAD.&quot;,</span>
 <span class="nc" id="L810">                            psFormName,</span>
-                            null);
+<span class="nc" id="L811">                            null);</span>
                 }
 
 <span class="nc" id="L814">                setupPagination();</span>

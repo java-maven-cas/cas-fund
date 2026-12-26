@@ -24,12 +24,12 @@ import net.sf.jasperreports.export.*;
 import net.sf.jasperreports.swing.JRViewer;
 import net.sf.jasperreports.swing.JRViewerToolbar;
 import net.sf.jasperreports.view.JasperViewer;
-import org.guanzon.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
 
 public class CustomJasperViewerReports extends JasperViewer {
 
 <span class="nc" id="L31">    private static final Map&lt;String, CustomJasperViewerReports&gt; OPEN_VIEWERS =</span>
-            new HashMap&lt;String, CustomJasperViewerReports&gt;();
+<span class="nc" id="L32">            new HashMap&lt;String, CustomJasperViewerReports&gt;();</span>
 
     private final String reportTitle;
 
@@ -50,8 +50,8 @@ public class CustomJasperViewerReports extends JasperViewer {
         }
 
 <span class="nc" id="L52">        viewer = new CustomJasperViewerReports(</span>
-                jasperPrint,
-                reportTitle);
+<span class="nc" id="L53">                jasperPrint,</span>
+<span class="nc" id="L54">                reportTitle);</span>
 
 <span class="nc" id="L56">        OPEN_VIEWERS.put(reportTitle, viewer);</span>
 
@@ -92,14 +92,14 @@ public class CustomJasperViewerReports extends JasperViewer {
             }
 
 <span class="nc" id="L94">            JRViewerToolbar toolbar =</span>
-                    (JRViewerToolbar) component;
+<span class="nc" id="L95">                    (JRViewerToolbar) component;</span>
 
 <span class="nc bnc" id="L97" title="All 2 branches missed.">            for (Component c : toolbar.getComponents()) {</span>
 
 <span class="nc bnc" id="L99" title="All 2 branches missed.">                if (c instanceof JButton) {</span>
 <span class="nc" id="L100">                    handleButton(</span>
-                            (JButton) c,
-                            jasperPrint);
+<span class="nc" id="L101">                            (JButton) c,</span>
+<span class="nc" id="L102">                            jasperPrint);</span>
                 }
             }
 
@@ -129,8 +129,8 @@ public class CustomJasperViewerReports extends JasperViewer {
 
 <span class="nc bnc" id="L130" title="All 2 branches missed.">        if (&quot;Print&quot;.equals(tooltip)) {</span>
 
-            for (ActionListener listener :
-<span class="nc bnc" id="L133" title="All 2 branches missed.">                    button.getActionListeners()) {</span>
+<span class="nc bnc" id="L132" title="All 2 branches missed.">            for (ActionListener listener :</span>
+<span class="nc" id="L133">                    button.getActionListeners()) {</span>
 
 <span class="nc" id="L135">                button.removeActionListener(listener);</span>
             }
@@ -147,16 +147,16 @@ public class CustomJasperViewerReports extends JasperViewer {
 
 <span class="nc" id="L148">            boolean printed =</span>
 <span class="nc" id="L149">                    JasperPrintManager.printReport(</span>
-                            jasperPrint,
-                            true);
+<span class="nc" id="L150">                            jasperPrint,</span>
+<span class="nc" id="L151">                            true);</span>
 
 <span class="nc bnc" id="L153" title="All 2 branches missed.">            if (!printed) {</span>
 
 <span class="nc" id="L155">                Platform.runLater(() -&gt;</span>
 <span class="nc" id="L156">                        ShowMessageFX.Warning(</span>
-                                &quot;Printing was canceled by the user.&quot;,
-                                reportTitle,
-                                null));
+<span class="nc" id="L157">                                &quot;Printing was canceled by the user.&quot;,</span>
+<span class="nc" id="L158">                                reportTitle,</span>
+<span class="nc" id="L159">                                null));</span>
 
 <span class="nc" id="L161">                toFront();</span>
 
@@ -165,28 +165,28 @@ public class CustomJasperViewerReports extends JasperViewer {
 
 <span class="nc" id="L166">            Platform.runLater(() -&gt;</span>
 <span class="nc" id="L167">                    ShowMessageFX.Information(</span>
-                            &quot;Report printed successfully.&quot;,
-                            reportTitle,
-                            null));
+<span class="nc" id="L168">                            &quot;Report printed successfully.&quot;,</span>
+<span class="nc" id="L169">                            reportTitle,</span>
+<span class="nc" id="L170">                            null));</span>
 
 <span class="nc" id="L172">        } catch (JRException ex) {</span>
 
 <span class="nc" id="L174">            Platform.runLater(() -&gt;</span>
 <span class="nc" id="L175">                    ShowMessageFX.Warning(</span>
-                            &quot;Print failed: &quot;
+<span class="nc" id="L176">                            &quot;Print failed: &quot;</span>
 <span class="nc" id="L177">                                    + ex.getMessage(),</span>
-                            reportTitle,
-                            null));
+<span class="nc" id="L178">                            reportTitle,</span>
+<span class="nc" id="L179">                            null));</span>
 
 <span class="nc" id="L181">            toFront();</span>
-<span class="nc" id="L182">        }</span>
+        }
 <span class="nc" id="L183">    }</span>
 
     private JRViewer getJRViewer(
             Container container) {
 
-        for (Component component :
-<span class="nc bnc" id="L189" title="All 2 branches missed.">                container.getComponents()) {</span>
+<span class="nc bnc" id="L188" title="All 2 branches missed.">        for (Component component :</span>
+<span class="nc" id="L189">                container.getComponents()) {</span>
 
 <span class="nc bnc" id="L191" title="All 2 branches missed.">            if (component instanceof JRViewer) {</span>
 <span class="nc" id="L192">                return (JRViewer) component;</span>
@@ -196,7 +196,7 @@ public class CustomJasperViewerReports extends JasperViewer {
 
 <span class="nc" id="L197">                JRViewer viewer =</span>
 <span class="nc" id="L198">                        getJRViewer(</span>
-                                (Container) component);
+<span class="nc" id="L199">                                (Container) component);</span>
 
 <span class="nc bnc" id="L201" title="All 2 branches missed.">                if (viewer != null) {</span>
 <span class="nc" id="L202">                    return viewer;</span>
@@ -213,22 +213,22 @@ public class CustomJasperViewerReports extends JasperViewer {
 <span class="nc" id="L213">        chooser.setDialogTitle(&quot;Save Report&quot;);</span>
 
 <span class="nc" id="L215">        chooser.addChoosableFileFilter(</span>
-                new FileNameExtensionFilter(&quot;PDF (*.pdf)&quot;, &quot;pdf&quot;));
+<span class="nc" id="L216">                new FileNameExtensionFilter(&quot;PDF (*.pdf)&quot;, &quot;pdf&quot;));</span>
 
 <span class="nc" id="L218">        chooser.addChoosableFileFilter(</span>
-                new FileNameExtensionFilter(&quot;Excel Workbook (*.xlsx)&quot;, &quot;xlsx&quot;));
+<span class="nc" id="L219">                new FileNameExtensionFilter(&quot;Excel Workbook (*.xlsx)&quot;, &quot;xlsx&quot;));</span>
 
 <span class="nc" id="L221">        chooser.addChoosableFileFilter(</span>
-                new FileNameExtensionFilter(&quot;Word Document (*.docx)&quot;, &quot;docx&quot;));
+<span class="nc" id="L222">                new FileNameExtensionFilter(&quot;Word Document (*.docx)&quot;, &quot;docx&quot;));</span>
 
 <span class="nc" id="L224">        chooser.addChoosableFileFilter(</span>
-                new FileNameExtensionFilter(&quot;CSV (*.csv)&quot;, &quot;csv&quot;));
+<span class="nc" id="L225">                new FileNameExtensionFilter(&quot;CSV (*.csv)&quot;, &quot;csv&quot;));</span>
 
 <span class="nc" id="L227">        chooser.addChoosableFileFilter(</span>
-                new FileNameExtensionFilter(&quot;HTML (*.html)&quot;, &quot;html&quot;));
+<span class="nc" id="L228">                new FileNameExtensionFilter(&quot;HTML (*.html)&quot;, &quot;html&quot;));</span>
 
 <span class="nc" id="L230">        chooser.addChoosableFileFilter(</span>
-                new FileNameExtensionFilter(&quot;JR XML (*.jrpxml)&quot;, &quot;jrpxml&quot;));
+<span class="nc" id="L231">                new FileNameExtensionFilter(&quot;JR XML (*.jrpxml)&quot;, &quot;jrpxml&quot;));</span>
 
 <span class="nc" id="L233">        chooser.setAcceptAllFileFilterUsed(false);</span>
 
@@ -240,9 +240,9 @@ public class CustomJasperViewerReports extends JasperViewer {
                 @Override
                 public void run() {
 <span class="nc" id="L242">                    ShowMessageFX.Warning(</span>
-                            &quot;Saving was canceled by the user.&quot;,
+<span class="nc" id="L243">                            &quot;Saving was canceled by the user.&quot;,</span>
 <span class="nc" id="L244">                            reportTitle,</span>
-                            null
+<span class="nc" id="L245">                            null</span>
                     );
 <span class="nc" id="L247">                }</span>
             });
@@ -269,8 +269,8 @@ public class CustomJasperViewerReports extends JasperViewer {
                 case &quot;pdf&quot;:
 
 <span class="nc" id="L271">                    JasperExportManager.exportReportToPdfFile(</span>
-                            jasperPrint,
-                            fileName
+<span class="nc" id="L272">                            jasperPrint,</span>
+<span class="nc" id="L273">                            fileName</span>
                     );
 
 <span class="nc" id="L276">                    break;</span>
@@ -280,13 +280,13 @@ public class CustomJasperViewerReports extends JasperViewer {
 <span class="nc" id="L280">                    JRXlsxExporter exporter = new JRXlsxExporter();</span>
 
 <span class="nc" id="L282">                    exporter.setExporterInput(</span>
-                            new SimpleExporterInput(jasperPrint));
+<span class="nc" id="L283">                            new SimpleExporterInput(jasperPrint));</span>
 
 <span class="nc" id="L285">                    exporter.setExporterOutput(</span>
-                            new SimpleOutputStreamExporterOutput(fileName));
+<span class="nc" id="L286">                            new SimpleOutputStreamExporterOutput(fileName));</span>
 
 <span class="nc" id="L288">                    SimpleXlsxReportConfiguration config =</span>
-                            new SimpleXlsxReportConfiguration();
+<span class="nc" id="L289">                            new SimpleXlsxReportConfiguration();</span>
 
 <span class="nc" id="L291">                    config.setOnePagePerSheet(false);</span>
 <span class="nc" id="L292">                    config.setDetectCellType(true);</span>
@@ -303,10 +303,10 @@ public class CustomJasperViewerReports extends JasperViewer {
 <span class="nc" id="L303">                    JRDocxExporter exporter = new JRDocxExporter();</span>
 
 <span class="nc" id="L305">                    exporter.setExporterInput(</span>
-                            new SimpleExporterInput(jasperPrint));
+<span class="nc" id="L306">                            new SimpleExporterInput(jasperPrint));</span>
 
 <span class="nc" id="L308">                    exporter.setExporterOutput(</span>
-                            new SimpleOutputStreamExporterOutput(fileName));
+<span class="nc" id="L309">                            new SimpleOutputStreamExporterOutput(fileName));</span>
 
 <span class="nc" id="L311">                    exporter.exportReport();</span>
 
@@ -318,10 +318,10 @@ public class CustomJasperViewerReports extends JasperViewer {
 <span class="nc" id="L318">                    JRCsvExporter exporter = new JRCsvExporter();</span>
 
 <span class="nc" id="L320">                    exporter.setExporterInput(</span>
-                            new SimpleExporterInput(jasperPrint));
+<span class="nc" id="L321">                            new SimpleExporterInput(jasperPrint));</span>
 
 <span class="nc" id="L323">                    exporter.setExporterOutput(</span>
-                            new SimpleWriterExporterOutput(fileName));
+<span class="nc" id="L324">                            new SimpleWriterExporterOutput(fileName));</span>
 
 <span class="nc" id="L326">                    exporter.exportReport();</span>
 
@@ -333,10 +333,10 @@ public class CustomJasperViewerReports extends JasperViewer {
 <span class="nc" id="L333">                    HtmlExporter exporter = new HtmlExporter();</span>
 
 <span class="nc" id="L335">                    exporter.setExporterInput(</span>
-                            new SimpleExporterInput(jasperPrint));
+<span class="nc" id="L336">                            new SimpleExporterInput(jasperPrint));</span>
 
 <span class="nc" id="L338">                    exporter.setExporterOutput(</span>
-                            new SimpleHtmlExporterOutput(fileName));
+<span class="nc" id="L339">                            new SimpleHtmlExporterOutput(fileName));</span>
 
 <span class="nc" id="L341">                    exporter.exportReport();</span>
 
@@ -346,9 +346,9 @@ public class CustomJasperViewerReports extends JasperViewer {
                 case &quot;jrpxml&quot;:
 
 <span class="nc" id="L348">                    JRXmlWriter.writeReport(</span>
-                            (JRReport) jasperPrint,
-                            fileName,
-                            &quot;UTF-8&quot;
+<span class="nc" id="L349">                            (JRReport) jasperPrint,</span>
+<span class="nc" id="L350">                            fileName,</span>
+<span class="nc" id="L351">                            &quot;UTF-8&quot;</span>
                     );
 
 <span class="nc" id="L354">                    break;</span>
@@ -356,7 +356,7 @@ public class CustomJasperViewerReports extends JasperViewer {
                 default:
 
 <span class="nc" id="L358">                    throw new IllegalArgumentException(</span>
-                            &quot;Unsupported file format: &quot; + extension
+<span class="nc" id="L359">                            &quot;Unsupported file format: &quot; + extension</span>
                     );
             }
 
@@ -366,9 +366,9 @@ public class CustomJasperViewerReports extends JasperViewer {
                 @Override
                 public void run() {
 <span class="nc" id="L368">                    ShowMessageFX.Information(</span>
-                            &quot;Report saved successfully.\n\n&quot; + savedFile,
+<span class="nc" id="L369">                            &quot;Report saved successfully.\n\n&quot; + savedFile,</span>
 <span class="nc" id="L370">                            reportTitle,</span>
-                            null
+<span class="nc" id="L371">                            null</span>
                     );
 <span class="nc" id="L373">                }</span>
             });
@@ -381,7 +381,7 @@ public class CustomJasperViewerReports extends JasperViewer {
 <span class="nc" id="L381">                    ShowMessageFX.Warning(</span>
 <span class="nc" id="L382">                            &quot;Save failed:\n&quot; + ex.getMessage(),</span>
 <span class="nc" id="L383">                            reportTitle,</span>
-                            null
+<span class="nc" id="L384">                            null</span>
                     );
 <span class="nc" id="L386">                }</span>
             });
@@ -394,7 +394,7 @@ public class CustomJasperViewerReports extends JasperViewer {
 <span class="nc" id="L394">                    CustomJasperViewerReports .this.requestFocus();</span>
 <span class="nc" id="L395">                }</span>
             });
-<span class="nc" id="L397">        }</span>
+        }
 <span class="nc" id="L398">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

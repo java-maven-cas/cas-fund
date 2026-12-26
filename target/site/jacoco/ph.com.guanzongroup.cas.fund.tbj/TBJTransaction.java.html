@@ -8,8 +8,8 @@ import java.util.Map;
 import javax.script.ScriptEngine;
 import javax.script.ScriptEngineManager;
 import javax.script.ScriptException;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 
@@ -99,9 +99,9 @@ public class TBJTransaction {
 <span class="nc" id="L99">                            ArrayList&lt;String&gt; itemList = (ArrayList&lt;String&gt;) loRes.get(&quot;message&quot;);</span>
 <span class="nc" id="L100">                            itemList.add(&quot;Data for required account &quot; + loRSDetail.getString(&quot;sAcctNoxx&quot;) + &quot; not found.&quot;);</span>
 <span class="nc" id="L101">                            loRes.put(&quot;message&quot;, itemList);</span>
-<span class="nc" id="L102">                        }</span>
+                        }
                     }
-                    continue;
+<span class="nc" id="L104">                    continue;</span>
                 }
 
                 //has required data
@@ -130,10 +130,10 @@ public class TBJTransaction {
 
                         //evaluate Entry
 <span class="nc" id="L132">                        evaluateEntry(loOne, row, loRes, lbIsRequired);</span>
-<span class="nc" id="L133">                    }</span>
+                    }
                 }
-<span class="nc" id="L135">            }</span>
-<span class="nc" id="L136">        }</span>
+            }
+        }
         
         //If no entry then set value mapping of result = success
 <span class="nc bnc" id="L139" title="All 2 branches missed.">        if(loRes.isEmpty()){</span>
@@ -168,7 +168,7 @@ public class TBJTransaction {
 
 <span class="nc bnc" id="L169" title="All 2 branches missed.">            for (String variable : variables) {</span>
 <span class="nc" id="L170">                lsFormula = lsFormula.replace(variable, loOne.get(variable).toString());</span>
-<span class="nc" id="L171">            }</span>
+            }
 <span class="nc" id="L172">            lbCond = (boolean)paEngine.eval(lsFormula);  // Evaluate expression</span>
         }    
         
@@ -182,7 +182,7 @@ public class TBJTransaction {
 <span class="nc" id="L182">        variables = TBJUtil.extractFormula(lsFormula);</span>
 <span class="nc bnc" id="L183" title="All 2 branches missed.">        for (String variable : variables) {</span>
 <span class="nc" id="L184">            lsFormula = lsFormula.replace(variable, loOne.get(variable).toString());</span>
-<span class="nc" id="L185">        }</span>
+        }
 <span class="nc" id="L186">        double ldValue = Double.parseDouble(paEngine.eval(lsFormula).toString());  // Evaluate expression</span>
 
 <span class="nc bnc" id="L188" title="All 2 branches missed.">        if(ldValue == 0){</span>
@@ -215,7 +215,7 @@ public class TBJTransaction {
 <span class="nc bnc" id="L215" title="All 2 branches missed.">        if (&quot;C&quot;.equalsIgnoreCase(lcAcctType)) {</span>
 <span class="nc bnc" id="L216" title="All 2 branches missed.">            lnCredit = ldValue &gt; 0 ? ldValue : 0;</span>
 <span class="nc bnc" id="L217" title="All 2 branches missed.">            lnDebit = ldValue &lt; 0 ? -ldValue : 0;</span>
-        } else {
+<span class="nc" id="L218">        } else {</span>
 <span class="nc bnc" id="L219" title="All 2 branches missed.">            lnDebit = ldValue &gt; 0 ? ldValue : 0;</span>
 <span class="nc bnc" id="L220" title="All 2 branches missed.">            lnCredit = ldValue &lt; 0 ? -ldValue : 0;</span>
         }        
